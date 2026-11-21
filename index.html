@@ -989,7 +989,13 @@ const FOOD_ROWS = [
 'Sütlü irmik tatlısı|Tatlı|1 kase|150|193|5|32|5',
 'Höşmerim|Tatlı|1 porsiyon|100|306|8|28|18',
 'Lor tatlısı|Tatlı|2 adet|100|282|6|42|10',
-'Kalburabastı|Tatlı|1 adet|80|297|3|42|13'
+'Kalburabastı|Tatlı|1 adet|80|297|3|42|13',
+'Skyr (sade)|Süt ürünü|1 kap (150 g)|150|93|16.5|6|0.3',
+'Uskumru ızgara|Ana yemek|1 porsiyon (150 g)|150|384|36|0|26.7',
+'Yağsız kıyma (%5, pişmiş)|Ana yemek|100 g|100|158|26|0|6',
+'Yağsız kıymadan ızgara köfte|Sporcu|4 adet (120 g)|120|208|30|4|8',
+'Sıvı yumurta akı (kutu)|Sporcu|100 ml|100|47|10.5|0.7|0.2',
+'Kırmızı mercimek makarnası (haşlanmış)|Pilav ve makarna|1 porsiyon (75 g kuru)|190|250|19|40|1.5'
 /*GEN:foods-end*/
 ];
 const FOODS = FOOD_ROWS.map((r, i) => { const a = r.split('|'); return { key: 'f' + i, n: a[0], cat: a[1], pl: a[2], g: +a[3], kcal: +a[4], p: +a[5], c: +a[6], f: +a[7] }; });
@@ -1318,7 +1324,8 @@ const FOOD_MIX = (
 'x_cikolata_sutlu:24,findik:5.8;x_cikolata_sutlu:16,seker:5.6,tereyagi:3.8;un:13,seker:12,aycicek:7.4,yumurta:3.4,x_kakao:1.3;pirinc:9.4,x_cikolata_sutlu:10;misir_unu:27,aycicek:4.1;un:21,tahin:5.7,aycicek:2.7;' +
 'x_meyve_suyu:194;x_meyve_suyu:232;domates_kons:162;sut:207,x_kahve:27;sut:226,seker:25,x_cay:30;sut:205,seker:16,x_kahve:49;' +
 'x_cay:225,seker:8;x_kola:86;yulaf:32,muz:52,yumurta:37;yulaf:13,muz:12,kuru_uzum:2.9;sut:86,x_chia:29,bal:14;yogurt:81,seker:18;' +
-'x_cilek:19,seker:14;sut:166,un:4.2,seker:21;lor:44,seker:20,tereyagi:18,un:9.2,yumurta:8.8;lor:31,un:19,seker:27,tereyagi:10;un:24,seker:23,aycicek:10,ceviz:3.9;'
+'x_cilek:19,seker:14;sut:166,un:4.2,seker:21;lor:44,seker:20,tereyagi:18,un:9.2,yumurta:8.8;lor:31,un:19,seker:27,tereyagi:10;un:24,seker:23,aycicek:10,ceviz:3.9;' +
+'x_light_suzme:150;x_yagli_balik:150;kiyma:100;kiyma:112,sogan:8;x_yumurta_aki:100;k_mercimek:75;'
 ).split(';');
 /*GEN:nut-end*/
 /* =====================================================================
@@ -1672,7 +1679,7 @@ const blankState = () => ({
   v: 2, t: 0, profile: null, theme: 'auto', pal: 'orman', as: asDef(),
   days: {}, custom: [], freq: {}, recent: [], cre: { on: true, dose: 5 }, scanAuto: true,
   workouts: {}, trainDays: [1, 3, 5],
-  weights: {}, meas: {},
+  weights: {}, meas: {}, routines: [],
   dplan: null, wplan: null, wchk: {}, pantry: [],
   pk: {
     cfg: { budget: 3000, markets: ['bim', 'a101', 'sok', 'pazar'], time: 30, prepDay: 0, dislike: [], allergy: [], out: 1, outCost: 400, staples: DEFAULT_STAPLES.slice() },
@@ -1804,7 +1811,7 @@ function touchFood(key) {
 /* ---------- Hesaplamalar: kalori ve makro hedefi ---------- */
 const ACT = { 1: 1.2, 2: 1.375, 3: 1.55, 4: 1.725 };
 const ACT_N = { 1: 'Hareketsiz', 2: 'Az aktif', 3: 'Orta', 4: 'Çok aktif' };
-const GOAL_N = { ver: 'Kilo vermek', koru: 'Korumak', kas: 'Kas kazanmak' };
+const GOAL_N = { ver: 'Kilo vermek', rek: 'Yağ yak, kas koru', koru: 'Korumak', kas: 'Kas kazanmak' };
 const kcalFloor = sex => sex === 'k' ? 1200 : 1500;
 function calc(p) {
   p = p || S.profile;
@@ -1813,14 +1820,16 @@ function calc(p) {
   const tdee = bmr * (ACT[p.act] || 1.2);
   const floor = kcalFloor(p.sex);
   let auto = tdee;
-  const minor = p.age < 18 && p.goal === 'ver'; // 18 yaş altında kalori açığı uygulanmaz
+  const minor = p.age < 18 && (p.goal === 'ver' || p.goal === 'rek'); // 18 yaş altında kalori açığı uygulanmaz
   if (p.goal === 'ver' && !minor) auto = tdee - Math.min(500, tdee * 0.2);
+  else if (p.goal === 'rek' && !minor) auto = tdee - Math.min(400, tdee * 0.15); // rekompozisyon: hafif açık
   else if (p.goal === 'kas') auto = tdee + 250;
   auto = Math.max(floor, r0(auto / 10) * 10);
   const minAllowed = minor ? r0(tdee / 10) * 10 : Math.max(floor, r0((tdee - 750) / 10) * 10); // haftada en fazla ~0,75 kg
   let kcal = auto, manual = false;
   if (p.manual && p.manual >= minAllowed) { kcal = r0(p.manual); manual = true; }
-  const prot = r0(1.6 * p.w);
+  const pk = p.goal === 'rek' ? 2 : 1.6; // kalori açığında kası korumak için daha yüksek protein
+  const prot = r0(pk * p.w);
   const fat = r0(Math.max(0.8 * p.w, kcal * 0.27 / 9));
   const carb = Math.max(0, r0((kcal - prot * 4 - fat * 9) / 4));
   let rate = (tdee - kcal) * 7 / 7700; // kg/hafta (+ kayıp)
@@ -1828,7 +1837,7 @@ function calc(p) {
   let eta = null;
   if (p.goal === 'ver' && p.goalW < p.w && rate > 0.05) eta = addDays(today(), r0((p.w - p.goalW) / rate * 7));
   if (p.goal === 'kas' && p.goalW > p.w && rate < -0.05) eta = addDays(today(), r0((p.goalW - p.w) / -rate * 7));
-  return { bmr: r0(bmr), tdee: r0(tdee), floor, auto, minAllowed, kcal, manual, prot, fat, carb, rate, eta, minor };
+  return { bmr: r0(bmr), tdee: r0(tdee), floor, auto, minAllowed, kcal, manual, prot, pk, fat, carb, rate, eta, minor };
 }
 
 /* ---------- SVG grafikler (harici kütüphane yok) ---------- */
@@ -3562,9 +3571,9 @@ ${U.wmode === 'gun' ? `<p class="xs mut" style="text-align:center">Çalıştırd
 ${rest.length ? `<div class="row sm top"><span class="tag m">dinlenme</span><span>${rest.map(r => REGIONS[r]).join(', ')} son 48 saatte çalıştı; toparlanması için bugün başka bölge seçebilirsin.</span></div>` : ''}</section>`;
   }
   h += `<section class="card"><div class="row"><h3 class="sp">Hareketler</h3><button class="btn g s" data-a="exOpen">+ Hareket</button></div>
-${w.ex.length ? `<div>${w.ex.map((e, i) => `<div class="li"><div class="sp"><div class="t">${esc(e.n)}</div><div class="xs mut">${[regName(e.r), rmTxt(e)].filter(Boolean).join(' · ')}</div></div><span class="kc">${exTxt(e)}</span><button class="ic" data-a="exDel" data-i="${i}" aria-label="Hareketi sil">×</button></div>`).join('')}</div>` : '<p class="mut sm">Bu gün için hareket kaydı yok.</p>'}
+${rtBar()}${w.ex.length ? `<div>${w.ex.map((e, i) => `<div class="li"><button class="sp row" data-a="exEdit" data-i="${i}" style="text-align:left;min-height:44px" aria-label="${esc(e.n)} kaydını düzenle"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${[regName(e.r), rmTxt(e)].filter(Boolean).join(' · ')}</span></span><span class="kc">${exTxt(e)}</span></button><button class="ic" data-a="exDel" data-i="${i}" aria-label="Hareketi sil">×</button></div>`).join('')}</div><p class="xs mut">Ağırlığı ya da tekrarı değiştirmek için harekete dokun.</p><button class="btn o s w" data-a="rtSaveOpen">Bu antrenmanı rutin olarak kaydet</button>` : '<p class="mut sm">Bu gün için hareket kaydı yok.</p>'}
 ${w.car.length ? `<h3>Kardiyo</h3><div>${w.car.map((c, i) => `<div class="li"><div class="sp"><div class="t">${CARDIO[c.t] ? CARDIO[c.t][0] : c.t}</div><div class="xs mut">${c.min} dk</div></div><span class="kc">≈ ${fmt(c.kcal)} kcal</span><button class="ic" data-a="carDel" data-i="${i}" aria-label="Kardiyoyu sil">×</button></div>`).join('')}</div>` : ''}</section>`;
-  h += volumeCard(ws) + strengthCard();
+  h += liftCard() + volumeCard(ws) + strengthCard();
   U.rmc = U.rmc || { kg: '', rp: '' };
   h += `<section class="card"><h3>1RM hesaplayıcı</h3><p class="xs mut">Bir sette kaldırdığın ağırlık ve tekrar sayısından, tek tekrarda kaldırabileceğin en yüksek ağırlığı tahmin eder (Epley formülü).</p>
 <div class="grid2"><label class="f" for="rm-kg">Ağırlık (kg)<input type="number" id="rm-kg" inputmode="decimal" min="0" step="0.5" data-i="rmc" data-k="kg" value="${esc(U.rmc.kg)}"></label><label class="f" for="rm-rp">Tekrar<input type="number" id="rm-rp" inputmode="numeric" min="1" data-i="rmc" data-k="rp" value="${esc(U.rmc.rp)}"></label></div>
@@ -3588,7 +3597,7 @@ A.wFull = () => { const w = wkOf(U.date, true); w.full = !w.full; save(); render
 A.trDay = d => { tog(S.trainDays, +d.v); save(); render(); };
 function exSheet() {
   const x = U.ex, list = (EXERCISES[x.r] || []).filter(n => !x.eq || exEq(n) === x.eq), last = x.n ? lastEx(x.n) : null, goal = exTarget(last);
-  return `<div class="row"><h2 class="sp">Hareket ekle</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
+  return `<div class="row"><h2 class="sp">${x.i != null ? 'Hareketi düzenle' : 'Hareket ekle'}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
 <div class="chips scroll">${RKEYS.concat(['tam']).map(r => `<button class="chip sm${x.r === r ? ' on' : ''}" data-a="exReg" data-r="${r}">${regName(r)}</button>`).join('')}</div>
 <div class="chips scroll">${Object.keys(EQ).map(k => `<button class="chip sm${x.eq === k ? ' on' : ''}" data-a="exEq" data-v="${k}" aria-pressed="${x.eq === k}">${EQ[k]}</button>`).join('')}</div>
 <div class="chips">${list.map(n => `<button class="chip sm${x.n === n ? ' on' : ''}" data-a="exName" data-n="${esc(n)}">${esc(n)}</button>`).join('') || '<p class="mut sm">Bu ekipmanla bu bölgede hazır hareket yok. Adını aşağıya yazabilirsin.</p>'}</div>
@@ -3598,6 +3607,106 @@ ${last ? `<div class="info">Geçen sefer: ${exTxt(last)}${rmTxt(last) ? ' · ' +
 <div class="xs mut num" id="exRm">${rmTxt({ kg: num(x.kg), rp: r0(num(x.rp)) })}</div>
 <button class="btn w" data-a="exSave">Kaydet</button>`;
 }
+/* ---------- Rutinler: kayıtlı antrenmanı tek dokunuşla tekrar uygula ---------- */
+function prevWorkout() { const ks = Object.keys(S.workouts).filter(k => k < U.date && (S.workouts[k].ex || []).length).sort(); return ks.length ? ks[ks.length - 1] : null; }
+function rtBar() {
+  const rs = S.routines || [], pv = prevWorkout();
+  if (!rs.length && !pv) return '';
+  return `<div class="col" style="gap:6px;margin-bottom:4px"><span class="xs mut" style="font-weight:650">${rs.length ? 'Rutinlerim' : 'Hızlı başla'}</span><div class="chips">${rs.map((r, i) => `<button class="chip" data-a="rtOpen" data-i="${i}">${esc(r.n)} <span class="xs" style="opacity:.65">${r.ex.length} hareket</span></button>`).join('')}${pv ? `<button class="chip" data-a="rtOpen" data-i="last">Son antrenmanı tekrarla <span class="xs" style="opacity:.65">${nice(pv)}</span></button>` : ''}</div></div>`;
+}
+function rtSheet() {
+  const t = U.rt, on = t.rows.filter(r => r.on).length;
+  return `<div class="row"><h2 class="sp">${esc(t.n)}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
+<p class="xs mut">Set, tekrar ve kilo son yaptığın değerlerden geldi. Değiştirmek istediğini düzelt; bugün yapmayacağın hareketin işaretini kaldır.</p>
+${t.rows.some(r => r.last) ? '<button class="btn g s" data-a="rtGoal">Hepsine ilerleme hedefini uygula</button>' : ''}
+<div>${t.rows.map((r, j) => `<div class="col" style="gap:6px;padding:10px 0;border-top:1px solid var(--line);${r.on ? '' : 'opacity:.5'}"><div class="row"><button class="chk${r.on ? ' on' : ''}" data-a="rtTog" data-j="${j}" aria-pressed="${r.on}" aria-label="${esc(r.n)} bugün yapılacak">✓</button><span class="sp t">${esc(r.n)}</span><span class="xs mut">${regName(r.r)}</span></div>
+${r.on ? `<div class="grid3"><label class="f" for="rt-s${j}">Set<input type="number" id="rt-s${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="s" value="${esc(r.s)}"></label><label class="f" for="rt-r${j}">Tekrar<input type="number" id="rt-r${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="rp" value="${esc(r.rp)}"></label><label class="f" for="rt-k${j}">Kilo (kg)<input type="number" id="rt-k${j}" inputmode="decimal" min="0" step="0.5" data-i="rtF" data-j="${j}" data-k="kg" value="${esc(r.kg)}"></label></div>${r.last ? `<span class="xs mut">Geçen sefer: ${exTxt(r.last)}</span>` : ''}` : ''}</div>`).join('')}</div>
+<button class="btn w" data-a="rtApply"${on ? '' : ' disabled'}>${on ? `Bugüne ekle (${on} hareket)` : 'Hareket seçilmedi'}</button>
+${t.i !== 'last' ? `<div class="grid2"><button class="btn o s" data-a="rtUpdate">Rutini bu değerlerle güncelle</button><button class="btn o s" data-a="rtDel">Rutini sil</button></div>` : ''}`;
+}
+A.rtOpen = d => {
+  let n, ex;
+  if (d.i === 'last') { const k = prevWorkout(); if (!k) return; n = 'Son antrenman · ' + nice(k); ex = S.workouts[k].ex; }
+  else { const r = S.routines[+d.i]; if (!r) return; n = r.n; ex = r.ex; }
+  U.rt = { i: d.i, n, rows: ex.map(e => { const l = lastEx(e.n), src = l || e; return { r: e.r, n: e.n, s: src.s, rp: src.rp, kg: src.kg || '', on: true, last: l }; }) };
+  sheet(rtSheet(), rtSheet);
+};
+I.rtF = el => { const r = U.rt.rows[+el.dataset.j]; if (r) r[el.dataset.k] = el.value; };
+A.rtTog = d => { const r = U.rt.rows[+d.j]; if (r) r.on = !r.on; resheet(); };
+A.rtGoal = () => { for (const r of U.rt.rows) { const g = exTarget(r.last); if (g) { r.s = g.s; r.rp = g.rp; r.kg = g.kg || ''; } } resheet(); toast('Her harekete bir adım ileri hedef yazıldı'); };
+function rtRows() {
+  const out = [];
+  for (const r of U.rt.rows) { if (!r.on) continue; const s = r0(num(r.s)), rp = r0(num(r.rp)), kg = num(r.kg); if (!(s > 0) || !(rp > 0)) return null; out.push({ r: r.r, n: r.n, s, rp, kg: kg > 0 ? kg : 0 }); }
+  return out;
+}
+A.rtApply = () => {
+  const rows = rtRows(); if (!rows) { toast('Her harekette set ve tekrar gerekli'); return; }
+  if (!rows.length) return;
+  const w = wkOf(U.date, true);
+  for (const e of rows) { w.ex.push(e); if (REGIONS[e.r] && !w.reg.includes(e.r)) w.reg.push(e.r); }
+  save(); closeSheet(); render(); toast(rows.length + ' hareket eklendi');
+};
+A.rtUpdate = () => {
+  const r = S.routines[+U.rt.i], rows = rtRows(); if (!r) return;
+  if (!rows || !rows.length) { toast('En az bir hareket, set ve tekrarıyla gerekli'); return; }
+  r.ex = rows; save(); closeSheet(); render(); toast('Rutin güncellendi');
+};
+A.rtDel = () => { const i = +U.rt.i, r = S.routines[i]; if (!r) return; ask('Rutini sil', `"${r.n}" rutini silinsin mi? Geçmiş antrenman kayıtların silinmez.`, 'Sil', () => { S.routines.splice(i, 1); save(); render(); toast('Rutin silindi'); }); };
+A.rtSaveOpen = () => {
+  const w = wkOf(U.date), regs = [...new Set(w.ex.map(e => e.r))].map(regName).filter(Boolean);
+  U.rtName = regs.slice(0, 3).join(' + ') || 'Antrenman';
+  const f = () => `<div class="row"><h2 class="sp">Rutin olarak kaydet</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
+<p class="sm mut">${w.ex.length} hareket kaydedilecek. Sonraki antrenmanlarda Hareketler kartındaki rutine dokunman yeter; ağırlıkları o an değiştirebilirsin.</p>
+<label class="f" for="rt-n">Rutin adı<input type="text" id="rt-n" data-i="rtName" value="${esc(U.rtName)}" maxlength="30" placeholder="Ör. Göğüs günü"></label>
+${(S.routines || []).some(r => r.n === U.rtName.trim()) ? '<div class="note">Bu adla bir rutin var; kaydedersen onun yerine geçer.</div>' : ''}
+<button class="btn w" data-a="rtSave">Kaydet</button>`;
+  sheet(f(), f);
+};
+I.rtName = el => { U.rtName = el.value; };
+A.rtSave = () => {
+  const n = String(U.rtName || '').trim(); if (!n) { toast('Rutine bir ad ver'); return; }
+  const ex = wkOf(U.date).ex.map(e => ({ r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || 0 }));
+  if (!ex.length) return;
+  S.routines = S.routines || [];
+  const i = S.routines.findIndex(r => r.n === n);
+  if (i >= 0) S.routines[i].ex = ex; else S.routines.push({ id: uid(), n, ex });
+  save(); closeSheet(); render(); toast('"' + n + '" rutini kaydedildi');
+};
+A.exEdit = d => { const e = wkOf(U.date).ex[+d.i]; if (!e) return; U.ex = { i: +d.i, r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || '', eq: '' }; sheet(exSheet(), exSheet); };
+
+/* ---------- Ağırlık gelişimi grafiği ---------- */
+function liftHist(name) {
+  const out = [];
+  for (const k of Object.keys(S.workouts).sort()) {
+    const es = (S.workouts[k].ex || []).filter(e => e.n === name); if (!es.length) continue;
+    out.push({ k, kg: Math.max(...es.map(e => +e.kg || 0)), rm: Math.max(...es.map(e => e.kg > 0 && e.rp <= 15 ? rm1(e.kg, e.rp) : 0)), vol: es.reduce((a, e) => a + (+e.s || 0) * (+e.rp || 0) * (+e.kg || 0), 0), rp: Math.max(...es.map(e => +e.rp || 0)) });
+  }
+  return out;
+}
+function liftCard() {
+  const cnt = {};
+  for (const k of Object.keys(S.workouts)) for (const n of new Set((S.workouts[k].ex || []).map(e => e.n))) cnt[n] = (cnt[n] || 0) + 1;
+  const names = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'tr'));
+  let h = `<section class="card"><h3>Ağırlık gelişimi</h3>`;
+  if (!names.length) return h + `<p class="mut sm">Hareket kaydettikçe her hareketin ağırlık gelişimi burada grafikle görünür.</p></section>`;
+  if (!U.lift || !cnt[U.lift]) U.lift = names[0];
+  const hs = liftHist(U.lift), bw = !hs.some(x => x.kg > 0);
+  const opts = bw ? [['rp', 'En çok tekrar']] : [['kg', 'En ağır set'], ['rm', 'Tahmini 1RM'], ['vol', 'Hacim']];
+  if (!opts.some(o => o[0] === U.liftM)) U.liftM = opts[0][0];
+  const m = U.liftM, unit = m === 'rp' ? ' tekrar' : ' kg', fv = v => (m === 'vol' ? fmt(v) : f1(v)) + unit;
+  const pts0 = hs.filter(x => x[m] > 0);
+  h += `<div class="chips scroll">${names.slice(0, 40).map(n => `<button class="chip sm${n === U.lift ? ' on' : ''}" data-a="liftPick" data-n="${esc(n)}" aria-pressed="${n === U.lift}">${esc(n)}</button>`).join('')}</div>`;
+  if (opts.length > 1) h += seg('liftM', m, opts);
+  if (pts0.length >= 2) {
+    const x0 = pts0[0].k, z = pts0[pts0.length - 1], a = pts0[0][m], b = z[m], d = b - a, best = Math.max(...pts0.map(x => x[m]));
+    h += lineChart([{ pts: pts0.map(x => ({ x: dayDiff(x.k, x0), y: x[m] })), color: 'var(--accent)', w: 2.4, dots: true, end: true }], { xl: [{ x: 0, l: nice(x0) }, { x: dayDiff(z.k, x0), l: nice(z.k) }], label: U.lift + ' gelişim grafiği' });
+    h += `<div class="grid3"><div class="stat"><b>${fv(a)}</b><span>ilk · ${nice(x0)}</span></div><div class="stat"><b>${fv(b)}</b><span>son · ${nice(z.k)}</span></div><div class="stat"><b${Math.abs(d) > 0.01 ? ` style="color:${d > 0 ? 'var(--good)' : 'var(--pro)'}"` : ''}>${d > 0 ? '+' : ''}${fv(d)}</b><span>değişim${a > 0 ? ' · %' + fmt(d / a * 100) : ''}</span></div></div>
+<p class="xs mut">${pts0.length} antrenman · en iyi ${fv(best)}. ${m === 'vol' ? 'Hacim = set × tekrar × kilo (o günün toplamı).' : m === 'rm' ? 'Tahmini 1RM, o günün en iyi setinden Epley formülüyle hesaplanır.' : m === 'kg' ? 'O gün kaldırdığın en ağır set.' : 'O günkü en yüksek tekrar.'}</p>`;
+  } else h += `<p class="mut sm">${esc(U.lift)}: ${pts0.length ? 'bir kayıt var; ikinci antrenmandan sonra grafik oluşur.' : 'bu ölçüde kayıt yok.'}</p>`;
+  return h + `</section>`;
+}
+A.liftPick = d => { U.lift = d.n; render(); };
+A.liftM = d => { U.liftM = d.v; render(); };
 A.exOpen = () => { const w = wkOf(U.date); U.ex = { r: (U.reg && w.reg.includes(U.reg) ? U.reg : w.reg[w.reg.length - 1]) || 'gogus_alt', n: '', s: 3, rp: 10, kg: '', eq: '' }; sheet(exSheet(), exSheet); };
 A.exReg = d => { U.ex.r = d.r; U.ex.n = ''; resheet(); };
 A.exName = d => { const x = U.ex; x.n = d.n; const l = lastEx(d.n); if (l) { x.s = l.s; x.rp = l.rp; x.kg = l.kg || ''; } resheet(); };
@@ -3607,10 +3716,10 @@ I.rmc = el => { U.rmc[el.dataset.k] = el.value; $('#rmOut').innerHTML = rmResult
 A.exSave = () => {
   const x = U.ex, n = String(x.n).trim(), s = r0(num(x.s)), rp = r0(num(x.rp)), kg = num(x.kg);
   if (!n || !(s > 0) || !(rp > 0)) { toast('Hareket adı, set ve tekrar gerekli'); return; }
-  const w = wkOf(U.date, true);
-  w.ex.push({ r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 });
+  const w = wkOf(U.date, true), e = { r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }, ed = x.i != null && w.ex[x.i];
+  if (ed) w.ex[x.i] = e; else w.ex.push(e);
   if (REGIONS[x.r] && !w.reg.includes(x.r)) w.reg.push(x.r);
-  save(); closeSheet(); render(); toast('Hareket kaydedildi');
+  save(); closeSheet(); render(); toast(ed ? 'Hareket güncellendi' : 'Hareket kaydedildi');
 };
 A.exDel = d => { wkOf(U.date, true).ex.splice(+d.i, 1); save(); render(); };
 const carKcal = (t, min) => r0((CARDIO[t] ? CARDIO[t][1] : 5) * S.profile.w * (min / 60));
@@ -3743,6 +3852,44 @@ function weekSummary() {
         : logged.length >= 1 ? 'Başladın, önemli olan da bu. Küçük adımlar birikir.' : 'Tekrar başlamak için harika bir gün.';
   return { avgK, n: logged.length, wo, most, neg, dW, msg };
 }
+/* ---------- Vücut kompozisyonu (ABD Donanması formülü, tahmini) ---------- */
+function wAt(k) { const ks = Object.keys(S.weights).sort(), b = ks.filter(j => j <= k); return b.length ? S.weights[b[b.length - 1]] : ks.length ? S.weights[ks[0]] : S.profile.w; }
+function bfAt(k) {
+  const p = S.profile, ks = Object.keys(S.meas).filter(j => j <= k).sort();
+  const lastV = f => { for (let i = ks.length - 1; i >= 0; i--) { const v = (S.meas[ks[i]] || {})[f]; if (v > 0) return v; } return 0; };
+  const bel = (S.meas[k] || {}).bel, neck = lastV('boyun'), hip = lastV('kalca');
+  if (!(bel > 0) || !(neck > 0) || !(p.h > 0)) return null;
+  let bf;
+  if (p.sex === 'k') { if (!(hip > 0) || bel + hip - neck <= 0) return null; bf = 495 / (1.29579 - 0.35004 * Math.log10(bel + hip - neck) + 0.221 * Math.log10(p.h)) - 450; }
+  else { if (bel - neck <= 0) return null; bf = 495 / (1.0324 - 0.19077 * Math.log10(bel - neck) + 0.15456 * Math.log10(p.h)) - 450; }
+  if (!(bf > 3 && bf < 60)) return null;
+  const w = wAt(k);
+  return { k, bf, w, fat: w * bf / 100, lean: w * (1 - bf / 100) };
+}
+function compCard() {
+  const p = S.profile, rek = p.goal === 'rek', fem = p.sex === 'k';
+  const pts = Object.keys(S.meas).sort().map(bfAt).filter(Boolean);
+  if (!pts.length && !rek) return '';
+  let h = `<section class="card"><h3>Vücut kompozisyonu <span class="xs mut">tahmini</span></h3>`;
+  if (!pts.length) return h + `<p class="sm mut">Yağ oranını ve yağsız kütleni görmek için yukarıdaki Ölçüler bölümüne bel ve boyun${fem ? ' ile kalça' : ''} ölçünü gir. 2 haftada bir ölçmek gidişi göstermeye yeter.</p></section>`;
+  const a = pts[0], b = pts[pts.length - 1], dd = (x, u) => (x > 0 ? '+' : '') + f1(x) + u;
+  const col = (x, good) => Math.abs(x) < 0.05 ? '' : `;color:${(x > 0) === good ? 'var(--good)' : 'var(--pro)'}`;
+  h += `<div class="grid3"><div class="stat"><b>%${f1(b.bf)}</b><span>yağ oranı${pts.length > 1 ? `<br><span style="font-weight:700${col(b.bf - a.bf, false)}">${dd(b.bf - a.bf, ' puan')}</span>` : ''}</span></div>
+<div class="stat"><b>${f1(b.fat)} kg</b><span>yağ kütlesi${pts.length > 1 ? `<br><span style="font-weight:700${col(b.fat - a.fat, false)}">${dd(b.fat - a.fat, ' kg')}</span>` : ''}</span></div>
+<div class="stat"><b>${f1(b.lean)} kg</b><span>yağsız kütle${pts.length > 1 ? `<br><span style="font-weight:700${col(b.lean - a.lean, true)}">${dd(b.lean - a.lean, ' kg')}</span>` : ''}</span></div></div>`;
+  if (pts.length >= 2) {
+    const x0 = a.k;
+    h += lineChart([{ pts: pts.map(x => ({ x: dayDiff(x.k, x0), y: x.bf })), color: 'var(--pro)', w: 2.4, dots: true, end: true }], { xl: [{ x: 0, l: nice(x0) }, { x: dayDiff(b.k, x0), l: nice(b.k) }], label: 'Yağ oranı grafiği' });
+    const dF = b.fat - a.fat, dL = b.lean - a.lean, dB = (S.meas[b.k].bel || 0) - (S.meas[a.k].bel || 0);
+    const msg = dF <= -0.3 && dL >= -0.3 ? 'Yağ azalıyor, kas korunuyor. Doğru yoldasın.'
+      : dF <= -0.3 ? 'Yağ azalıyor ama yağsız kütle de düşüyor. Proteini tamamlamaya ve ağırlık antrenmanında ilerlemeye özen göster.'
+        : dF >= 0.3 && dL >= 0.3 ? 'Hem kas hem yağ artıyor. Yağ artışı istemiyorsan kaloriyi biraz azaltabilirsin.'
+          : dF >= 0.3 ? 'Yağ kütlesi artmış görünüyor. Kalori kayıtlarını birkaç gün gözden geçirmek iyi olur.'
+            : 'Henüz belirgin bir değişim yok. Rekompozisyon yavaş ilerler; 4-6 haftalık gidişe bak.';
+    h += `<div class="info">${msg}${dB ? ` Bel ölçün ilk ölçümden bu yana ${dd(dB, ' cm')}.` : ''}</div>`;
+  } else h += `<p class="xs mut">İkinci ölçümden sonra değişim ve grafik görünür.</p>`;
+  return h + `<p class="xs mut">Bel, boyun${fem ? ', kalça' : ''} ve boydan ABD Donanması formülüyle hesaplanır; gerçek değerden 3-4 puan sapabilir. Tek ölçümden çok gidişe bak. Yağ kütlesi, o tarihteki kilonla hesaplanır.</p></section>`;
+}
 VIEWS.ilerleme = () => {
   const c = calc(), p = S.profile, td = today(), sm = weekSummary();
   let h = `<h1>İlerleme</h1>`;
@@ -3766,10 +3913,11 @@ VIEWS.ilerleme = () => {
   h += `</section>`;
   // Ölçüler
   const mk = Object.keys(S.meas).sort(), lm = mk.length ? S.meas[mk[mk.length - 1]] : {}, fm = mk.length > 1 ? S.meas[mk[0]] : null;
-  const MS = [['bel', 'Bel'], ['kalca', 'Kalça'], ['gogus', 'Göğüs'], ['kol', 'Kol']];
-  h += `<section class="card"><details class="d"><summary><span class="sp">Ölçüler <span class="xs mut">isteğe bağlı</span></span>${mk.length ? `<span class="xs mut">son: ${nice(mk[mk.length - 1])}</span>` : ''}</summary>
+  const MS = [['bel', 'Bel'], ['boyun', 'Boyun'], ['kalca', 'Kalça'], ['gogus', 'Göğüs'], ['kol', 'Kol']];
+  h += `<section class="card"><details class="d"${p.goal === 'rek' ? ' open' : ''}><summary><span class="sp">Ölçüler <span class="xs mut">${p.goal === 'rek' ? 'yağ oranı için bel ve boyun' : 'isteğe bağlı'}</span></span>${mk.length ? `<span class="xs mut">son: ${nice(mk[mk.length - 1])}</span>` : ''}</summary>
 <div class="col" style="padding-bottom:6px"><div class="grid2">${MS.map(m => `<label class="f" for="ms-${m[0]}">${m[1]} (cm)${fm && lm[m[0]] && fm[m[0]] ? ` · ${(lm[m[0]] - fm[m[0]] > 0 ? '+' : '') + f1(lm[m[0]] - fm[m[0]])}` : ''}<input type="number" id="ms-${m[0]}" inputmode="decimal" step="0.5" value="${(S.meas[td] || {})[m[0]] || ''}" placeholder="${lm[m[0]] || ''}"></label>`).join('')}</div>
-<button class="btn g" data-a="mSave">Ölçüleri kaydet</button></div></details></section>`;
+<p class="xs mut">Bel göbek hizasından, boyun gırtlağın hemen altından, kalça en geniş yerinden ölçülür. Sabah, aç karnına ölçmek en tutarlısı.</p><button class="btn g" data-a="mSave">Ölçüleri kaydet</button></div></details></section>`;
+  h += compCard() + liftCard();
   // Kalori grafiği
   const N = U.range, ds = Array.from({ length: N }, (_, i) => addDays(td, -(N - 1) + i)), ts = ds.map(tot), lg = ts.filter(t => t.n > 0);
   const wAvg = ds.map(k => (S.days[k] || {}).w || 0).filter((w, i) => w > 0 || ts[i].n > 0);
@@ -3802,7 +3950,7 @@ A.wSave = () => {
   S.weights[today()] = r1(v); S.profile.w = r1(v); save(); render(); toast('Kilo kaydedildi, hedefler güncellendi');
 };
 A.mSave = () => {
-  const o = {}; for (const k of ['bel', 'kalca', 'gogus', 'kol']) { const v = num($('#ms-' + k).value); if (v > 0) o[k] = r1(v); }
+  const o = {}; for (const k of ['bel', 'boyun', 'kalca', 'gogus', 'kol']) { const v = num($('#ms-' + k).value); if (v > 0) o[k] = r1(v); }
   if (!Object.keys(o).length) { toast('En az bir ölçü gir'); return; }
   S.meas[today()] = Object.assign(S.meas[today()] || {}, o); save(); render(); toast('Ölçüler kaydedildi');
 };
@@ -3819,7 +3967,7 @@ function profForm(su) {
 <div class="col">${cap('Cinsiyet')}${ch('sex', [['k', 'Kadın'], ['e', 'Erkek']])}</div>
 <div class="grid2">${inp('age', 'Yaş', '30')}${inp('h', 'Boy (cm)', '172')}${inp('w', 'Kilo (kg)', '78', 0.1)}${inp('goalW', 'Hedef kilo (kg)', '72', 0.1)}</div>
 <div class="col">${cap('Aktivite seviyesi')}${ch('act', [[1, 'Hareketsiz'], [2, 'Az aktif'], [3, 'Orta'], [4, 'Çok aktif']])}<span class="xs mut">Hareketsiz: masa başı · Az aktif: haftada 1-3 gün spor · Orta: 3-5 gün · Çok aktif: 6-7 gün ya da bedensel iş</span></div>
-<div class="col">${cap('Hedef')}${ch('goal', [['ver', 'Kilo vermek'], ['koru', 'Korumak'], ['kas', 'Kas kazanmak']])}</div>
+<div class="col">${cap('Hedef')}${ch('goal', [['ver', 'Kilo vermek'], ['rek', 'Yağ yak, kas koru'], ['koru', 'Korumak'], ['kas', 'Kas kazanmak']])}${su.goal === 'rek' ? '<span class="xs mut">Hafif kalori açığı, yüksek protein ve ağırlık antrenmanıyla yağ yakılırken kas korunur. Kilo pek değişmeyebilir; ilerlemeyi bel ölçüsü, tahmini yağ oranı ve güç seviyen gösterir.</span>' : ''}</div>
 <div class="col">${cap('Bütçe seviyesi')}${ch('budget', [[1, 'Düşük ₺'], [2, 'Orta ₺₺'], [3, 'Rahat ₺₺₺']])}</div>`;
 }
 function suValidate(su) {
@@ -3829,7 +3977,7 @@ function suValidate(su) {
   if (!(w >= 30 && w <= 300)) return { msg: 'Kiloyu kilogram olarak gir (ör. 78).' };
   if (!(g >= 30 && g <= 300)) g = w;
   const mg = minGoalW(h);
-  if (su.goal === 'ver' && g < mg) return { msg: `Bu boy için ${f1(mg)} kg altı, sağlıklı aralığın altında kalıyor. Hedef kiloyu ${f1(mg)} kg ya da üstü olarak belirleyelim.` };
+  if ((su.goal === 'ver' || su.goal === 'rek') && g < mg) return { msg: `Bu boy için ${f1(mg)} kg altı, sağlıklı aralığın altında kalıyor. Hedef kiloyu ${f1(mg)} kg ya da üstü olarak belirleyelim.` };
   return { profile: { name: String(su.name || '').trim().slice(0, 24), sex: su.sex, age, h, w: r1(w), goalW: r1(g), act: +su.act, goal: su.goal, budget: +su.budget, manual: 0 } };
 }
 VIEWS.setup = () => {
@@ -3856,11 +4004,11 @@ A.profEdit = () => { const p = S.profile; U.su = { name: p.name || '', sex: p.se
 VIEWS.profil = () => {
   const p = S.profile, c = calc();
   const parts = [{ v: c.prot * 4, color: 'var(--pro)', label: 'Protein', txt: c.prot + ' g' }, { v: c.carb * 4, color: 'var(--carb)', label: 'Karbonhidrat', txt: c.carb + ' g' }, { v: c.fat * 9, color: 'var(--fat)', label: 'Yağ', txt: c.fat + ' g' }];
-  const rateTxt = Math.abs(c.rate) < 0.05 ? 'Kilonu korumaya yönelik hedef.' : c.rate > 0 ? `Haftada yaklaşık ${f1(c.rate)} kg kayıp hedefleniyor.` : `Haftada yaklaşık ${f1(-c.rate)} kg artış hedefleniyor.`;
+  const rateTxt = p.goal === 'rek' ? `Hafif kalori açığı (haftada ~${f1(Math.max(0, c.rate))} kg) ve yüksek protein: yağ yavaşça azalırken kas korunur, ağırlık antrenmanıyla artabilir. Bu hedefte ilerlemeyi kilodan çok bel ölçüsü ve yağ oranı gösterir.` : Math.abs(c.rate) < 0.05 ? 'Kilonu korumaya yönelik hedef.' : c.rate > 0 ? `Haftada yaklaşık ${f1(c.rate)} kg kayıp hedefleniyor.` : `Haftada yaklaşık ${f1(-c.rate)} kg artış hedefleniyor.`;
   let h = `<h1>Profil</h1><section class="card"><h3>Günlük hedefim</h3><div class="row" style="gap:16px">${donut(parts, 124, `<div class="mid">${fmt(c.kcal)}</div><div class="xs mut">kcal</div>`)}<div class="sp">${legend(parts)}</div></div>
 <div class="grid2"><div class="stat"><b>${fmt(c.bmr)}</b><span>bazal metabolizma (BMR)</span></div><div class="stat"><b>${fmt(c.tdee)}</b><span>günlük ihtiyaç</span></div></div>
 <p class="sm">${rateTxt}${c.eta ? ` ${f1(p.goalW)} kg hedefine tahmini varış: <b>${nice(c.eta)} ${c.eta.slice(0, 4)}</b>.` : ''}</p>
-<p class="xs mut">Mifflin-St Jeor formülü × aktivite katsayısı. Protein kilo başına 1,6 g. Hedef hiçbir zaman ${fmt(c.floor)} kcal altına inmez ve haftalık kayıp 0,75 kg'ı geçmeyecek şekilde sınırlanır.</p>
+<p class="xs mut">Mifflin-St Jeor formülü × aktivite katsayısı. Protein kilo başına ${f1(c.pk)} g. Hedef hiçbir zaman ${fmt(c.floor)} kcal altına inmez ve haftalık kayıp 0,75 kg'ı geçmeyecek şekilde sınırlanır.</p>
 ${c.minor ? `<div class="note">18 yaş altında kalori kısıtlaması önerilmez; hedefin günlük ihtiyacına göre ayarlandı. Kilo hedefini bir doktor ya da diyetisyenle birlikte planlamak en doğrusu.</div>` : ''}</section>`;
   h += `<section class="card"><h3>Hedefi elle ayarla</h3><div class="row"><label class="f sp" for="mk">Günlük kalori (kcal)<input type="number" id="mk" inputmode="numeric" step="10" value="${c.manual ? c.kcal : ''}" placeholder="otomatik: ${c.auto}"></label><button class="btn" data-a="mkSave" style="align-self:flex-end">Kaydet</button></div>
 ${c.manual ? `<button class="btn o s" data-a="mkAuto">Otomatik hesaba dön (${fmt(c.auto)} kcal)</button>` : ''}<p class="xs mut">Girebileceğin en düşük değer ${fmt(c.minAllowed)} kcal.</p></section>`;
@@ -4192,9 +4340,9 @@ function asEvents(now) {
   if (A.cats.kilo && S.weights[tk]) {
     const wg = asWeight(tk), g = S.profile.goal;
     if (wg.ok && Math.abs(wg.diff) >= 0.3) {
-      const good = (g === 'ver' && wg.diff < 0) || (g === 'kas' && wg.diff > 0), vars = { fark: f1(Math.abs(wg.diff)), yon: wg.diff < 0 ? 'azaldı' : 'arttı' };
+      const good = ((g === 'ver' || g === 'rek') && wg.diff < 0) || (g === 'kas' && wg.diff > 0), vars = { fark: f1(Math.abs(wg.diff)), yon: wg.diff < 0 ? 'azaldı' : 'arttı' };
       if (good) fire('wt.' + weekStart(tk), 'kilo.good', vars, 'kilo');
-      else if (g !== 'koru' && wg.prevDiff != null && Math.sign(wg.prevDiff) === Math.sign(wg.diff) && Math.abs(wg.prevDiff) >= 0.3) fire('wt.' + weekStart(tk), 'kilo.flat', vars, 'kilo');
+      else if (g !== 'koru' && g !== 'rek' && wg.prevDiff != null && Math.sign(wg.prevDiff) === Math.sign(wg.diff) && Math.abs(wg.prevDiff) >= 0.3) fire('wt.' + weekStart(tk), 'kilo.flat', vars, 'kilo');
     }
   }
   // eski "görüldü" kayıtlarını temizle
