@@ -328,7 +328,7 @@ const FOOD_ROWS = [
 'Bulgur pilavı|Pilav ve makarna|1 porsiyon|150|200|5.5|36|4.5',
 'Şehriyeli pilav|Pilav ve makarna|1 porsiyon|150|250|4.5|44|6',
 'Nohutlu pilav|Pilav ve makarna|1 porsiyon|200|330|9|52|9',
-'Sade makarna|Pilav ve makarna|1 porsiyon|200|300|10|56|4',
+'Sade makarna|Pilav ve makarna|1 porsiyon|200|330|10|61|4.7',
 'Domates soslu makarna|Pilav ve makarna|1 porsiyon|220|340|11|60|6',
 'Kıymalı makarna|Pilav ve makarna|1 porsiyon|250|430|20|56|14',
 'Peynirli makarna|Pilav ve makarna|1 porsiyon|220|390|15|56|12',
@@ -423,7 +423,7 @@ const FOOD_ROWS = [
 'Limonata|İçecek|1 bardak (200 ml)|200|90|0.2|23|0',
 'Şalgam|İçecek|1 bardak (200 ml)|200|14|0.6|2.6|0',
 'Sade soda|İçecek|1 şişe|200|0|0|0|0',
-'Boza|İçecek|1 bardak|200|240|2|52|0.4',
+'Boza|İçecek|1 bardak|200|220|2|52|0.4',
 'Salep|İçecek|1 fincan|150|160|5|27|3.5',
 // --- Salata ve meze
 'Çoban salata|Salata ve meze|1 kase|200|110|2|9|7.5',
@@ -911,14 +911,14 @@ const FOOD_ROWS = [
 'Hazır köfte (ızgara)|Ana yemek|4 adet|120|292|20|8|20',
 'Hazır tavuk şinitzel (fırında)|Ana yemek|1 adet|120|261|18|18|13',
 'Konserve fasulye pilaki|Ana yemek|1 porsiyon|200|206|10|28|6',
-'Haşlanmış kuru fasulye|Ana yemek|1 porsiyon|150|167|13|27|0.8',
-'Haşlanmış barbunya|Ana yemek|1 porsiyon|150|167|13|27|0.8',
+'Haşlanmış kuru fasulye|Ana yemek|1 porsiyon|150|195|13.5|34.5|0.7',
+'Haşlanmış barbunya|Ana yemek|1 porsiyon|150|205|14|37|0.7',
 'Tavuklu bulgur pilavı|Pilav ve makarna|1 porsiyon|300|387|24|48|11',
 'Etli pilav (Özbek pilavı)|Pilav ve makarna|1 porsiyon|300|450|20|52|18',
 'Hazır mantı (haşlanmış)|Pilav ve makarna|1 porsiyon|250|310|14|50|6',
 'Haşlanmış bulgur|Pilav ve makarna|1 porsiyon|150|134|4.6|28|0.4',
 'Haşlanmış pirinç (yağsız)|Pilav ve makarna|1 porsiyon|150|188|4|42|0.4',
-'Haşlanmış makarna (yağsız)|Pilav ve makarna|1 porsiyon|200|263|11.6|50|1.8',
+'Haşlanmış makarna (yağsız)|Pilav ve makarna|1 porsiyon|200|316|11.6|62|1.8',
 'Siyez bulguru pilavı|Pilav ve makarna|1 porsiyon|150|201|6|34|4.5',
 'Tavuk döner (yarım ekmek)|Dışarıda|1 adet|200|373|24|40|13',
 'Et döner (yarım ekmek)|Dışarıda|1 adet|200|454|24|40|22',
@@ -995,7 +995,63 @@ const FOOD_ROWS = [
 'Yağsız kıyma (%5, pişmiş)|Ana yemek|100 g|100|158|26|0|6',
 'Yağsız kıymadan ızgara köfte|Sporcu|4 adet (120 g)|120|208|30|4|8',
 'Sıvı yumurta akı (kutu)|Sporcu|100 ml|100|47|10.5|0.7|0.2',
-'Kırmızı mercimek makarnası (haşlanmış)|Pilav ve makarna|1 porsiyon (75 g kuru)|190|250|19|40|1.5'
+'Kırmızı mercimek makarnası (haşlanmış)|Pilav ve makarna|1 porsiyon (75 g kuru)|190|250|19|40|1.5',
+// --- Eklenenler (2 Aralık 2026): ana yemekler, makarnalar, köriler (çiğ malzeme gramajından hesaplandı)
+'Körili tavuklu makarna (kremalı)|Pilav ve makarna|1 porsiyon|450|731|41.4|76|28',
+'Körili makarna (kremalı, sade)|Pilav ve makarna|1 porsiyon|350|601|15.6|81.1|23.5',
+'Körili sebzeli makarna (hindistan cevizi sütlü)|Pilav ve makarna|1 porsiyon|430|594|15.7|83.4|23.2',
+'Tavuklu domates soslu makarna|Pilav ve makarna|1 porsiyon|440|625|40|75.1|17.2',
+'Mantarlı kremalı makarna|Pilav ve makarna|1 porsiyon|420|638|19.7|74.8|29.1',
+'Brokolili tavuklu makarna|Pilav ve makarna|1 porsiyon|400|638|42.4|74.3|18.7',
+'Karidesli makarna|Pilav ve makarna|1 porsiyon|400|565|36.4|72|14.2',
+'Sebzeli makarna (zeytinyağlı)|Pilav ve makarna|1 porsiyon|410|484|14.4|75.9|14',
+'Sucuklu makarna|Pilav ve makarna|1 porsiyon|330|602|20.9|77|22.7',
+'Spagetti carbonara|Pilav ve makarna|1 porsiyon|330|657|37.6|75|21.6',
+'Fırında peynirli makarna (mac and cheese)|Pilav ve makarna|1 porsiyon|420|692|29.2|81.4|27.1',
+'Tavuklu erişte|Pilav ve makarna|1 porsiyon|290|484|33.2|57.9|12.7',
+'Patlıcanlı pilav|Pilav ve makarna|1 porsiyon|330|502|6.5|64.1|24.8',
+'Sebzeli pirinç pilavı (bezelyeli, havuçlu)|Pilav ve makarna|1 porsiyon|270|352|7.2|63.8|7.1',
+'Etli bulgur pilavı|Pilav ve makarna|1 porsiyon|310|426|24.2|58.4|12.5',
+'Tavuk köri ve pilav|Dünya mutfağı|1 tabak|490|710|42.2|67.4|30.2',
+'Tavuk tikka masala|Dünya mutfağı|1 porsiyon|360|479|39.2|15.8|28.5',
+'Tereyağlı tavuk (butter chicken)|Dünya mutfağı|1 porsiyon|290|546|32.5|10.5|41.2',
+'Nohut körisi (chana masala)|Dünya mutfağı|1 porsiyon|360|434|16.9|58.9|16.6',
+'Kırmızı mercimek dal|Dünya mutfağı|1 kase|320|366|18.9|52|9.9',
+'Sebze körisi (hindistan cevizi sütlü)|Dünya mutfağı|1 porsiyon|380|414|9.1|41.2|26.4',
+'Tay yeşil köri (tavuklu)|Dünya mutfağı|1 porsiyon|320|506|35.8|16.1|35.1',
+'Japon köri (tavuk katsu, pilavlı)|Dünya mutfağı|1 tabak|520|876|43|106.1|30',
+'Tavuklu biryani|Dünya mutfağı|1 porsiyon|430|644|33.7|72.9|23.2',
+'Teriyaki tavuk ve pilav|Dünya mutfağı|1 tabak|370|604|36.2|77.5|15.3',
+'Kung pao tavuk|Dünya mutfağı|1 porsiyon|220|468|41.3|17.5|26',
+'Sebzeli kızarmış pirinç|Dünya mutfağı|1 porsiyon|360|502|15.1|69.8|17.5',
+'Karidesli kızarmış pirinç|Dünya mutfağı|1 porsiyon|390|562|34|64.4|17.9',
+'Etli noodle (dana, sebzeli)|Dünya mutfağı|1 porsiyon|380|626|38.7|67|22.8',
+'Bibimbap|Dünya mutfağı|1 kase|430|660|29.6|69.1|29.3',
+'Tavuk stroganoff|Dünya mutfağı|1 porsiyon|280|472|38.3|11.6|29.8',
+'Dana stroganoff|Dünya mutfağı|1 porsiyon|270|517|36.1|11.6|36.4',
+'Chili con carne|Dünya mutfağı|1 kase|410|587|36.1|42.5|30.8',
+'Fish and chips (balık ve patates)|Dünya mutfağı|1 tabak|370|645|35|53|32',
+'Tavuk cordon bleu|Dünya mutfağı|1 adet|230|570|50.3|22.1|29.8',
+'Tavuklu enchilada|Dünya mutfağı|2 adet|390|758|52.8|80.8|24.4',
+'Paella (deniz ürünlü)|Dünya mutfağı|1 porsiyon|460|584|36|73.2|15.3',
+'Ratatuy|Dünya mutfağı|1 porsiyon|330|227|4.1|20.3|15.9',
+'Fırında patatesli köfte|Ana yemek|1 porsiyon|420|644|29.6|49.2|37.1',
+'Fırında patatesli tavuk|Ana yemek|1 porsiyon|410|545|40.2|40.9|23.5',
+'Orman kebabı|Ana yemek|1 porsiyon|340|431|36.4|28.7|19.1',
+'Kağıt kebabı|Ana yemek|1 porsiyon|280|364|34|17.7|17.3',
+'Testi kebabı|Ana yemek|1 porsiyon|280|384|36.1|13|21.3',
+'Et yahnisi (soğanlı)|Ana yemek|1 porsiyon|270|345|33.1|11|18.8',
+'Tavuk yahni (patatesli)|Ana yemek|1 porsiyon|340|438|36.9|30.6|18',
+'Tavuklu bezelye|Ana yemek|1 porsiyon|320|389|35.7|30.3|13.9',
+'Mantarlı et sote|Ana yemek|1 porsiyon|280|337|34.1|10.1|18.4',
+'Kuru dolma (patlıcan, biber)|Ana yemek|4 adet|240|360|14.9|37.8|16.7',
+'Etli pırasa|Ana yemek|1 porsiyon|320|424|15.5|45.8|21.1',
+'Etli barbunya|Ana yemek|1 porsiyon|250|418|27.3|46.5|14.4',
+'Kuzu kapama|Ana yemek|1 porsiyon|300|503|34.9|6.5|38.4',
+'Kuzu güveç|Ana yemek|1 porsiyon|280|477|30.9|11.9|34.9',
+'Kuzu haşlama|Ana yemek|1 kase|450|504|34.7|20.2|31.7',
+'Fırında somon ve sebze|Ana yemek|1 porsiyon|310|520|34.6|25.7|29.9',
+'Ciğer sote|Ana yemek|1 porsiyon|160|307|31|9.6|15.4'
 /*GEN:foods-end*/
 ];
 const FOODS = FOOD_ROWS.map((r, i) => { const a = r.split('|'); return { key: 'f' + i, n: a[0], cat: a[1], pl: a[2], g: +a[3], kcal: +a[4], p: +a[5], c: +a[6], f: +a[7] }; });
@@ -1007,6 +1063,8 @@ const FOOD_CATS = [...new Set(FOODS.map(f => f.cat))];
    lif g · A µg · C mg · D µg · E mg · B1 mg · B2 mg · B3 mg · B6 mg · folat µg · B12 µg ·
    kalsiyum mg · demir mg · magnezyum mg · çinko mg · potasyum mg · sodyum mg
    FOOD_MIX: FOOD_ROWS ile aynı sırada, her yiyeceğin bir porsiyonundaki tahmini içerik
+   ('tuz' kaydı ortalama pişirme tuzudur: pişmiş yemekte 100 g başına yaklaşık 250-300 mg,
+   dışarıda yenen yemekte 380-480 mg sodyuma tamamlanır; malzemeden gelen sodyum aşıyorsa eklenmez)
    ('temel besin:gram'). Boş kayıt = veri yok. Bu iki tablo tools/gen.js ile üretilir:
    içerik, yiyeceğin protein/karbonhidrat/yağ değerlerine oturtularak hesaplanır.
    ===================================================================== */
@@ -1201,28 +1259,31 @@ const NUT_ROWS = [
 'x_light_yogurt|0 2 0.5 0 0.01 0.03 0.16 0.08 0.03 7 0.4 130 0.05 12 0.6 160 48',
 'x_light_suzme|0 5 0 0 0.01 0.03 0.27 0.2 0.06 7 0.75 110 0.07 11 0.5 141 40',
 'x_ton_su|0 17 0 1.2 0.3 0.03 0.08 10 0.3 4 2.5 17 1 27 0.7 180 300',
-'x_whey_izole|0 0 0 0 0 0.1 1 1 0.3 20 2 470 1.1 90 3 500 160'
+'x_whey_izole|0 0 0 0 0 0.1 1 1 0.3 20 2 470 1.1 90 3 500 160',
+'x_hindistan_sutu|0 0 1 0 0.15 0.02 0 0.64 0.03 16 0 18 3.3 46 0.67 220 13',
+'x_kori|53.2 1 0.7 0 22 0.18 0.28 3.26 0.11 54 0 525 19.1 255 4.7 1170 52',
+'x_parmesan|0 207 0 0.5 0.22 0.04 0.33 0.27 0.09 7 1.2 1184 0.82 44 2.75 92 1529'
 ];
 const FOOD_MIX = (
-'yumurta:48;yumurta:50,tereyagi:3.2;yumurta:106,tereyagi:6;yumurta:76,domates:135,biber:38,zeytinyagi:7.5;yumurta:79,sucuk:45,tereyagi:3.5;beyaz_peynir:31;' +
+'yumurta:48;yumurta:50,tereyagi:3.2,tuz:0.2;yumurta:106,tereyagi:6,tuz:0.5;yumurta:76,domates:135,biber:38,zeytinyagi:7.5,tuz:1.2;yumurta:79,sucuk:45,tereyagi:3.5;beyaz_peynir:31;' +
 'kasar:20;lor:50;kasar:29;zeytin:20;yesil_zeytin:19;bal:10;' +
-'x_recel:12;tereyagi:7;tahin:9.2,pekmez:9.9;x_krema:21;simit:100;un:39,aycicek:8.6,tereyagi:6,sut:8.1;' +
-'un:39,beyaz_peynir:15,aycicek:12,yogurt:8.4;un:58,aycicek:8.3,tereyagi:6.3,sut:10;un:42,beyaz_peynir:31,aycicek:11,yumurta:11;un:47,beyaz_peynir:41,aycicek:9.1,yumurta:15;un:69,beyaz_peynir:47,aycicek:7;ekmek:25;' +
-'tb_ekmek:30;tb_ekmek:30;ekmek:63;lavas:58;yulaf:44,sut:217;x_misir_gevregi:35,sut:198;' +
-'domates:72,salatalik:61,biber:16,sogan:9.8,maydanoz:6.7;k_mercimek:36,sogan:13,havuc:10,aycicek:3.4;k_mercimek:23,bulgur:11,sogan:11,salca:4.1,aycicek:3.5;tarhana:38,salca:3,tereyagi:2.7;yogurt:90,pirinc:17,yumurta:9.7,tereyagi:2.8;tavuk_gogus:27,sehriye:15,havuc:10,tereyagi:3.1;' +
-'domates:116,un:16,tereyagi:5.1,sut:33;x_iskembe:101,un:6.3,tereyagi:7.8,sarimsak:3.4,yumurta:7.8;patates:60,havuc:29,kabak:38,sogan:16,aycicek:2.8;kuru_fasulye:63,sogan:14,salca:4.6,aycicek:8.2;kuru_fasulye:57,kusbasi:43,sogan:12,salca:5,aycicek:10;nohut:63,sogan:12,salca:4.7,aycicek:6.2;' +
-'nohut:57,kusbasi:45,sogan:12,salca:5.1,aycicek:8.3;y_mercimek:61,sogan:13,havuc:13,aycicek:5.2;barbunya:44,havuc:13,sogan:11,zeytinyagi:8.4,domates:21;taze_fasulye:170,domates:33,sogan:14,zeytinyagi:8.6;taze_fasulye:173,kusbasi:50,sogan:15,aycicek:10,domates:27;pirasa:101,havuc:19,pirinc:1.9,zeytinyagi:7.7;' +
-'x_enginar:81,havuc:23,don_bezelye:21,patates:29,zeytinyagi:8.7;patlican:226,domates:29,sogan:22,zeytinyagi:16;patlican:217,kiyma:67,domates:31,aycicek:12,sogan:19;patlican:197,kiyma:63,domates:30,aycicek:12,sogan:18;ispanak:140,kiyma:40,pirinc:7.4,sogan:12,aycicek:5.5;kusbasi:61,patates:80,patlican:29,domates:27,biber:14,aycicek:9.4;' +
-'kabak:131,kiyma:47,pirinc:22,salca:2.7,aycicek:3.5;dolmalik_biber:88,kiyma:49,pirinc:30,salca:2.8,aycicek:4.4;x_asma_yapragi:21,pirinc:34,sogan:15,zeytinyagi:10;un:71,kiyma:44,yogurt:103,tereyagi:8.3;ince_bulgur:28,kiyma:26,ceviz:3.8,aycicek:4.9;kiyma:116,ekmek:11;' +
-'kiyma:71,pirinc:17,yumurta:14,aycicek:11;tavuk_gogus:121,biber:28,domates:27,sogan:14,aycicek:8.7,seker:5.2;tavuk_gogus:222;tavuk_gogus:188;tavuk_but:143,aycicek:11;tavuk_but:150,aycicek:16;' +
-'kusbasi:130,biber:53,domates:48,aycicek:9.6;x_kuzu:117,kusbasi:53;x_kuzu:176;x_kuzu:171;kusbasi:80,x_kuzu:62,ekmek:82,yogurt:73,tereyagi:23,domates:35;kusbasi:113,patates:52,patlican:25,domates:25,biber:13,aycicek:13;' +
-'patlican:165,x_kuzu:115,yogurt:95,tereyagi:8.4;levrek:201,zeytinyagi:3;levrek:201,zeytinyagi:4;hamsi:113,misir_unu:18,aycicek:13;somon:157;palamut:157;' +
-'levrek:159,zeytinyagi:2.5;ton:81;patates:163;x_patates_kizartma:137;patates:173,sut:23,tereyagi:10;pirinc:49,tereyagi:6.9,sehriye:4.5;' +
-'bulgur:45,domates:12,biber:6,sogan:6,aycicek:3.9;pirinc:52,tereyagi:6.9,sehriye:5.4;pirinc:50,nohut:22,tereyagi:9.1;makarna:77,domates_kons:20,zeytinyagi:2.8;makarna:84,domates_kons:23,zeytinyagi:4.7;makarna:75,kiyma:44,domates_kons:38,aycicek:3,kasar:8.8;' +
-'makarna:77,beyaz_peynir:31,tereyagi:5.8;eriste:77,tereyagi:6.3;kuskus:67,tereyagi:2.5;lavas:97,tavuk_but:107,domates:20,marul:13,aycicek:10;lavas:92,x_kuzu:99,kusbasi:33,domates:20;pirinc:66,tavuk_but:143,tereyagi:19;' +
-'kusbasi:49,x_kuzu:113;un:45,kiyma:39,domates:12,sogan:6,maydanoz:3.6;un:118,kiyma:92,domates:15,tereyagi:10;un:115,kasar:72,tereyagi:10;ekmek:68,kasar:36,tereyagi:3.7;ekmek:67,kasar:32,sucuk:15,x_sosis:7.6,tereyagi:2.7;' +
-'ekmek:76,kiyma:100,x_mayonez:9.1,domates:10;ekmek:76,kiyma:106,x_patates_kizartma:159,x_kola:310;un:42,kasar:26,domates_kons:17,x_sosis:6.9,zeytinyagi:3;ekmek:81,x_kuzu:117;x_midye:33,pirinc:32,sogan:10,zeytinyagi:5.6;ince_bulgur:44,lavas:45,salca:9.6,marul:20,zeytinyagi:6.5;' +
-'patates:439,kasar:24,tereyagi:19,x_sosis:20,kons_misir:26,x_mayonez:14;lavas:71,kusbasi:73,domates:20,aycicek:12;ekmek:82,x_yagli_balik:109,marul:12,sogan:12;ekmek:55,kiyma:37,x_mayonez:6.6,domates:5.6;ekmek:87,kasar:34,sucuk:26,x_sosis:22,domates:22;un:14,seker:8.9,tereyagi:6.5,ceviz:5.5;' +
+'x_recel:12;tereyagi:7;tahin:9.2,pekmez:9.9;x_krema:21;simit:100;un:39,aycicek:8.6,tereyagi:6,sut:8.1,tuz:0.5;' +
+'un:39,beyaz_peynir:15,aycicek:12,yogurt:8.4,tuz:0.2;un:58,aycicek:8.3,tereyagi:6.3,sut:10,tuz:0.7;un:42,beyaz_peynir:31,aycicek:11,yumurta:11;un:47,beyaz_peynir:41,aycicek:9.1,yumurta:15;un:69,beyaz_peynir:47,aycicek:7,tuz:0.1;ekmek:25;' +
+'tb_ekmek:30;tb_ekmek:30;ekmek:63;lavas:58;yulaf:44,sut:217;x_misir_gevregi:35,sut:198,tuz:0.9;' +
+'domates:72,salatalik:61,biber:16,sogan:9.8,maydanoz:6.7,tuz:1.5;k_mercimek:36,sogan:13,havuc:10,aycicek:3.4,tuz:1.8;k_mercimek:23,bulgur:11,sogan:11,salca:4.1,aycicek:3.5,tuz:1.7;tarhana:38,salca:3,tereyagi:2.7,tuz:0.6;yogurt:90,pirinc:17,yumurta:9.7,tereyagi:2.8,tuz:1.7;tavuk_gogus:27,sehriye:15,havuc:10,tereyagi:3.1,tuz:1.8;' +
+'domates:116,un:16,tereyagi:5.1,sut:33,tuz:1.8;x_iskembe:101,un:6.3,tereyagi:7.8,sarimsak:3.4,yumurta:7.8,tuz:1.5;patates:60,havuc:29,kabak:38,sogan:16,aycicek:2.8,tuz:1.7;kuru_fasulye:63,sogan:14,salca:4.6,aycicek:8.2,tuz:1.8;kuru_fasulye:57,kusbasi:43,sogan:12,salca:5,aycicek:10,tuz:1.7;nohut:63,sogan:12,salca:4.7,aycicek:6.2,tuz:1.8;' +
+'nohut:57,kusbasi:45,sogan:12,salca:5.1,aycicek:8.3,tuz:1.7;y_mercimek:61,sogan:13,havuc:13,aycicek:5.2,tuz:1.9;barbunya:44,havuc:13,sogan:11,zeytinyagi:8.4,domates:21,tuz:1.5;taze_fasulye:170,domates:33,sogan:14,zeytinyagi:8.6,tuz:1.5;taze_fasulye:173,kusbasi:50,sogan:15,aycicek:10,domates:27,tuz:1.8;pirasa:101,havuc:19,pirinc:1.9,zeytinyagi:7.7,tuz:1.5;' +
+'x_enginar:81,havuc:23,don_bezelye:21,patates:29,zeytinyagi:8.7,tuz:1.1;patlican:226,domates:29,sogan:22,zeytinyagi:16,tuz:1.5;patlican:217,kiyma:67,domates:31,aycicek:12,sogan:19,tuz:1.8;patlican:197,kiyma:63,domates:30,aycicek:12,sogan:18,tuz:1.8;ispanak:140,kiyma:40,pirinc:7.4,sogan:12,aycicek:5.5,tuz:1.6;kusbasi:61,patates:80,patlican:29,domates:27,biber:14,aycicek:9.4,tuz:1.8;' +
+'kabak:131,kiyma:47,pirinc:22,salca:2.7,aycicek:3.5,tuz:1.8;dolmalik_biber:88,kiyma:49,pirinc:30,salca:2.8,aycicek:4.4,tuz:1.7;x_asma_yapragi:21,pirinc:34,sogan:15,zeytinyagi:10,tuz:0.3;un:71,kiyma:44,yogurt:103,tereyagi:8.3,tuz:2.1;ince_bulgur:28,kiyma:26,ceviz:3.8,aycicek:4.9,tuz:0.7;kiyma:116,ekmek:11,tuz:0.6;' +
+'kiyma:71,pirinc:17,yumurta:14,aycicek:11,tuz:0.9;tavuk_gogus:121,biber:28,domates:27,sogan:14,aycicek:8.7,seker:5.2,tuz:1.6;tavuk_gogus:222,tuz:0.9;tavuk_gogus:188,tuz:0.9;tavuk_but:143,aycicek:11,tuz:0.8;tavuk_but:150,aycicek:16,tuz:0.9;' +
+'kusbasi:130,biber:53,domates:48,aycicek:9.6,tuz:1.3;x_kuzu:117,kusbasi:53,tuz:0.9;x_kuzu:176,tuz:1.1;x_kuzu:171,tuz:1.1;kusbasi:80,x_kuzu:62,ekmek:82,yogurt:73,tereyagi:23,domates:35,tuz:1.4;kusbasi:113,patates:52,patlican:25,domates:25,biber:13,aycicek:13,tuz:1.7;' +
+'patlican:165,x_kuzu:115,yogurt:95,tereyagi:8.4,tuz:2;levrek:201,zeytinyagi:3,tuz:1.2;levrek:201,zeytinyagi:4,tuz:1.2;hamsi:113,misir_unu:18,aycicek:13,tuz:0.8;somon:157,tuz:0.9;palamut:157,tuz:1;' +
+'levrek:159,zeytinyagi:2.5,tuz:1.7;ton:81;patates:163;x_patates_kizartma:137,tuz:0.3;patates:173,sut:23,tereyagi:10,tuz:1.5;pirinc:49,tereyagi:6.9,sehriye:4.5,tuz:1;' +
+'bulgur:45,domates:12,biber:6,sogan:6,aycicek:3.9,tuz:0.9;pirinc:52,tereyagi:6.9,sehriye:5.4,tuz:1;pirinc:50,nohut:22,tereyagi:9.1,tuz:1.3;makarna:82,domates_kons:20,zeytinyagi:3.5,tuz:1.2;makarna:84,domates_kons:23,zeytinyagi:4.7,tuz:1.3;makarna:75,kiyma:44,domates_kons:38,aycicek:3,kasar:8.8,tuz:1.2;' +
+'makarna:77,beyaz_peynir:31,tereyagi:5.8,tuz:0.5;eriste:77,tereyagi:6.3,tuz:1.2;kuskus:67,tereyagi:2.5,tuz:1.1;lavas:97,tavuk_but:107,domates:20,marul:13,aycicek:10,tuz:1.6;lavas:92,x_kuzu:99,kusbasi:33,domates:20,tuz:1.7;pirinc:66,tavuk_but:143,tereyagi:19,tuz:3.4;' +
+'kusbasi:49,x_kuzu:113,tuz:1.6;un:45,kiyma:39,domates:12,sogan:6,maydanoz:3.6,tuz:1.4;un:118,kiyma:92,domates:15,tereyagi:10,tuz:3.5;un:115,kasar:72,tereyagi:10,tuz:2.4;ekmek:68,kasar:36,tereyagi:3.7,tuz:0.1;ekmek:67,kasar:32,sucuk:15,x_sosis:7.6,tereyagi:2.7;' +
+'ekmek:76,kiyma:100,x_mayonez:9.1,domates:10,tuz:1.2;ekmek:76,kiyma:106,x_patates_kizartma:159,x_kola:310,tuz:6;un:42,kasar:26,domates_kons:17,x_sosis:6.9,zeytinyagi:3,tuz:0.7;ekmek:81,x_kuzu:117,tuz:1.3;x_midye:33,pirinc:32,sogan:10,zeytinyagi:5.6,tuz:1.3;ince_bulgur:44,lavas:45,salca:9.6,marul:20,zeytinyagi:6.5,tuz:1.9;' +
+'patates:439,kasar:24,tereyagi:19,x_sosis:20,kons_misir:26,x_mayonez:14,tuz:4.2;lavas:71,kusbasi:73,domates:20,aycicek:12,tuz:1.4;ekmek:82,x_yagli_balik:109,marul:12,sogan:12,tuz:1.8;ekmek:55,kiyma:37,x_mayonez:6.6,domates:5.6,tuz:0.5;ekmek:87,kasar:34,sucuk:26,x_sosis:22,domates:22;un:14,seker:8.9,tereyagi:6.5,ceviz:5.5;' +
 'sut:234,seker:34,pirinc:7;sut:197,seker:30,pirinc:7.5;un:31,seker:38,tereyagi:22,kasar:27;x_dondurma:60;x_cikolata_sutlu:22,un:2.5,seker:1;bitter:24;' +
 'un:41,seker:25,aycicek:7.2,yumurta:5.9,tereyagi:2.4;un:25,seker:25,aycicek:9.1,yumurta:4,tereyagi:2.7;un:31,seker:17,tereyagi:22,yumurta:17,sut:15,x_kakao:5;x_bugday:22,nohut:6.3,kuru_fasulye:6.4,seker:37,kuru_kayisi:6.7,ceviz:3.2;tahin:24,seker:16;seker:24,un:1.1;' +
 'un:13,seker:11,tereyagi:4.7,yumurta:3.1,sut:3.1,x_kakao:1;un:22,seker:18,tereyagi:12,yumurta:7.5,sut:7.1,x_kakao:2.3;elma:176;muz:118;portakal:187;mandalina:152;' +
@@ -1233,63 +1294,63 @@ const FOOD_MIX = (
 'yogurt:147;suzme_yogurt:100;kefir:200;sut:221;sut:200;yogurt:121,salatalik:63;' +
 'x_cay:100;x_cay:100,seker:3.2;x_cay:100,seker:6.1;x_kahve:66,seker:0.8;x_kahve:66,seker:5.8;x_kahve:221;' +
 'sut:304,x_kahve:59;x_kola:330;;x_meyve_suyu:200;x_portakal_suyu:201;limon:19,seker:21;' +
-'tursu:107;;bulgur:17,seker:38;sut:172,seker:19;domates:92,salatalik:74,biber:18,sogan:12,zeytinyagi:7.1,maydanoz:8.1;domates:64,salatalik:51,biber:13,sogan:8,zeytinyagi:6.7,maydanoz:6.5;' +
-'tavuk_gogus:117,marul:216,domates:51,zeytinyagi:14;ton:83,marul:105,domates:51,zeytinyagi:11,kons_misir:23;kuru_fasulye:35,sogan:8.8,salca:2.9,aycicek:7.5;kons_nohut:30,tahin:7.4,zeytinyagi:2.3;suzme_yogurt:41,zeytinyagi:3.7,sarimsak:1.8;ince_bulgur:41,salca:6.5,biber_salca:3.8,zeytinyagi:5.3,maydanoz:6,domates:14;' +
-'k_mercimek:23,ince_bulgur:22,sogan:6.1,zeytinyagi:3.4,salca:2.5;patlican:89,domates:13,sogan:9.6,zeytinyagi:6.3;tursu:97;kusbasi:32,un:14,yogurt:25,yumurta:7.1,tereyagi:6.3;sehriye:27,domates:26,tereyagi:3.8;domates:115,pirinc:21,tereyagi:3.9;' +
-'mantar:45,x_krema:20,un:10,sut:40;brokoli:86,patates:23,x_krema:12,sut:25;x_kuzu:50,x_iskembe:49,sarimsak:12;yogurt:77,x_bugday:16,nohut:10;lahana:66,kuru_fasulye:19,misir_unu:6.9,aycicek:3.5;x_beyaz_balik:68,patates:46,havuc:18,zeytinyagi:2.9;' +
-'tavuk_gogus:35,sehriye:16,havuc:10,tereyagi:3.5;y_mercimek:26,eriste:12,sogan:7.6,tereyagi:4.2;x_kuzu:62,kusbasi:44,pirinc:23;kasar:56,misir_unu:22,tereyagi:18;yumurta:48,suzme_yogurt:130,tereyagi:11;yumurta:94,x_pastirma:28,tereyagi:9.8;' +
-'yumurta:115,kiyma:43,tereyagi:9.3;yumurta:159,kiyma:6.7,tereyagi:7.3;yumurta:84,patates:114,aycicek:8;ekmek:50,yumurta:44,aycicek:6.9;x_krema:30,bal:20;ceviz:5.6,biber_salca:5.9,zeytinyagi:1.5,ekmek:2.6;' +
+'tursu:107;;bulgur:17,seker:38;sut:172,seker:19;domates:92,salatalik:74,biber:18,sogan:12,zeytinyagi:7.1,maydanoz:8.1,tuz:1.4;domates:64,salatalik:51,biber:13,sogan:8,zeytinyagi:6.7,maydanoz:6.5,tuz:1.1;' +
+'tavuk_gogus:117,marul:216,domates:51,zeytinyagi:14,tuz:2;ton:83,marul:105,domates:51,zeytinyagi:11,kons_misir:23,tuz:1;kuru_fasulye:35,sogan:8.8,salca:2.9,aycicek:7.5,tuz:1;kons_nohut:30,tahin:7.4,zeytinyagi:2.3,tuz:0.2;suzme_yogurt:41,zeytinyagi:3.7,sarimsak:1.8,tuz:0.4;ince_bulgur:41,salca:6.5,biber_salca:3.8,zeytinyagi:5.3,maydanoz:6,domates:14,tuz:0.7;' +
+'k_mercimek:23,ince_bulgur:22,sogan:6.1,zeytinyagi:3.4,salca:2.5,tuz:0.8;patlican:89,domates:13,sogan:9.6,zeytinyagi:6.3,tuz:0.7;tursu:97;kusbasi:32,un:14,yogurt:25,yumurta:7.1,tereyagi:6.3,tuz:1.7;sehriye:27,domates:26,tereyagi:3.8,tuz:1.8;domates:115,pirinc:21,tereyagi:3.9,tuz:1.8;' +
+'mantar:45,x_krema:20,un:10,sut:40,tuz:1.7;brokoli:86,patates:23,x_krema:12,sut:25,tuz:1.7;x_kuzu:50,x_iskembe:49,sarimsak:12,tuz:1.6;yogurt:77,x_bugday:16,nohut:10,tuz:1.7;lahana:66,kuru_fasulye:19,misir_unu:6.9,aycicek:3.5,tuz:1.8;x_beyaz_balik:68,patates:46,havuc:18,zeytinyagi:2.9,tuz:1.6;' +
+'tavuk_gogus:35,sehriye:16,havuc:10,tereyagi:3.5,tuz:1.7;y_mercimek:26,eriste:12,sogan:7.6,tereyagi:4.2,tuz:1.8;x_kuzu:62,kusbasi:44,pirinc:23,tuz:2;kasar:56,misir_unu:22,tereyagi:18,tuz:0.1;yumurta:48,suzme_yogurt:130,tereyagi:11,tuz:1.4;yumurta:94,x_pastirma:28,tereyagi:9.8;' +
+'yumurta:115,kiyma:43,tereyagi:9.3,tuz:0.7;yumurta:159,kiyma:6.7,tereyagi:7.3,tuz:0.8;yumurta:84,patates:114,aycicek:8,tuz:1.4;ekmek:50,yumurta:44,aycicek:6.9,tuz:0.1;x_krema:30,bal:20;ceviz:5.6,biber_salca:5.9,zeytinyagi:1.5,ekmek:2.6;' +
 'cokelek:50;kasar:25;kasar:27;labne:20;sucuk:40;x_pastirma:30;' +
-'kusbasi:67,aycicek:5.2;zeytin:17;tahin:15;pekmez:20;un:35,aycicek:5.4,tereyagi:4,sut:6.4;un:24,beyaz_peynir:17,aycicek:6.8,yumurta:6.2;' +
-'un:40,kiyma:39,aycicek:11,sogan:5.9;un:40,ispanak:40,aycicek:12,beyaz_peynir:13;un:46,patates:34,aycicek:14;un:37,kiyma:27,aycicek:11,sogan:5;un:31,aycicek:8.1,tereyagi:5.5,sut:6.9;un:72,patates:51,aycicek:12;' +
-'un:70,kiyma:51,aycicek:8.6;un:69,ispanak:53,beyaz_peynir:15,aycicek:9.1;don_bamya:168,kusbasi:50,domates:27,aycicek:9;don_bamya:157,domates:32,sogan:11,zeytinyagi:8.6;don_bezelye:139,kusbasi:43,havuc:21,aycicek:8.4;kusbasi:53,patates:116,patlican:33,domates:30,biber:15,aycicek:8;' +
-'patates:146,kiyma:54,domates:25,aycicek:5.7;kabak:261,kusbasi:46,domates:26,aycicek:7.9;karnabahar:201,kiyma:50,salca:3.9;lahana:118,kiyma:46,pirinc:11,aycicek:3,salca:2.3;lahana:130,kiyma:51,pirinc:23,aycicek:5.1,salca:2.8;x_asma_yapragi:42,kiyma:44,pirinc:24,aycicek:5.6;' +
-'dolmalik_biber:101,pirinc:38,sogan:20,zeytinyagi:12;kereviz:117,havuc:20,portakal:10,zeytinyagi:8.6;ispanak:159,zeytinyagi:7.3,pirinc:5.4;x_bakla:122,zeytinyagi:8.3,sogan:18;patlican:180,kiyma:118,domates:33,aycicek:7.9,sogan:18;patlican:129,x_kuzu:115,yogurt:81;' +
-'x_kuzu:132,lavas:65,yogurt:70,domates:35;x_kuzu:107,kusbasi:59;x_kuzu:71,kusbasi:82;kusbasi:177,aycicek:8.3;kusbasi:179;x_ciger:124,un:9.3,aycicek:13;' +
-'x_ciger:123,aycicek:4.7;kusbasi:141,biber:49,domates:45,aycicek:15;kusbasi:131,biber:53,domates:48,aycicek:12;kusbasi:111,patates:62,patlican:27,domates:26,biber:13,aycicek:9.9;tavuk_gogus:121,biber:32,domates:32,sogan:17,aycicek:6.7,seker:7.6;x_kuzu:88,kusbasi:46;' +
-'kiyma:139,ekmek:11;kiyma:135,ekmek:11;kiyma:130,ekmek:15;kiyma:110,ekmek:15;kiyma:71,pirinc:12,patates:27,havuc:13,salca:2.9;kiyma:71,pirinc:14,patates:28,havuc:13,salca:3.1;' +
-'kiyma:84,patates:112,domates:43,aycicek:3.8;kiyma:98,ekmek:18;x_hindi:193;tavuk_but:172,aycicek:6;tavuk_gogus:194;tavuk_gogus:107,mantar:110,sogan:28,aycicek:8.9;' +
-'x_bugday:57,kusbasi:43,tereyagi:9.7;hamsi:151;x_yagli_balik:160;x_yagli_balik:123,un:13,aycicek:6.3;x_beyaz_balik:120,un:13,aycicek:8.4;x_yagli_balik:187;' +
-'x_yagli_balik:129;x_midye:125,un:17,aycicek:13;x_karides:139,tereyagi:14;x_midye:70,un:22,aycicek:14;pirinc:50,tereyagi:7.7,kuru_uzum:2.7,x_antep:5.4;pirinc:53,domates:15,tereyagi:7;' +
-'bulgur:45,domates:12,biber:6,sogan:6,aycicek:4.4;bulgur:40,y_mercimek:17,aycicek:5.3;pirinc:37,tavuk_gogus:44,un:21,tereyagi:14,badem:5.8;pirinc:51,hamsi:82,tereyagi:11;makarna:53,kiyma:39,domates_kons:33,aycicek:6.2,kasar:8;makarna:76,yogurt:70,tereyagi:7.1;' +
-'un:116,kiyma:104,domates:15,tereyagi:4.2;un:114,kiyma:43,kasar:37,sucuk:13,tereyagi:6;un:95,kiyma:86,domates:13,tereyagi:3.2;un:23,kiyma:19,domates:6,sogan:3,maydanoz:1.8;ekmek:83,kiyma:105,domates:25,sogan:12;ekmek:81,sucuk:63;' +
-'ekmek:88,tavuk_but:127,marul:12,domates:20;lavas:64,x_ciger:89,sogan:18,aycicek:8.3;lavas:79,x_kuzu:129,domates:22,sogan:14;lavas:123,tavuk_but:136,domates:28,marul:18,aycicek:15;pirinc:54,kuru_fasulye:61,aycicek:13,salca:4.4;pirinc:68,kusbasi:80,x_kuzu:59,tereyagi:12;' +
-'pirinc:68,tavuk_but:78,tereyagi:9.9;x_kuzu:136;ince_bulgur:40,salca:6.6,biber_salca:3.9,zeytinyagi:3.3,maydanoz:6.3,domates:15;ekmek:89,kasar:41,sucuk:25,x_sosis:13,tereyagi:7.1;x_misir:124;x_kestane:97;' +
+'kusbasi:67,aycicek:5.2,tuz:0.3;zeytin:17;tahin:15;pekmez:20;un:35,aycicek:5.4,tereyagi:4,sut:6.4,tuz:0.5;un:24,beyaz_peynir:17,aycicek:6.8,yumurta:6.2;' +
+'un:40,kiyma:39,aycicek:11,sogan:5.9,tuz:0.9;un:40,ispanak:40,aycicek:12,beyaz_peynir:13,tuz:0.5;un:46,patates:34,aycicek:14,tuz:0.9;un:37,kiyma:27,aycicek:11,sogan:5,tuz:0.7;un:31,aycicek:8.1,tereyagi:5.5,sut:6.9,tuz:0.5;un:72,patates:51,aycicek:12,tuz:1.4;' +
+'un:70,kiyma:51,aycicek:8.6,tuz:1.3;un:69,ispanak:53,beyaz_peynir:15,aycicek:9.1,tuz:0.9;don_bamya:168,kusbasi:50,domates:27,aycicek:9,tuz:1.8;don_bamya:157,domates:32,sogan:11,zeytinyagi:8.6,tuz:1.5;don_bezelye:139,kusbasi:43,havuc:21,aycicek:8.4,tuz:1.6;kusbasi:53,patates:116,patlican:33,domates:30,biber:15,aycicek:8,tuz:1.8;' +
+'patates:146,kiyma:54,domates:25,aycicek:5.7,tuz:1.8;kabak:261,kusbasi:46,domates:26,aycicek:7.9,tuz:1.8;karnabahar:201,kiyma:50,salca:3.9,tuz:1.6;lahana:118,kiyma:46,pirinc:11,aycicek:3,salca:2.3,tuz:1.8;lahana:130,kiyma:51,pirinc:23,aycicek:5.1,salca:2.8,tuz:1.6;x_asma_yapragi:42,kiyma:44,pirinc:24,aycicek:5.6;' +
+'dolmalik_biber:101,pirinc:38,sogan:20,zeytinyagi:12,tuz:1.8;kereviz:117,havuc:20,portakal:10,zeytinyagi:8.6,tuz:1.2;ispanak:159,zeytinyagi:7.3,pirinc:5.4,tuz:1.2;x_bakla:122,zeytinyagi:8.3,sogan:18,tuz:1.4;patlican:180,kiyma:118,domates:33,aycicek:7.9,sogan:18,tuz:2.1;patlican:129,x_kuzu:115,yogurt:81,tuz:2;' +
+'x_kuzu:132,lavas:65,yogurt:70,domates:35,tuz:1.6;x_kuzu:107,kusbasi:59,tuz:0.9;x_kuzu:71,kusbasi:82,tuz:0.9;kusbasi:177,aycicek:8.3,tuz:0.9;kusbasi:179,tuz:0.9;x_ciger:124,un:9.3,aycicek:13,tuz:0.9;' +
+'x_ciger:123,aycicek:4.7,tuz:0.9;kusbasi:141,biber:49,domates:45,aycicek:15,tuz:1.3;kusbasi:131,biber:53,domates:48,aycicek:12,tuz:1.3;kusbasi:111,patates:62,patlican:27,domates:26,biber:13,aycicek:9.9,tuz:1.7;tavuk_gogus:121,biber:32,domates:32,sogan:17,aycicek:6.7,seker:7.6,tuz:1.8;x_kuzu:88,kusbasi:46,tuz:0.7;' +
+'kiyma:139,ekmek:11,tuz:0.8;kiyma:135,ekmek:11,tuz:0.8;kiyma:130,ekmek:15,tuz:0.7;kiyma:110,ekmek:15,tuz:0.5;kiyma:71,pirinc:12,patates:27,havuc:13,salca:2.9,tuz:1.7;kiyma:71,pirinc:14,patates:28,havuc:13,salca:3.1,tuz:1.7;' +
+'kiyma:84,patates:112,domates:43,aycicek:3.8,tuz:1.8;kiyma:98,ekmek:18,tuz:0.8;x_hindi:193,tuz:0.6;tavuk_but:172,aycicek:6,tuz:0.7;tavuk_gogus:194,tuz:0.9;tavuk_gogus:107,mantar:110,sogan:28,aycicek:8.9,tuz:1.6;' +
+'x_bugday:57,kusbasi:43,tereyagi:9.7,tuz:1.9;hamsi:151,tuz:1.1;x_yagli_balik:160,tuz:0.8;x_yagli_balik:123,un:13,aycicek:6.3,tuz:0.9;x_beyaz_balik:120,un:13,aycicek:8.4,tuz:0.9;x_yagli_balik:187,tuz:1.2;' +
+'x_yagli_balik:129,tuz:0.9;x_midye:125,un:17,aycicek:13,tuz:0.3;x_karides:139,tereyagi:14,tuz:0.5;x_midye:70,un:22,aycicek:14,tuz:0.4;pirinc:50,tereyagi:7.7,kuru_uzum:2.7,x_antep:5.4,tuz:1;pirinc:53,domates:15,tereyagi:7,tuz:1;' +
+'bulgur:45,domates:12,biber:6,sogan:6,aycicek:4.4,tuz:0.9;bulgur:40,y_mercimek:17,aycicek:5.3,tuz:1.1;pirinc:37,tavuk_gogus:44,un:21,tereyagi:14,badem:5.8,tuz:1.6;pirinc:51,hamsi:82,tereyagi:11,tuz:1.4;makarna:53,kiyma:39,domates_kons:33,aycicek:6.2,kasar:8,tuz:1.1;makarna:76,yogurt:70,tereyagi:7.1,tuz:1.3;' +
+'un:116,kiyma:104,domates:15,tereyagi:4.2,tuz:3.5;un:114,kiyma:43,kasar:37,sucuk:13,tereyagi:6,tuz:2.5;un:95,kiyma:86,domates:13,tereyagi:3.2,tuz:2.9;un:23,kiyma:19,domates:6,sogan:3,maydanoz:1.8,tuz:0.7;ekmek:83,kiyma:105,domates:25,sogan:12,tuz:1.9;ekmek:81,sucuk:63;' +
+'ekmek:88,tavuk_but:127,marul:12,domates:20,tuz:1.7;lavas:64,x_ciger:89,sogan:18,aycicek:8.3,tuz:1.7;lavas:79,x_kuzu:129,domates:22,sogan:14,tuz:2.2;lavas:123,tavuk_but:136,domates:28,marul:18,aycicek:15,tuz:2.4;pirinc:54,kuru_fasulye:61,aycicek:13,salca:4.4,tuz:4.8;pirinc:68,kusbasi:80,x_kuzu:59,tereyagi:12,tuz:4.1;' +
+'pirinc:68,tavuk_but:78,tereyagi:9.9,tuz:2.9;x_kuzu:136,tuz:1.6;ince_bulgur:40,salca:6.6,biber_salca:3.9,zeytinyagi:3.3,maydanoz:6.3,domates:15,tuz:1.4;ekmek:89,kasar:41,sucuk:25,x_sosis:13,tereyagi:7.1,tuz:0.4;x_misir:124;x_kestane:97,tuz:0.4;' +
 'un:42,sut:48,yumurta:11,seker:21,tereyagi:20,x_cikolata_sutlu:36,muz:47;un:19,seker:18,tereyagi:12,x_antep:7.3,x_krema:5.7;un:35,seker:26,tereyagi:20,ceviz:14;un:22,seker:15,tereyagi:7.6,ceviz:7.4;un:22,seker:24,tereyagi:11,ceviz:7.6;un:32,seker:27,tereyagi:11,ceviz:10;' +
 'un:21,seker:30,aycicek:9.2,yumurta:3.7,tereyagi:2.7;un:29,seker:28,aycicek:9.1,yumurta:4.5,tereyagi:2.7;un:40,seker:23,aycicek:3.6,yumurta:6.7,tereyagi:1.7;un:32,seker:22,aycicek:11,yumurta:5.5,tereyagi:3.2;un:28,seker:16,aycicek:12,yumurta:4.8,tereyagi:3.4;balkabagi:119,seker:37,ceviz:7.7;' +
 'x_ayva:153,seker:28;sut:199,seker:22,pirinc:5.6;sut:176,seker:19,pirinc:3.1;sut:198,seker:28,pirinc:6.9;sut:140,seker:24,x_kakao:12;sut:172,seker:19,pirinc:3.5;' +
 'sut:106,seker:23,un:21,x_krema:24,yumurta:12;un:36,seker:20,tereyagi:17,x_antep:18,x_krema:9.7;x_dondurma:98;seker:13,un:6.5,tereyagi:5.9;havuc:24,seker:23,ceviz:4.7;pekmez:26,ceviz:7.8,un:5.3;' +
 'kuru_uzum:27;x_uzum:134;x_cay:200;x_kola:246;x_kola:229;x_kola:134;' +
-'sut:162,x_kakao:15,seker:17,x_kahve:20;x_bira:464;;x_sarap:153;domates:51,biber:17,sogan:9.6,zeytinyagi:3.8,biber_salca:6;patlican:99,tahin:6.7,zeytinyagi:5.2;' +
-'patlican:88,yogurt:33,domates:12,aycicek:6.8;patlican:151,domates:21,sogan:15,zeytinyagi:12;x_kuru_bakla:28,zeytinyagi:5.6,sogan:8.1;suzme_yogurt:47,zeytinyagi:4.2,sarimsak:2.1;ceviz:6.8,biber_salca:13,zeytinyagi:4.5,ekmek:5.6;patates:41,x_mayonez:18,havuc:6,don_bezelye:6.1;' +
-'x_beyaz_balik:7.2,ekmek:7.7,zeytinyagi:14;semizotu:118,zeytinyagi:6.5;havuc:63,suzme_yogurt:24,zeytinyagi:4,ceviz:2.5;semizotu:120,suzme_yogurt:35,zeytinyagi:3.8;domates:98,sogan:21,biber:21,ceviz:17,zeytinyagi:4.8,nar_eksisi:7.2;domates:91,salatalik:72,biber:17,sogan:13,zeytinyagi:7.6,maydanoz:7.6;' +
-'roka:81,domates:26,zeytinyagi:6.4;y_mercimek:37,zeytinyagi:6.5,sogan:7.4,maydanoz:4.5;ayran:300;kuru_incir:40;kuru_uzum:29;x_kabak_cekirdegi:21;' +
+'sut:162,x_kakao:15,seker:17,x_kahve:20;x_bira:464;;x_sarap:153;domates:51,biber:17,sogan:9.6,zeytinyagi:3.8,biber_salca:6;patlican:99,tahin:6.7,zeytinyagi:5.2,tuz:0.7;' +
+'patlican:88,yogurt:33,domates:12,aycicek:6.8,tuz:0.7;patlican:151,domates:21,sogan:15,zeytinyagi:12,tuz:1.1;x_kuru_bakla:28,zeytinyagi:5.6,sogan:8.1,tuz:0.7;suzme_yogurt:47,zeytinyagi:4.2,sarimsak:2.1,tuz:0.4;ceviz:6.8,biber_salca:13,zeytinyagi:4.5,ekmek:5.6;patates:41,x_mayonez:18,havuc:6,don_bezelye:6.1,tuz:0.3;' +
+'x_beyaz_balik:7.2,ekmek:7.7,zeytinyagi:14,tuz:0.2;semizotu:118,zeytinyagi:6.5,tuz:0.6;havuc:63,suzme_yogurt:24,zeytinyagi:4,ceviz:2.5,tuz:0.4;semizotu:120,suzme_yogurt:35,zeytinyagi:3.8,tuz:0.9;domates:98,sogan:21,biber:21,ceviz:17,zeytinyagi:4.8,nar_eksisi:7.2,tuz:1.4;domates:91,salatalik:72,biber:17,sogan:13,zeytinyagi:7.6,maydanoz:7.6,tuz:1.1;' +
+'roka:81,domates:26,zeytinyagi:6.4,tuz:0.7;y_mercimek:37,zeytinyagi:6.5,sogan:7.4,maydanoz:4.5,tuz:1.1;ayran:300;kuru_incir:40;kuru_uzum:29;x_kabak_cekirdegi:21;' +
 'x_kaju:21;findik:10,badem:12,x_kaju:6.5;x_hurma_trabzon:150;x_ayva:200;x_greyfurt:145;x_kayisi:83;' +
-'x_orman_meyvesi:105;avokado:100;pirinc:19,seker:0.5,salatalik:3.6,somon:15;pirinc:19,salatalik:3.6,ton:12;pirinc:18,seker:0.9,salatalik:3.3,x_karides:17;pirinc:37,salatalik:5.3;' +
-'pirinc:33,seker:2.1,salatalik:5.5,somon:25;pirinc:34,seker:1.4,salatalik:5.6,ton:19;pirinc:55,seker:4.7,salatalik:10,x_beyaz_balik:25,avokado:39;pirinc:53,seker:4.7,salatalik:10,somon:33,avokado:19,labne:29;pirinc:60,seker:4.1,salatalik:11,x_karides:37,un:13,aycicek:17;pirinc:92,seker:5.5,salatalik:15,somon:65;' +
-'somon:76;x_soya_sosu:16;x_edamame:100;x_tofu:27,x_soya_sosu:6.8,pirinc:6.3;makarna:85,tavuk_gogus:52,aycicek:14,havuc:25,x_soya_sosu:8.7,yumurta:12;makarna:72,tavuk_gogus:52,aycicek:12,havuc:15,x_soya_sosu:5.8,yumurta:8.6;' +
-'makarna:76,aycicek:9.8,havuc:24,lahana:24,x_soya_sosu:5.4;makarna:54,aycicek:12,havuc:6.5,lahana:6.4,x_soya_sosu:1.7;pirinc:69,tavuk_but:68,tereyagi:13;tavuk_gogus:95,biber:39,domates:38,sogan:23,aycicek:15,seker:28;un:35,lahana:22,havuc:9.7,aycicek:10;un:31,kiyma:23,lahana:20,aycicek:4.8;' +
-'makarna:85,tavuk_gogus:47,aycicek:16,havuc:15,x_soya_sosu:5.7,yumurta:8.5;tavuk_gogus:113,biber:32,domates:32,sogan:17,aycicek:21,seker:7.6;pirinc:76,somon:107,avokado:34,x_soya_sosu:6.9,salatalik:35;lavas:48,kiyma:63,kons_fasulye:13,kasar:13,domates:16;lavas:111,kiyma:76,kons_fasulye:26,kasar:17,domates:30;lavas:71,tavuk_but:103,domates:16,marul:10,aycicek:17;' +
-'lavas:74,tavuk_but:118,domates:24,marul:15,aycicek:12;x_cips:75,kasar:22,domates:17;avokado:48;nohut:54,aycicek:14,sogan:4.7;nohut:42,lavas:63,aycicek:11,tahin:11,marul:25;tavuk_gogus:102,un:26,aycicek:16,yumurta:7.8;' +
-'makarna:50,kiyma:73,domates_kons:45,aycicek:7.4,kasar:15;makarna:87,kiyma:59,domates_kons:53,aycicek:2.6,kasar:12;makarna:82,tavuk_gogus:71,x_krema:76,kasar:19;makarna:94,domates_kons:30,zeytinyagi:9.5;makarna:82,zeytinyagi:17,kasar:14,x_kaju:9;pirinc:63,tereyagi:20,sehriye:21;' +
-'un:79,kasar:41,domates_kons:30,x_sosis:12,zeytinyagi:3.8;lavas:80,tavuk_but:105,domates:20,marul:13,aycicek:12;patates:188,zeytinyagi:9.8,taze_sogan:9.9,maydanoz:5.7;patates:165,x_mayonez:29,havuc:17,don_bezelye:12;tavuk_gogus:106,marul:109,x_mayonez:26,kasar:11,ekmek:20;makarna:49,x_mayonez:21,kons_misir:16,havuc:9.7;' +
-'x_kinoa:65,domates:38,salatalik:38,zeytinyagi:9.5;domates:108,salatalik:106,beyaz_peynir:32,zeytin:15,zeytinyagi:8;lahana:110,havuc:37,x_mayonez:20;kons_nohut:143,domates:20,zeytinyagi:8,maydanoz:6.2;x_borulce:47,zeytinyagi:8.4,sogan:12;x_pancar:165,zeytinyagi:4.7;' +
-'havuc:128,zeytinyagi:4.2,limon:7.5;marul:106,roka:19,salatalik:25;beyaz_peynir:23,zeytinyagi:2.5,ceviz:5.7;zeytinyagi:10;x_mayonez:15;salca:6.8,seker:2.9;' +
+'x_orman_meyvesi:105;avokado:100;pirinc:19,seker:0.5,salatalik:3.6,somon:15,tuz:0.7;pirinc:19,salatalik:3.6,ton:12,tuz:0.6;pirinc:18,seker:0.9,salatalik:3.3,x_karides:17,tuz:0.5;pirinc:37,salatalik:5.3,tuz:1;' +
+'pirinc:33,seker:2.1,salatalik:5.5,somon:25,tuz:1;pirinc:34,seker:1.4,salatalik:5.6,ton:19,tuz:0.9;pirinc:55,seker:4.7,salatalik:10,x_beyaz_balik:25,avokado:39,tuz:1.9;pirinc:53,seker:4.7,salatalik:10,somon:33,avokado:19,labne:29,tuz:1.7;pirinc:60,seker:4.1,salatalik:11,x_karides:37,un:13,aycicek:17,tuz:1.9;pirinc:92,seker:5.5,salatalik:15,somon:65,tuz:2.8;' +
+'somon:76,tuz:0.6;x_soya_sosu:16;x_edamame:100,tuz:0.6;x_tofu:27,x_soya_sosu:6.8,pirinc:6.3,tuz:1.4;makarna:85,tavuk_gogus:52,aycicek:14,havuc:25,x_soya_sosu:8.7,yumurta:12,tuz:3.5;makarna:72,tavuk_gogus:52,aycicek:12,havuc:15,x_soya_sosu:5.8,yumurta:8.6,tuz:2;' +
+'makarna:76,aycicek:9.8,havuc:24,lahana:24,x_soya_sosu:5.4,tuz:2.1;makarna:54,aycicek:12,havuc:6.5,lahana:6.4,x_soya_sosu:1.7,tuz:3;pirinc:69,tavuk_but:68,tereyagi:13,tuz:2.3;tavuk_gogus:95,biber:39,domates:38,sogan:23,aycicek:15,seker:28,tuz:2.3;un:35,lahana:22,havuc:9.7,aycicek:10,tuz:1;un:31,kiyma:23,lahana:20,aycicek:4.8,tuz:0.9;' +
+'makarna:85,tavuk_gogus:47,aycicek:16,havuc:15,x_soya_sosu:5.7,yumurta:8.5,tuz:2;tavuk_gogus:113,biber:32,domates:32,sogan:17,aycicek:21,seker:7.6,tuz:2.3;pirinc:76,somon:107,avokado:34,x_soya_sosu:6.9,salatalik:35,tuz:2.3;lavas:48,kiyma:63,kons_fasulye:13,kasar:13,domates:16,tuz:0.5;lavas:111,kiyma:76,kons_fasulye:26,kasar:17,domates:30,tuz:0.9;lavas:71,tavuk_but:103,domates:16,marul:10,aycicek:17,tuz:0.8;' +
+'lavas:74,tavuk_but:118,domates:24,marul:15,aycicek:12,tuz:1.7;x_cips:75,kasar:22,domates:17,tuz:0.1;avokado:48,tuz:0.5;nohut:54,aycicek:14,sogan:4.7,tuz:0.9;nohut:42,lavas:63,aycicek:11,tahin:11,marul:25,tuz:1.6;tavuk_gogus:102,un:26,aycicek:16,yumurta:7.8,tuz:1.3;' +
+'makarna:50,kiyma:73,domates_kons:45,aycicek:7.4,kasar:15,tuz:2.4;makarna:87,kiyma:59,domates_kons:53,aycicek:2.6,kasar:12,tuz:2.9;makarna:82,tavuk_gogus:71,x_krema:76,kasar:19,tuz:2.9;makarna:94,domates_kons:30,zeytinyagi:9.5,tuz:2.8;makarna:82,zeytinyagi:17,kasar:14,x_kaju:9,tuz:2.7;pirinc:63,tereyagi:20,sehriye:21,tuz:2.9;' +
+'un:79,kasar:41,domates_kons:30,x_sosis:12,zeytinyagi:3.8,tuz:0.8;lavas:80,tavuk_but:105,domates:20,marul:13,aycicek:12,tuz:1.2;patates:188,zeytinyagi:9.8,taze_sogan:9.9,maydanoz:5.7,tuz:1.4;patates:165,x_mayonez:29,havuc:17,don_bezelye:12,tuz:0.9;tavuk_gogus:106,marul:109,x_mayonez:26,kasar:11,ekmek:20,tuz:1.1;makarna:49,x_mayonez:21,kons_misir:16,havuc:9.7,tuz:1;' +
+'x_kinoa:65,domates:38,salatalik:38,zeytinyagi:9.5,tuz:1.8;domates:108,salatalik:106,beyaz_peynir:32,zeytin:15,zeytinyagi:8,tuz:0.3;lahana:110,havuc:37,x_mayonez:20,tuz:0.6;kons_nohut:143,domates:20,zeytinyagi:8,maydanoz:6.2,tuz:0.5;x_borulce:47,zeytinyagi:8.4,sogan:12,tuz:1.4;x_pancar:165,zeytinyagi:4.7,tuz:0.8;' +
+'havuc:128,zeytinyagi:4.2,limon:7.5,tuz:0.9;marul:106,roka:19,salatalik:25;beyaz_peynir:23,zeytinyagi:2.5,ceviz:5.7;zeytinyagi:10;x_mayonez:15;salca:6.8,seker:2.9;' +
 'nar_eksisi:6.8;domates:120;salatalik:118;havuc:70;marul:49;brokoli:135;' +
-'karnabahar:132;ispanak:134;kabak:151;don_bezelye:101;kons_misir:62;kapya:112;' +
-'patlican:109,domates:18,sogan:14;kabak:75,patlican:96,kapya:58,mantar:21,zeytinyagi:7.8;mantar:160,tereyagi:7.4;patates:218;x_tatli_patates:184;somon:151;' +
-'tavuk_but:157,aycicek:8.2;tavuk_but:140,aycicek:4.9;tavuk_but:186,aycicek:4.9;tavuk_gogus:139,biber:39,domates:38,sogan:20,aycicek:11,seker:10;kusbasi:189,aycicek:5.3;kusbasi:126,patates:62,patlican:27,domates:26,biber:13,aycicek:7.9;' +
-'x_karides:124;kons_nohut:168;y_mercimek:53;x_tofu:100;x_esmer_pirinc:52,zeytinyagi:1.1;x_kinoa:51;' +
-'tb_makarna:74;x_karabugday:40;bulgur:55,domates:15,biber:7.8,sogan:8.3,aycicek:6.7;makarna:77,tavuk_gogus:64,x_krema:46,kasar:13;tavuk_gogus:24,x_krema:27,un:14,sut:51;balkabagi:167,x_krema:14,sogan:14,patates:31;' +
-'don_bezelye:120,patates:22,tereyagi:4.9;havuc:119,patates:30,x_krema:11;un:38,aycicek:8,tereyagi:5.4,sut:7;un:39,tereyagi:15,bitter:8.7,sut:7.7;un:29,sut:37,yumurta:18,seker:6.4,tereyagi:7.7;un:14,sut:23,yumurta:12,seker:2.5,tereyagi:3.2;' +
-'yulaf:35,bal:8.4,findik:6.7,aycicek:3;yulaf:40;x_chia:13;tb_ekmek:43,avokado:90;tb_ekmek:29,fistik_ezmesi:18;x_yumurta_aki:33;' +
+'karnabahar:132;ispanak:134;kabak:151;don_bezelye:101;kons_misir:62;kapya:112,tuz:0.5;' +
+'patlican:109,domates:18,sogan:14,tuz:0.7;kabak:75,patlican:96,kapya:58,mantar:21,zeytinyagi:7.8,tuz:0.9;mantar:160,tereyagi:7.4,tuz:0.7;patates:218,tuz:0.8;x_tatli_patates:184,tuz:0.4;somon:151,tuz:0.9;' +
+'tavuk_but:157,aycicek:8.2,tuz:0.8;tavuk_but:140,aycicek:4.9,tuz:0.6;tavuk_but:186,aycicek:4.9,tuz:0.7;tavuk_gogus:139,biber:39,domates:38,sogan:20,aycicek:11,seker:10,tuz:2.2;kusbasi:189,aycicek:5.3,tuz:0.9;kusbasi:126,patates:62,patlican:27,domates:26,biber:13,aycicek:7.9,tuz:1.7;' +
+'x_karides:124;kons_nohut:168;y_mercimek:53;x_tofu:100;x_esmer_pirinc:52,zeytinyagi:1.1,tuz:1;x_kinoa:51,tuz:0.5;' +
+'tb_makarna:74,tuz:0.6;x_karabugday:40,tuz:0.5;bulgur:55,domates:15,biber:7.8,sogan:8.3,aycicek:6.7,tuz:1.3;makarna:77,tavuk_gogus:64,x_krema:46,kasar:13,tuz:1.6;tavuk_gogus:24,x_krema:27,un:14,sut:51,tuz:1.7;balkabagi:167,x_krema:14,sogan:14,patates:31,tuz:1.8;' +
+'don_bezelye:120,patates:22,tereyagi:4.9,tuz:1.6;havuc:119,patates:30,x_krema:11,tuz:1.6;un:38,aycicek:8,tereyagi:5.4,sut:7;un:39,tereyagi:15,bitter:8.7,sut:7.7;un:29,sut:37,yumurta:18,seker:6.4,tereyagi:7.7;un:14,sut:23,yumurta:12,seker:2.5,tereyagi:3.2;' +
+'yulaf:35,bal:8.4,findik:6.7,aycicek:3;yulaf:40;x_chia:13;tb_ekmek:43,avokado:90,tuz:0.4;tb_ekmek:29,fistik_ezmesi:18;x_yumurta_aki:33;' +
 'findik:3.8,seker:10,aycicek:3.8,x_kakao:2.2;labne:21;x_hellim:60;kasar:44;kasar:22;x_hindi:37;' +
 'somon:53;x_sosis:42;x_sosis:76;tb_ekmek:36;ekmek:59;ekmek:57;' +
 'ekmek:43;ekmek:40;yogurt:128,seker:17,x_cilek:7.6;x_light_suzme:157;x_badem_sutu:200;x_yulaf_sutu:200;' +
 'x_tropik:124;x_tropik:155;x_orman_meyvesi:100;x_orman_meyvesi:109;x_orman_meyvesi:99;x_kiraz:83;' +
-'limon:47;elma:61,muz:43,portakal:43,x_cilek:42;ekmek:64,tavuk_but:86,un:11,aycicek:14,x_mayonez:6.7,marul:10;ekmek:57,kiyma:61,kasar:14,domates:7.5;tavuk_gogus:54,un:22,aycicek:16,yumurta:5.1;tavuk_gogus:141,un:24,aycicek:26,yumurta:11;' +
-'x_patates_kizartma:115;x_patates_kizartma:158;ekmek:48,x_sosis:70;ekmek:76,tavuk_but:113,marul:9.8,domates:16;ekmek:76,ton:59,x_mayonez:16,marul:10;lavas:80,tavuk_but:114,domates:20,marul:13,aycicek:7.6;' +
-'lavas:79,kiyma:116,domates:25,sogan:12;x_cips:40;x_cips:36;misir_unu:24,aycicek:6.1;un:27,aycicek:5;un:41,aycicek:2.1;' +
+'limon:47;elma:61,muz:43,portakal:43,x_cilek:42;ekmek:64,tavuk_but:86,un:11,aycicek:14,x_mayonez:6.7,marul:10,tuz:1.3;ekmek:57,kiyma:61,kasar:14,domates:7.5,tuz:0.8;tavuk_gogus:54,un:22,aycicek:16,yumurta:5.1,tuz:1.2;tavuk_gogus:141,un:24,aycicek:26,yumurta:11,tuz:2.3;' +
+'x_patates_kizartma:115,tuz:0.6;x_patates_kizartma:158,tuz:1;ekmek:48,x_sosis:70;ekmek:76,tavuk_but:113,marul:9.8,domates:16,tuz:1.2;ekmek:76,ton:59,x_mayonez:16,marul:10,tuz:0.6;lavas:80,tavuk_but:114,domates:20,marul:13,aycicek:7.6,tuz:1.8;' +
+'lavas:79,kiyma:116,domates:25,sogan:12,tuz:1.9;x_cips:40;x_cips:36;misir_unu:24,aycicek:6.1;un:27,aycicek:5;un:41,aycicek:2.1;' +
 'pirinc:19;x_cikolata_sutlu:29,un:2.9,seker:2.5;x_cikolata_sutlu:37,un:5.5,seker:5.1;un:11,seker:11,tereyagi:6.3,yumurta:3,sut:3,x_kakao:0.9;un:12,seker:8.8,tereyagi:5.7,yumurta:3.6,sut:3.2,x_kakao:1.2;x_jelatin:41;' +
 'x_whey:22,yulaf:14,bitter:12,bal:5.1;x_whey:31;x_kahve:257;x_kahve:31,seker:0.5;sut:207,x_kahve:47;sut:248,x_kahve:68;' +
 'sut:213,x_kakao:25,seker:22,x_kahve:34;sut:139,seker:43,x_krema:19,x_kahve:105;seker:13,aycicek:2.6,x_kahve:1.8;x_kahve:64,seker:8.6;x_cay:200;x_enerji:254;' +
@@ -1298,34 +1359,45 @@ const FOOD_MIX = (
 'un:33,seker:25,tereyagi:20,yumurta:11,sut:10,x_kakao:3.6;sut:83,seker:24,un:14,x_krema:32,yumurta:9.6;un:29,seker:27,tereyagi:22,yumurta:12,sut:12,x_kakao:3.3;un:15,seker:4.2,tereyagi:9.3,yumurta:8,sut:6.4,x_kakao:2.5;un:13,seker:8.6,tereyagi:5.1,yumurta:3.7,sut:3.2,x_kakao:1.2;sut:116,seker:20,x_kakao:9.4;' +
 'x_dondurma:109;un:14,seker:31,tereyagi:15,yumurta:7.2,sut:11,x_kakao:1.4;un:24,seker:20,tereyagi:18,yumurta:8.7,sut:8.1,x_kakao:2.7;un:28,seker:26,tereyagi:17,yumurta:9.7,sut:9.9,x_kakao:2.9;;x_whey:29,sut:312;' +
 'x_whey_izole:31;x_whey:26;;x_whey:32,seker:33,yulaf:36;sut:121,x_whey:19,seker:6.4;ayran:152,x_whey:21;' +
-'x_whey:14,x_cikolata_sutlu:21;sut:104,x_whey:13,x_kahve:76;yulaf:47,x_whey:18,sut:234;yulaf:23,x_whey:16,yumurta:48,muz:21;yulaf:53,x_whey:28,muz:78,sut:159;tavuk_gogus:178,pirinc:71;' +
-'tavuk_gogus:163,bulgur:57,domates:40,salatalik:40,zeytinyagi:6.9;tavuk_gogus:117,x_kinoa:63,avokado:28,domates:35;somon:118,pirinc:61,salatalik:35,avokado:7.9;makarna:77,ton:72,zeytinyagi:2.4;sut:232,muz:131,fistik_ezmesi:20;pirinc:16,fistik_ezmesi:17;' +
-'lor:147,yulaf:21,muz:68,bal:7.3;x_yumurta_aki:138,zeytinyagi:3.7;tavuk_gogus:138;x_hindi:90,ekmek:8.6,sogan:5.9,zeytinyagi:7.4;x_ton_su:80;suzme_yogurt:153,bal:16;' +
-'x_izotonik:16;seker:25;yumurta:101;yumurta:101,tereyagi:6.3,sut:13;yumurta:106,biber:50,domates:47,zeytinyagi:4.8;yumurta:99,mantar:66,tereyagi:6.6;' +
-'yumurta:92,kasar:24,tereyagi:4.5;yumurta:92,ispanak:87,zeytinyagi:4.9;yumurta:75,domates:125,biber:35,beyaz_peynir:28,zeytinyagi:6;tb_ekmek:28;ekmek:25;tb_ekmek:25;' +
-'ekmek:81;un:42,aycicek:4.1;misir_unu:37,yogurt:14,aycicek:2.3;x_misir_gevregi:25,sut:190,x_kakao:5.8,seker:9.5;yulaf:29,kuru_uzum:9.4,findik:1.7,x_misir_gevregi:7.3;yulaf:40;' +
+'x_whey:14,x_cikolata_sutlu:21;sut:104,x_whey:13,x_kahve:76;yulaf:47,x_whey:18,sut:234;yulaf:23,x_whey:16,yumurta:48,muz:21;yulaf:53,x_whey:28,muz:78,sut:159,tuz:1.5;tavuk_gogus:178,pirinc:71,tuz:1.6;' +
+'tavuk_gogus:163,bulgur:57,domates:40,salatalik:40,zeytinyagi:6.9,tuz:1.8;tavuk_gogus:117,x_kinoa:63,avokado:28,domates:35,tuz:1.7;somon:118,pirinc:61,salatalik:35,avokado:7.9,tuz:1.6;makarna:77,ton:72,zeytinyagi:2.4,tuz:0.8;sut:232,muz:131,fistik_ezmesi:20;pirinc:16,fistik_ezmesi:17;' +
+'lor:147,yulaf:21,muz:68,bal:7.3,tuz:1.3;x_yumurta_aki:138,zeytinyagi:3.7,tuz:0.1;tavuk_gogus:138;x_hindi:90,ekmek:8.6,sogan:5.9,zeytinyagi:7.4,tuz:0.2;x_ton_su:80;suzme_yogurt:153,bal:16;' +
+'x_izotonik:16;seker:25;yumurta:101;yumurta:101,tereyagi:6.3,sut:13,tuz:0.5;yumurta:106,biber:50,domates:47,zeytinyagi:4.8,tuz:1;yumurta:99,mantar:66,tereyagi:6.6,tuz:0.9;' +
+'yumurta:92,kasar:24,tereyagi:4.5,tuz:0.3;yumurta:92,ispanak:87,zeytinyagi:4.9,tuz:0.9;yumurta:75,domates:125,biber:35,beyaz_peynir:28,zeytinyagi:6,tuz:0.6;tb_ekmek:28;ekmek:25;tb_ekmek:25;' +
+'ekmek:81;un:42,aycicek:4.1,tuz:0.5;misir_unu:37,yogurt:14,aycicek:2.3,tuz:0.4;x_misir_gevregi:25,sut:190,x_kakao:5.8,seker:9.5;yulaf:29,kuru_uzum:9.4,findik:1.7,x_misir_gevregi:7.3;yulaf:40;' +
 'yulaf:39,sut:164,yogurt:64,x_chia:8.9,muz:40;yulaf:17;findik:16;badem:16;labne:17;beyaz_peynir:13,lor:16;' +
 'beyaz_peynir:32;kasar:11,lor:17;kasar:22;x_hindi:20,x_sosis:19;x_pastirma:21,kusbasi:11;x_pastirma:17,kusbasi:12;' +
-'x_sosis:67;simit:100,beyaz_peynir:31;simit:93,kasar:29;un:55,aycicek:12,zeytin:12;yumurta:86,beyaz_peynir:45,kasar:22,zeytin:24,ekmek:80,bal:17,tereyagi:17,domates:45,salatalik:45,sucuk:19;sut:198;' +
+'x_sosis:67;simit:100,beyaz_peynir:31;simit:93,kasar:29;un:55,aycicek:12,zeytin:12,tuz:0.2;yumurta:86,beyaz_peynir:45,kasar:22,zeytin:24,ekmek:80,bal:17,tereyagi:17,domates:45,salatalik:45,sucuk:19;sut:198;' +
 'x_yagsiz_sut:200;sut:170,seker:11,x_kakao:2.5;sut:173,seker:9.8;x_light_yogurt:200;x_light_suzme:92;kefir:150,seker:16;' +
-'ispanak:191,yumurta:59,sogan:15,zeytinyagi:7.7;tavuk_but:171,biber:41,sogan:29,aycicek:6.2;kusbasi:144,x_patates_kizartma:96,yogurt:70,domates_kons:23;kiyma:110,x_patates_kizartma:68,ekmek:13;tavuk_but:97,ekmek:14,sogan:6.2,aycicek:7;kabak:62,un:16,yumurta:17,beyaz_peynir:8.6,aycicek:10;' +
-'kabak:69,un:15,yumurta:20,beyaz_peynir:12,zeytinyagi:2.4;tavuk_gogus:115,brokoli:84,havuc:62,kapya:50,x_soya_sosu:9.6,aycicek:8.4;tavuk_but:113,kons_nohut:80,sogan:13,salca:5.1,aycicek:4.7;ince_bulgur:36,kiyma:51,nohut:20,salca:5.8,tereyagi:4.6;patlican:58,kabak:62,patates:65,taze_fasulye:31,domates:43,zeytinyagi:8.5;karnabahar:80,brokoli:53,patates:47,sut:38,kasar:16,tereyagi:13;' +
-'patlican:198,kiyma:53,domates:35,aycicek:8.7;x_kuzu:90,kusbasi:106,sogan:24,havuc:19;kusbasi:157;kiyma:107,x_kuzu:100,tavuk_but:128;x_beyaz_balik:75,ekmek:19,aycicek:7.4;hamsi:156;' +
-'x_yagli_balik:126;kiyma:109,ekmek:15;tavuk_gogus:69,un:24,aycicek:11;kons_fasulye:129,zeytinyagi:4.8,havuc:17;kuru_fasulye:51;barbunya:50;' +
-'bulgur:62,tavuk_but:84,domates:24,aycicek:6.3;pirinc:62,x_kuzu:86,havuc:36;un:68,kiyma:31;bulgur:37;pirinc:55;makarna:80;' +
-'bulgur:47,zeytinyagi:3.9;ekmek:76,tavuk_but:109,domates:16,marul:7.8;ekmek:75,kusbasi:32,x_kuzu:73,domates:16;un:45,kasar:27,sucuk:14,domates_kons:19;un:43,kasar:31,tavuk_gogus:11,domates_kons:18;un:71,kasar:44,x_sosis:13,domates_kons:30;' +
-'un:114,beyaz_peynir:69,yumurta:41,tereyagi:8.8;makarna:91,domates_kons:46,aycicek:11;pirinc:72,tavuk_gogus:79,tereyagi:14,kons_nohut:15;x_misir:139,tereyagi:6.2;patates:370,kasar:19,tereyagi:20;ekmek:85,tavuk_gogus:83,marul:18,domates:23;' +
-'k_mercimek:27,tavuk_but:81,pirinc:73,domates:60,salatalik:45,ekmek:43,aycicek:26,kuru_fasulye:20;tavuk_but:146,pirinc:79,aycicek:8.9;ekmek:72,tavuk_but:93,x_patates_kizartma:160,x_kola:330,x_mayonez:13;un:16,x_krema:6.4,don_garnitur:19;patates:220,aycicek:6.8;don_bezelye:92;' +
+'ispanak:191,yumurta:59,sogan:15,zeytinyagi:7.7,tuz:1.3;tavuk_but:171,biber:41,sogan:29,aycicek:6.2,tuz:1.1;kusbasi:144,x_patates_kizartma:96,yogurt:70,domates_kons:23,tuz:1.8;kiyma:110,x_patates_kizartma:68,ekmek:13,tuz:1.6;tavuk_but:97,ekmek:14,sogan:6.2,aycicek:7,tuz:0.5;kabak:62,un:16,yumurta:17,beyaz_peynir:8.6,aycicek:10,tuz:0.6;' +
+'kabak:69,un:15,yumurta:20,beyaz_peynir:12,zeytinyagi:2.4,tuz:0.5;tavuk_gogus:115,brokoli:84,havuc:62,kapya:50,x_soya_sosu:9.6,aycicek:8.4,tuz:0.6;tavuk_but:113,kons_nohut:80,sogan:13,salca:5.1,aycicek:4.7,tuz:1;ince_bulgur:36,kiyma:51,nohut:20,salca:5.8,tereyagi:4.6,tuz:2.1;patlican:58,kabak:62,patates:65,taze_fasulye:31,domates:43,zeytinyagi:8.5,tuz:1.9;karnabahar:80,brokoli:53,patates:47,sut:38,kasar:16,tereyagi:13,tuz:1.5;' +
+'patlican:198,kiyma:53,domates:35,aycicek:8.7,tuz:1.8;x_kuzu:90,kusbasi:106,sogan:24,havuc:19,tuz:1.6;kusbasi:157,tuz:0.9;kiyma:107,x_kuzu:100,tavuk_but:128,tuz:1.7;x_beyaz_balik:75,ekmek:19,aycicek:7.4,tuz:0.6;hamsi:156,tuz:0.7;' +
+'x_yagli_balik:126,tuz:0.5;kiyma:109,ekmek:15,tuz:0.6;tavuk_gogus:69,un:24,aycicek:11,tuz:0.8;kons_fasulye:129,zeytinyagi:4.8,havuc:17,tuz:0.5;kuru_fasulye:58;barbunya:61;' +
+'bulgur:62,tavuk_but:84,domates:24,aycicek:6.3,tuz:1.7;pirinc:62,x_kuzu:86,havuc:36,tuz:1.7;un:68,kiyma:31,tuz:1.6;bulgur:37,tuz:0.4;pirinc:55,tuz:0.5;makarna:88,tuz:0.6;' +
+'bulgur:47,zeytinyagi:3.9,tuz:0.9;ekmek:76,tavuk_but:109,domates:16,marul:7.8,tuz:1.2;ekmek:75,kusbasi:32,x_kuzu:73,domates:16,tuz:1.4;un:45,kasar:27,sucuk:14,domates_kons:19,tuz:0.6;un:43,kasar:31,tavuk_gogus:11,domates_kons:18,tuz:0.9;un:71,kasar:44,x_sosis:13,domates_kons:30,tuz:1.2;' +
+'un:114,beyaz_peynir:69,yumurta:41,tereyagi:8.8,tuz:1.6;makarna:91,domates_kons:46,aycicek:11,tuz:3.5;pirinc:72,tavuk_gogus:79,tereyagi:14,kons_nohut:15,tuz:3.5;x_misir:139,tereyagi:6.2,tuz:0.5;patates:370,kasar:19,tereyagi:20,tuz:3.9;ekmek:85,tavuk_gogus:83,marul:18,domates:23,tuz:1.7;' +
+'k_mercimek:27,tavuk_but:81,pirinc:73,domates:60,salatalik:45,ekmek:43,aycicek:26,kuru_fasulye:20,tuz:8.5;tavuk_but:146,pirinc:79,aycicek:8.9,tuz:4.6;ekmek:72,tavuk_but:93,x_patates_kizartma:160,x_kola:330,x_mayonez:13,tuz:5.8;un:16,x_krema:6.4,don_garnitur:19,tuz:2;patates:220,aycicek:6.8,tuz:0.7;don_bezelye:92;' +
 'kapya:100;biber:51;sogan:100;sarimsak:3;mantar:100;roka:30;' +
 'maydanoz:30;taze_sogan:30;ispanak:100;lahana:100;havuc:85;x_pancar:113;' +
-'taze_fasulye:124;balkabagi:154;kabak:101,un:7,aycicek:12,yogurt:37;patlican:149,aycicek:15,domates:26;biber:125,aycicek:8.8;x_midye:113,zeytinyagi:5.8;' +
+'taze_fasulye:124;balkabagi:154,tuz:0.7;kabak:101,un:7,aycicek:12,yogurt:37,tuz:1;patlican:149,aycicek:15,domates:26,tuz:1.1;biber:125,aycicek:8.8,tuz:0.7;x_midye:113,zeytinyagi:5.8,tuz:0.3;' +
 'x_seftali:142;x_kayisi:30,elma:52;kuru_kayisi:26;kuru_uzum:12,kuru_kayisi:8.3,kuru_incir:8.5;hurma:24;;' +
 'x_chia:10;tahin:8.2;findik:7.2,badem:7.2,bal:11,yer_fistigi:7.7;hurma:19,badem:5.8,yulaf:3.3;yulaf:22,bal:8.2,aycicek:4.5,seker:4.1;bitter:7.9,x_kakao:7.4,tereyagi:6.2;' +
 'x_cikolata_sutlu:24,findik:5.8;x_cikolata_sutlu:16,seker:5.6,tereyagi:3.8;un:13,seker:12,aycicek:7.4,yumurta:3.4,x_kakao:1.3;pirinc:9.4,x_cikolata_sutlu:10;misir_unu:27,aycicek:4.1;un:21,tahin:5.7,aycicek:2.7;' +
 'x_meyve_suyu:194;x_meyve_suyu:232;domates_kons:162;sut:207,x_kahve:27;sut:226,seker:25,x_cay:30;sut:205,seker:16,x_kahve:49;' +
 'x_cay:225,seker:8;x_kola:86;yulaf:32,muz:52,yumurta:37;yulaf:13,muz:12,kuru_uzum:2.9;sut:86,x_chia:29,bal:14;yogurt:81,seker:18;' +
 'x_cilek:19,seker:14;sut:166,un:4.2,seker:21;lor:44,seker:20,tereyagi:18,un:9.2,yumurta:8.8;lor:31,un:19,seker:27,tereyagi:10;un:24,seker:23,aycicek:10,ceviz:3.9;' +
-'x_light_suzme:150;x_yagli_balik:150;kiyma:100;kiyma:112,sogan:8;x_yumurta_aki:100;k_mercimek:75;'
+'x_light_suzme:150;x_yagli_balik:150,tuz:0.9;kiyma:100;kiyma:112,sogan:8,tuz:0.4;x_yumurta_aki:100;k_mercimek:75,tuz:0.6;' +
+// Eklenenler (2 Aralık 2026): ana yemekler, makarnalar, köriler
+'makarna:90,tavuk_gogus:120,x_krema:40,sut:50,x_kori:4,sogan:30,kapya:30,zeytinyagi:8,tuz:2.7;makarna:100,x_krema:40,sut:60,x_kori:4,sogan:20,tereyagi:8,tuz:2.1;makarna:90,x_hindistan_sutu:60,kapya:40,kabak:50,havuc:30,don_bezelye:30,sogan:30,x_kori:4,zeytinyagi:8,tuz:2.6;makarna:90,tavuk_gogus:110,domates_kons:120,sogan:30,sarimsak:5,zeytinyagi:10,kasar:10,tuz:2.1;makarna:90,mantar:120,x_krema:50,sut:40,tereyagi:8,sarimsak:5,kasar:10,tuz:2.4;makarna:90,tavuk_gogus:110,brokoli:100,zeytinyagi:10,sarimsak:5,kasar:15,tuz:2.1;' +
+'makarna:90,x_karides:120,domates_kons:100,sarimsak:6,zeytinyagi:12,maydanoz:5,tuz:1.3;makarna:90,kabak:60,kapya:50,mantar:50,domates:60,zeytinyagi:12,sarimsak:4,tuz:2.6;makarna:100,sucuk:40,domates_kons:80,zeytinyagi:5,tuz:0.4;makarna:100,yumurta:50,x_parmesan:20,x_pastirma:40,zeytinyagi:5,karabiber:1;makarna:90,sut:150,tereyagi:12,un:10,kasar:50,tuz:1.6;eriste:80,tavuk_gogus:100,tereyagi:10,sogan:20,tuz:1.7;' +
+'pirinc:70,patlican:120,domates:40,aycicek:20,tereyagi:5,tuz:2.1;pirinc:70,don_bezelye:40,havuc:30,tereyagi:8,tuz:1.6;bulgur:70,kusbasi:70,domates:50,salca:8,tereyagi:8,sogan:20,tuz:1.7;tavuk_gogus:150,x_hindistan_sutu:80,x_kori:5,sogan:50,domates_kons:60,aycicek:8,pirinc:70,tuz:4.4;tavuk_gogus:150,yogurt:50,x_krema:40,domates_kons:120,sogan:50,tereyagi:10,x_kori:5,tuz:2.9;tavuk_but:150,tereyagi:20,x_krema:50,domates_kons:100,sogan:30,x_kori:4,tuz:2.1;' +
+'kons_nohut:200,domates_kons:120,sogan:50,aycicek:10,x_kori:5,sarimsak:5,tuz:1.8;k_mercimek:70,domates_kons:60,sogan:40,tereyagi:10,x_kori:4,sarimsak:5,tuz:2.9;patates:100,karnabahar:100,havuc:50,don_bezelye:40,x_hindistan_sutu:80,sogan:40,x_kori:5,aycicek:8,tuz:3.4;tavuk_gogus:140,x_hindistan_sutu:120,kabak:60,patlican:60,aycicek:5,seker:5,x_kori:4,tuz:2.9;tavuk_gogus:130,un:20,yumurta:15,ekmek:20,aycicek:15,patates:60,havuc:40,sogan:40,x_kori:6,tereyagi:10,pirinc:75,tuz:4.5;pirinc:80,tavuk_but:130,yogurt:40,sogan:60,aycicek:15,x_kori:4,tuz:3.8;' +
+'tavuk_but:150,x_soya_sosu:20,bal:15,seker:5,aycicek:8,pirinc:75,tuz:0.4;tavuk_gogus:150,yer_fistigi:20,kapya:50,x_soya_sosu:15,seker:6,aycicek:12,un:6;pirinc:75,yumurta:50,don_bezelye:40,havuc:30,x_soya_sosu:12,aycicek:12,taze_sogan:15,tuz:1.5;pirinc:75,x_karides:100,yumurta:50,don_bezelye:30,x_soya_sosu:12,aycicek:12,tuz:1.1;eriste:80,kusbasi:120,kapya:50,brokoli:50,x_soya_sosu:15,aycicek:12,seker:4,tuz:1.3;pirinc:75,kiyma:80,yumurta:50,ispanak:50,havuc:40,mantar:40,aycicek:10,biber_salca:15,tuz:2.7;' +
+'tavuk_gogus:150,mantar:80,x_krema:50,sogan:40,tereyagi:10,un:5,tuz:2.5;kusbasi:150,mantar:80,x_krema:50,sogan:40,tereyagi:10,un:5,tuz:2.4;kiyma:120,kons_fasulye:150,domates_kons:150,sogan:50,aycicek:8,kimyon:2,pul_biber:2,tuz:2.1;x_beyaz_balik:150,un:25,aycicek:30,patates:200,tuz:3.3;tavuk_gogus:150,kasar:30,x_hindi:20,un:10,yumurta:20,ekmek:25,aycicek:15,tuz:1.1;lavas:120,tavuk_gogus:120,kasar:40,domates_kons:100,kons_fasulye:50,aycicek:5,tuz:0.7;' +
+'pirinc:80,x_karides:60,x_midye:40,tavuk_gogus:50,don_bezelye:30,kapya:40,domates:50,zeytinyagi:12,tuz:3.6;patlican:100,kabak:100,kapya:60,domates:100,sogan:40,zeytinyagi:15,tuz:3.2;kiyma:120,ekmek:15,sogan:20,yumurta:10,patates:200,domates:60,biber:30,salca:10,aycicek:15,tuz:2.6;tavuk_but:180,patates:200,kapya:40,sogan:30,zeytinyagi:15,salca:10,tuz:2.5;kusbasi:150,patates:80,havuc:40,don_bezelye:40,sogan:40,domates:50,tereyagi:10,tuz:2.2;kusbasi:150,kapya:40,domates:60,sogan:30,patates:60,tereyagi:8,tuz:1.9;' +
+'kusbasi:160,domates:80,biber:40,sogan:50,sarimsak:5,tereyagi:12,salca:10,tuz:1.7;kusbasi:150,sogan:100,salca:10,tereyagi:10,tuz:1.6;tavuk_but:170,patates:120,havuc:40,sogan:50,salca:10,aycicek:10,tuz:1.9;tavuk_gogus:120,don_bezelye:150,havuc:40,sogan:40,salca:10,aycicek:10,tuz:1.8;kusbasi:140,mantar:120,kapya:40,sogan:40,tereyagi:10,tuz:1.9;patlican:40,biber:20,pirinc:40,kiyma:60,salca:10,domates:30,aycicek:6,tuz:1.5;' +
+'pirasa:250,kiyma:60,pirinc:10,havuc:30,aycicek:10,tuz:2.2;barbunya:70,kusbasi:50,sogan:30,salca:10,aycicek:10,tuz:1.6;x_kuzu:180,marul:100,taze_sogan:40,dereotu:10,tereyagi:8,tuz:2;x_kuzu:160,patlican:60,domates:70,biber:40,sogan:40,tereyagi:8,tuz:1.9;x_kuzu:180,patates:80,havuc:40,sogan:30,tuz:3.1;somon:150,patates:120,brokoli:80,zeytinyagi:10,tuz:2.1;' +
+'x_ciger:150,sogan:40,aycicek:10,tuz:1;'
 ).split(';');
 /*GEN:nut-end*/
 /* =====================================================================
@@ -2071,7 +2143,21 @@ function foodMic(f) {
   if (c.fk) { const b = FOODS.find(x => x.key === c.fk), v = b && mixMic(+b.key.slice(1)); if (v) return micAdd(micZero(), v, b.kcal > 0 && c.kcal > 0 ? c.kcal / b.kcal : 1); }
   return null;
 }
-function recMic(r) { const t = micZero(); for (const i of r.ing) if (NB[i.id]) micAdd(t, NB[i.id], i.g / 100); return t; }
+/* Pişirilen ana öğün ve kahvaltı tariflerine ortalama pişirme tuzu (malzemede tuz yoksa):
+   çiğ malzemenin 100 gramı başına öğle/akşamda 200, kahvaltıda 180 mg sodyuma tamamlanır;
+   porsiyon başına en fazla 1,5 g tuz eklenir. */
+const NA_I = NUTR.findIndex(n => n[0] === 'na');
+function recSalt(r, t) {
+  if (r.t === 's' || r.fl.includes('n') || r.ing.some(i => i.id === 'tuz') || !NB.tuz) return 0;
+  const g = r.ing.reduce((s, i) => s + i.g, 0), aim = (r.t === 'k' ? 180 : 200) * g / 100;
+  return Math.min(1.5, Math.max(0, aim - t[NA_I]) / NB.tuz[NA_I] * 100);
+}
+function recMic(r) {
+  if (r._mic) return r._mic;
+  const t = micZero(); for (const i of r.ing) if (NB[i.id]) micAdd(t, NB[i.id], i.g / 100);
+  const sg = recSalt(r, t); if (sg > 0) micAdd(t, NB.tuz, sg / 100);
+  return (r._mic = t);
+}
 function itemMic(it) {
   if (it.rid && RC[it.rid]) { const r = RC[it.rid]; return micAdd(micZero(), recMic(r), r.b.kcal > 0 ? it.kcal / r.b.kcal : 1); }
   if (it.key) { const f = foodByKey(it.key), v = foodMic(f); if (!v) return null; return micAdd(micZero(), v, f.kcal > 0 ? it.kcal / f.kcal : (it.k > 0 ? it.k : 1)); }
@@ -2146,7 +2232,7 @@ function micSheet() {
 <h3 style="margin-top:6px">Vitamin ve mineraller</h3>`;
   if (!dm.n) return h + `<p class="mut sm">Bu günün kayıtlarında vitamin ve mineral verisi yok.</p>`;
   h += `<p class="xs mut">Bir satıra dokununca o besinin bugün nereden geldiğini ve zengin kaynaklarını görürsün.</p>${micTable(dm.v, { day: 1, pick: 1, items: dm.items })}
-<p class="xs mut" style="margin-top:8px">Değerler yaklaşıktır${dm.miss ? '; ' + dm.miss + ' kalemin verisi yok' : ''}. Günlük ihtiyaçlar genel başvuru değerleridir; kişisel durumun için doktor ya da diyetisyen görüşü esastır. Tek bir günün düşük kalması sorun değildir, önemli olan haftanın geneli.</p>`;
+<p class="xs mut" style="margin-top:8px">Değerler yaklaşıktır${dm.miss ? '; ' + dm.miss + ' kalemin verisi yok' : ''}. Pişmiş yemeklerin sodyumuna ortalama pişirme tuzu dahildir. Günlük ihtiyaçlar genel başvuru değerleridir; kişisel durumun için doktor ya da diyetisyen görüşü esastır. Tek bir günün düşük kalması sorun değildir, önemli olan haftanın geneli.</p>`;
   return h;
 }
 A.micOpen = () => { U.mic = { i: -1 }; sheet(micSheet(), micSheet); };
@@ -2158,7 +2244,7 @@ function micFoodBlock() {
   const mrow = (l, t) => `<div class="mr"><span class="sp">${l}</span><span></span><b class="num sm">${t}</b></div>`;
   const mac = mrow('Enerji', fmt(f.kcal * k) + ' kcal') + mrow('Protein', f1(f.p * k) + ' g') + mrow('Karbonhidrat', f1(f.c * k) + ' g') + mrow('Yağ', f1(f.f * k) + ' g');
   if (!v) return mac + `<p class="xs mut" style="margin-top:8px">Bu yiyecek için vitamin ve mineral verisi yok.</p>`;
-  return mac + micTable(micAdd(micZero(), v, k)) + `<p class="xs mut" style="margin-top:8px">${cu && cu.micp ? 'Yalnızca ürün etiketinde yazan vitamin ve mineraller gösterilir; yazmayanlar sıfır görünür.' : 'Yüzdeler günlük ihtiyacına göredir. Değerler yaklaşıktır.'}</p>`;
+  return mac + micTable(micAdd(micZero(), v, k)) + `<p class="xs mut" style="margin-top:8px">${cu && cu.micp ? 'Yalnızca ürün etiketinde yazan vitamin ve mineraller gösterilir; yazmayanlar sıfır görünür.' : 'Yüzdeler günlük ihtiyacına göredir. Değerler yaklaşıktır; pişmiş yemeklerde ortalama pişirme tuzu dahildir.'}</p>`;
 }
 const micFold = v => v ? `<details class="d"><summary><span class="sp">Vitamin ve mineraller</span></summary><div style="padding-bottom:10px">${micTable(v)}</div></details>` : '';
 
