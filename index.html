@@ -1051,7 +1051,9 @@ const FOOD_ROWS = [
 'Kuzu güveç|Ana yemek|1 porsiyon|280|477|30.9|11.9|34.9',
 'Kuzu haşlama|Ana yemek|1 kase|450|504|34.7|20.2|31.7',
 'Fırında somon ve sebze|Ana yemek|1 porsiyon|310|520|34.6|25.7|29.9',
-'Ciğer sote|Ana yemek|1 porsiyon|160|307|31|9.6|15.4'
+'Ciğer sote|Ana yemek|1 porsiyon|160|307|31|9.6|15.4',
+'Tavuk tantuni|Dışarıda|1 dürüm|200|424|29.3|42.1|15.4',
+'Tavuk tantuni (yarım ekmek)|Dışarıda|1 adet|240|507|34.3|51.6|18.1'
 /*GEN:foods-end*/
 ];
 const FOODS = FOOD_ROWS.map((r, i) => { const a = r.split('|'); return { key: 'f' + i, n: a[0], cat: a[1], pl: a[2], g: +a[3], kcal: +a[4], p: +a[5], c: +a[6], f: +a[7] }; });
@@ -1397,7 +1399,8 @@ const FOOD_MIX = (
 'pirinc:80,x_karides:60,x_midye:40,tavuk_gogus:50,don_bezelye:30,kapya:40,domates:50,zeytinyagi:12,tuz:3.6;patlican:100,kabak:100,kapya:60,domates:100,sogan:40,zeytinyagi:15,tuz:3.2;kiyma:120,ekmek:15,sogan:20,yumurta:10,patates:200,domates:60,biber:30,salca:10,aycicek:15,tuz:2.6;tavuk_but:180,patates:200,kapya:40,sogan:30,zeytinyagi:15,salca:10,tuz:2.5;kusbasi:150,patates:80,havuc:40,don_bezelye:40,sogan:40,domates:50,tereyagi:10,tuz:2.2;kusbasi:150,kapya:40,domates:60,sogan:30,patates:60,tereyagi:8,tuz:1.9;' +
 'kusbasi:160,domates:80,biber:40,sogan:50,sarimsak:5,tereyagi:12,salca:10,tuz:1.7;kusbasi:150,sogan:100,salca:10,tereyagi:10,tuz:1.6;tavuk_but:170,patates:120,havuc:40,sogan:50,salca:10,aycicek:10,tuz:1.9;tavuk_gogus:120,don_bezelye:150,havuc:40,sogan:40,salca:10,aycicek:10,tuz:1.8;kusbasi:140,mantar:120,kapya:40,sogan:40,tereyagi:10,tuz:1.9;patlican:40,biber:20,pirinc:40,kiyma:60,salca:10,domates:30,aycicek:6,tuz:1.5;' +
 'pirasa:250,kiyma:60,pirinc:10,havuc:30,aycicek:10,tuz:2.2;barbunya:70,kusbasi:50,sogan:30,salca:10,aycicek:10,tuz:1.6;x_kuzu:180,marul:100,taze_sogan:40,dereotu:10,tereyagi:8,tuz:2;x_kuzu:160,patlican:60,domates:70,biber:40,sogan:40,tereyagi:8,tuz:1.9;x_kuzu:180,patates:80,havuc:40,sogan:30,tuz:3.1;somon:150,patates:120,brokoli:80,zeytinyagi:10,tuz:2.1;' +
-'x_ciger:150,sogan:40,aycicek:10,tuz:1;'
+'x_ciger:150,sogan:40,aycicek:10,tuz:1;'+
+'lavas:70,tavuk_gogus:100,domates:30,sogan:15,maydanoz:5,aycicek:12,pul_biber:1,tuz:1.4;ekmek:100,tavuk_gogus:110,domates:30,sogan:15,maydanoz:5,aycicek:12,pul_biber:1,tuz:1.5;'
 ).split(';');
 /*GEN:nut-end*/
 /* =====================================================================
@@ -1751,7 +1754,7 @@ const blankState = () => ({
   v: 2, t: 0, profile: null, theme: 'auto', pal: 'orman', as: asDef(),
   days: {}, custom: [], freq: {}, recent: [], cre: { on: true, dose: 5 }, scanAuto: true,
   workouts: {}, trainDays: [1, 3, 5],
-  weights: {}, meas: {}, routines: [],
+  weights: {}, meas: {}, routines: [], wprog: {},
   dplan: null, wplan: null, wchk: {}, pantry: [],
   pk: {
     cfg: { budget: 3000, markets: ['bim', 'a101', 'sok', 'pazar'], time: 30, prepDay: 0, dislike: [], allergy: [], out: 1, outCost: 400, staples: DEFAULT_STAPLES.slice() },
@@ -1787,6 +1790,7 @@ function adopt(raw) {
   b.as = asMerge(raw.as); // v1 verisinde yoktur: varsayılanlarla oluşur
   if (typeof b.cre.on !== 'boolean') b.cre.on = true; // kreatin takibi: eski yedeklerde yoktur
   if (b.profile && typeof b.profile.name !== 'string') b.profile.name = '';
+  for (const k of Object.keys(b.wprog)) { const p = b.wprog[k]; if (!/^[0-6]$/.test(k) || !isObj(p) || !Array.isArray(p.ex)) delete b.wprog[k]; else if (typeof p.n !== 'string') p.n = ''; } // haftalık program
   for (const k of Object.keys(b.days)) {
     const d = b.days[k];
     if (!isObj(d) || !isObj(d.m)) { delete b.days[k]; continue; }
@@ -1975,7 +1979,7 @@ function lineChart(series, o) {
 const U = {
   tab: 'bugun', date: today(), sug: 'ogun', pkv: 'paket',
   filt: { lv: 0, t: '', hp: false, q: false, nc: false },
-  add: null, range: 7, wmode: 'gun', reg: null, timer: null, pq: '', askCb: null, sheetFn: null
+  add: null, range: 7, wmode: 'gun', wtab: 'kayit', pday: null, reg: null, timer: null, pq: '', askCb: null, sheetFn: null
 };
 let toastT = 0;
 function toast(msg, act, fn) {
@@ -3644,7 +3648,8 @@ VIEWS.antrenman = () => {
   const wc = {}; for (let i = 0; i < 7; i++) for (const r of trained(addDays(ws, i))) wc[r] = (wc[r] || 0) + 1;
   const cls = U.wmode === 'gun' ? (r => tr.has(r) ? 'on' : y.has(r) ? 'rest' : '') : (r => wc[r] ? 'h' + Math.min(3, wc[r]) : '');
   const dot = (c, t, o) => `<span class="row xs mut" style="gap:5px"><span style="width:11px;height:11px;border-radius:4px;background:${c};opacity:${o || 1}"></span>${t}</span>`;
-  let h = dateBar();
+  let h = dateBar() + seg('wtab', U.wtab, [['kayit', 'Antrenman'], ['prog', 'Haftalık program']]);
+  if (U.wtab === 'prog') return h + progView();
   h += `<section class="card">${seg('wmode', U.wmode, [['gun', 'Bugün çalışılan'], ['hafta', 'Haftalık ısı haritası']])}${bodySvg(cls)}
 <div class="row wrap" style="justify-content:center;gap:12px">${U.wmode === 'gun' ? dot('var(--accent)', 'çalışıldı') + dot('var(--carb)', 'dinleniyor (son 48 saat)') : dot('var(--pro)', '1 kez', 0.35) + dot('var(--pro)', '2 kez', 0.65) + dot('var(--pro)', '3+ kez')}</div>
 ${U.wmode === 'gun' ? `<p class="xs mut" style="text-align:center">Çalıştırdığın bölgeye haritadan ya da aşağıdaki listeden dokun.</p><div class="chips" style="justify-content:center">${RKEYS.map(r => `<button class="chip sm${tr.has(r) ? ' on' : ''}" data-a="reg" data-r="${r}" aria-pressed="${tr.has(r)}">${REGIONS[r]}</button>`).join('')}</div><div class="chips" style="justify-content:center">${chip('wFull', w.full, 'Tam vücut')}<button class="chip" data-a="carOpen">+ Kardiyo</button></div>${U.reg && REGIONS[U.reg] && w.reg.includes(U.reg) ? regQuick(U.reg) : ''}` : `<p class="xs mut" style="text-align:center">${nice(ws)} – ${nice(addDays(ws, 6))} haftası</p>`}</section>`;
@@ -3657,7 +3662,7 @@ ${U.wmode === 'gun' ? `<p class="xs mut" style="text-align:center">Çalıştırd
 ${rest.length ? `<div class="row sm top"><span class="tag m">dinlenme</span><span>${rest.map(r => REGIONS[r]).join(', ')} son 48 saatte çalıştı; toparlanması için bugün başka bölge seçebilirsin.</span></div>` : ''}</section>`;
   }
   h += `<section class="card"><div class="row"><h3 class="sp">Hareketler</h3><button class="btn g s" data-a="exOpen">+ Hareket</button></div>
-${rtBar()}${w.ex.length ? `<div>${w.ex.map((e, i) => `<div class="li"><button class="sp row" data-a="exEdit" data-i="${i}" style="text-align:left;min-height:44px" aria-label="${esc(e.n)} kaydını düzenle"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${[regName(e.r), rmTxt(e)].filter(Boolean).join(' · ')}</span></span><span class="kc">${exTxt(e)}</span></button><button class="ic" data-a="exDel" data-i="${i}" aria-label="Hareketi sil">×</button></div>`).join('')}</div><p class="xs mut">Ağırlığı ya da tekrarı değiştirmek için harekete dokun.</p><button class="btn o s w" data-a="rtSaveOpen">Bu antrenmanı rutin olarak kaydet</button>` : '<p class="mut sm">Bu gün için hareket kaydı yok.</p>'}
+${progToday()}${rtBar()}${w.ex.length ? `<div>${w.ex.map((e, i) => `<div class="li"><button class="sp row" data-a="exEdit" data-i="${i}" style="text-align:left;min-height:44px" aria-label="${esc(e.n)} kaydını düzenle"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${[regName(e.r), rmTxt(e)].filter(Boolean).join(' · ')}</span></span><span class="kc">${exTxt(e)}</span></button><button class="ic" data-a="exDel" data-i="${i}" aria-label="Hareketi sil">×</button></div>`).join('')}</div><p class="xs mut">Ağırlığı ya da tekrarı değiştirmek için harekete dokun.</p><button class="btn o s w" data-a="rtSaveOpen">Bu antrenmanı rutin olarak kaydet</button>` : '<p class="mut sm">Bu gün için hareket kaydı yok.</p>'}
 ${w.car.length ? `<h3>Kardiyo</h3><div>${w.car.map((c, i) => `<div class="li"><div class="sp"><div class="t">${CARDIO[c.t] ? CARDIO[c.t][0] : c.t}</div><div class="xs mut">${c.min} dk</div></div><span class="kc">≈ ${fmt(c.kcal)} kcal</span><button class="ic" data-a="carDel" data-i="${i}" aria-label="Kardiyoyu sil">×</button></div>`).join('')}</div>` : ''}</section>`;
   h += liftCard() + volumeCard(ws) + strengthCard();
   U.rmc = U.rmc || { kg: '', rp: '' };
@@ -3683,7 +3688,7 @@ A.wFull = () => { const w = wkOf(U.date, true); w.full = !w.full; save(); render
 A.trDay = d => { tog(S.trainDays, +d.v); save(); render(); };
 function exSheet() {
   const x = U.ex, list = (EXERCISES[x.r] || []).filter(n => !x.eq || exEq(n) === x.eq), last = x.n ? lastEx(x.n) : null, goal = exTarget(last);
-  return `<div class="row"><h2 class="sp">${x.i != null ? 'Hareketi düzenle' : 'Hareket ekle'}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
+  return `<div class="row"><h2 class="sp">${x.prog != null ? GUNU[x.prog] + ' programına ekle' : x.i != null ? 'Hareketi düzenle' : 'Hareket ekle'}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
 <div class="chips scroll">${RKEYS.concat(['tam']).map(r => `<button class="chip sm${x.r === r ? ' on' : ''}" data-a="exReg" data-r="${r}">${regName(r)}</button>`).join('')}</div>
 <div class="chips scroll">${Object.keys(EQ).map(k => `<button class="chip sm${x.eq === k ? ' on' : ''}" data-a="exEq" data-v="${k}" aria-pressed="${x.eq === k}">${EQ[k]}</button>`).join('')}</div>
 <div class="chips">${list.map(n => `<button class="chip sm${x.n === n ? ' on' : ''}" data-a="exName" data-n="${esc(n)}">${esc(n)}</button>`).join('') || '<p class="mut sm">Bu ekipmanla bu bölgede hazır hareket yok. Adını aşağıya yazabilirsin.</p>'}</div>
@@ -3691,7 +3696,7 @@ function exSheet() {
 ${last ? `<div class="info">Geçen sefer: ${exTxt(last)}${rmTxt(last) ? ' · ' + rmTxt(last) : ''}${(() => { const b = bestRm(x.n); return b ? '<br>En iyi tahmini 1RM: ' + f1(b.v) + ' kg (' + nice(b.k) + ')' : ''; })()}${goal ? `<div class="row" style="margin-top:8px"><span class="sp"><b>Bugünkü hedef: ${exTxt(goal)}</b><br><span class="xs">${goal.t}</span></span><button class="btn s" data-a="exGoal">Doldur</button></div>` : ''}</div>` : ''}
 <div class="grid3"><label class="f" for="ex-s">Set<input type="number" id="ex-s" inputmode="numeric" min="1" data-i="exF" data-k="s" value="${x.s}"></label><label class="f" for="ex-r">Tekrar<input type="number" id="ex-r" inputmode="numeric" min="1" data-i="exF" data-k="rp" value="${x.rp}"></label><label class="f" for="ex-k">Kilo (kg)<input type="number" id="ex-k" inputmode="decimal" min="0" step="0.5" data-i="exF" data-k="kg" value="${x.kg}"></label></div>
 <div class="xs mut num" id="exRm">${rmTxt({ kg: num(x.kg), rp: r0(num(x.rp)) })}</div>
-<button class="btn w" data-a="exSave">Kaydet</button>`;
+<button class="btn w" data-a="exSave">${x.prog != null ? 'Programa ekle' : 'Kaydet'}</button>`;
 }
 /* ---------- Rutinler: kayıtlı antrenmanı tek dokunuşla tekrar uygula ---------- */
 function prevWorkout() { const ks = Object.keys(S.workouts).filter(k => k < U.date && (S.workouts[k].ex || []).length).sort(); return ks.length ? ks[ks.length - 1] : null; }
@@ -3703,15 +3708,20 @@ function rtBar() {
 function rtSheet() {
   const t = U.rt, on = t.rows.filter(r => r.on).length;
   return `<div class="row"><h2 class="sp">${esc(t.n)}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
-<p class="xs mut">Set, tekrar ve kilo son yaptığın değerlerden geldi. Değiştirmek istediğini düzelt; bugün yapmayacağın hareketin işaretini kaldır.</p>
+<p class="xs mut">${t.prog != null ? 'Set, tekrar ve kilo haftalık programından geldi.' : 'Set, tekrar ve kilo son yaptığın değerlerden geldi.'} Değiştirmek istediğini düzelt; bugün yapmayacağın hareketin işaretini kaldır.</p>
 ${t.rows.some(r => r.last) ? '<button class="btn g s" data-a="rtGoal">Hepsine ilerleme hedefini uygula</button>' : ''}
 <div>${t.rows.map((r, j) => `<div class="col" style="gap:6px;padding:10px 0;border-top:1px solid var(--line);${r.on ? '' : 'opacity:.5'}"><div class="row"><button class="chk${r.on ? ' on' : ''}" data-a="rtTog" data-j="${j}" aria-pressed="${r.on}" aria-label="${esc(r.n)} bugün yapılacak">✓</button><span class="sp t">${esc(r.n)}</span><span class="xs mut">${regName(r.r)}</span></div>
 ${r.on ? `<div class="grid3"><label class="f" for="rt-s${j}">Set<input type="number" id="rt-s${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="s" value="${esc(r.s)}"></label><label class="f" for="rt-r${j}">Tekrar<input type="number" id="rt-r${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="rp" value="${esc(r.rp)}"></label><label class="f" for="rt-k${j}">Kilo (kg)<input type="number" id="rt-k${j}" inputmode="decimal" min="0" step="0.5" data-i="rtF" data-j="${j}" data-k="kg" value="${esc(r.kg)}"></label></div>${r.last ? `<span class="xs mut">Geçen sefer: ${exTxt(r.last)}</span>` : ''}` : ''}</div>`).join('')}</div>
 <button class="btn w" data-a="rtApply"${on ? '' : ' disabled'}>${on ? `Bugüne ekle (${on} hareket)` : 'Hareket seçilmedi'}</button>
-${t.i !== 'last' ? `<div class="grid2"><button class="btn o s" data-a="rtUpdate">Rutini bu değerlerle güncelle</button><button class="btn o s" data-a="rtDel">Rutini sil</button></div>` : ''}`;
+${t.prog != null ? '<button class="btn o s w" data-a="rtUpdate">Programı bu değerlerle güncelle</button>' : t.i !== 'last' ? `<div class="grid2"><button class="btn o s" data-a="rtUpdate">Rutini bu değerlerle güncelle</button><button class="btn o s" data-a="rtDel">Rutini sil</button></div>` : ''}`;
 }
 A.rtOpen = d => {
   let n, ex;
+  if (/^p[0-6]$/.test(d.i)) {
+    const pd = +d.i.slice(1), p = (S.wprog || {})[pd]; if (!p || !p.ex.length) return;
+    U.rt = { i: d.i, prog: pd, n: GUNU[pd] + ' programı' + (p.n ? ' · ' + p.n : ''), rows: p.ex.map(e => ({ r: e.r, n: e.n, s: e.s || '', rp: e.rp || '', kg: e.kg || '', on: true, last: lastEx(e.n) })) };
+    sheet(rtSheet(), rtSheet); return;
+  }
   if (d.i === 'last') { const k = prevWorkout(); if (!k) return; n = 'Son antrenman · ' + nice(k); ex = S.workouts[k].ex; }
   else { const r = S.routines[+d.i]; if (!r) return; n = r.n; ex = r.ex; }
   U.rt = { i: d.i, n, rows: ex.map(e => { const l = lastEx(e.n), src = l || e; return { r: e.r, n: e.n, s: src.s, rp: src.rp, kg: src.kg || '', on: true, last: l }; }) };
@@ -3733,6 +3743,11 @@ A.rtApply = () => {
   save(); closeSheet(); render(); toast(rows.length + ' hareket eklendi');
 };
 A.rtUpdate = () => {
+  if (U.rt.prog != null) {
+    const p = progOf(U.rt.prog), out = [];
+    for (const r of U.rt.rows) { const s = r0(num(r.s)), rp = r0(num(r.rp)), kg = num(r.kg); if (!(s > 0) || !(rp > 0)) { toast('Her harekette set ve tekrar gerekli'); return; } out.push({ r: r.r, n: r.n, s, rp, kg: kg > 0 ? kg : 0 }); }
+    p.ex = out; save(); closeSheet(); render(); toast(GUNU[U.rt.prog] + ' programı güncellendi'); return;
+  }
   const r = S.routines[+U.rt.i], rows = rtRows(); if (!r) return;
   if (!rows || !rows.length) { toast('En az bir hareket, set ve tekrarıyla gerekli'); return; }
   r.ex = rows; save(); closeSheet(); render(); toast('Rutin güncellendi');
@@ -3759,6 +3774,60 @@ A.rtSave = () => {
   save(); closeSheet(); render(); toast('"' + n + '" rutini kaydedildi');
 };
 A.exEdit = d => { const e = wkOf(U.date).ex[+d.i]; if (!e) return; U.ex = { i: +d.i, r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || '', eq: '' }; sheet(exSheet(), exSheet); };
+
+/* ---------- Haftalık program: her gün için hareket, set, tekrar, kilo. S.wprog = { '1': { n, ex:[{r,n,s,rp,kg}] } } (0 = Pazar) ---------- */
+const PDAYS = [1, 2, 3, 4, 5, 6, 0];
+const progGet = d => { const p = (S.wprog || {})[d]; return p && p.ex.length ? p : null; };
+function progOf(d) { S.wprog = S.wprog || {}; return S.wprog[d] = S.wprog[d] || { n: '', ex: [] }; }
+function progToday() {
+  const wd = pdate(U.date).getDay(), p = progGet(wd), any = PDAYS.some(progGet);
+  if (!p) return any ? `<p class="xs mut">${GUNU[wd]} programında hareket yok (dinlenme günü). <button class="xs" data-a="wtab" data-v="prog" style="color:var(--accent);font-weight:650;text-decoration:underline">Programı aç</button></p>` : '';
+  const w = wkOf(U.date), done = p.ex.filter(e => w.ex.some(x => x.n === e.n)).length;
+  return `<div class="info" style="margin-bottom:8px"><div class="row"><span class="sp"><b>${GUNU[wd]} programı${p.n ? ' · ' + esc(p.n) : ''}</b><br><span class="xs">${p.ex.slice(0, 4).map(e => esc(e.n)).join(', ')}${p.ex.length > 4 ? ' +' + (p.ex.length - 4) : ''}</span></span><button class="btn s" data-a="rtOpen" data-i="p${wd}">${done ? 'Yeniden ekle' : 'Bugüne ekle'}</button></div>
+${done ? `<span class="xs">${done}/${p.ex.length} hareket bugün kayıtlı.</span>` : ''}</div>`;
+}
+function progView() {
+  if (U.pday == null) U.pday = pdate(U.date).getDay();
+  const d = U.pday, p = progOf(d), wd = pdate(U.date).getDay(), rs = S.routines || [];
+  const pdays = PDAYS.filter(progGet);
+  let h = `<section class="card"><h3>Haftalık program</h3><p class="xs mut">Her gün için hareketleri, set, tekrar ve kiloyu bir kez yaz. Antrenman sekmesindeki Hareketler kartında o günün programı çıkar; tek dokunuşla bugüne eklenir, eklemeden önce kiloları değiştirebilirsin.</p>
+<div class="chips">${PDAYS.map(i => { const n = (progGet(i) || { ex: [] }).ex.length; return `<button class="chip sm${i === d ? ' on' : ''}" data-a="pDay" data-v="${i}" aria-pressed="${i === d}">${GUN[i]}${i === wd ? ' •' : ''} <span class="xs" style="opacity:.7">${n ? n : '–'}</span></button>`; }).join('')}</div>
+<p class="xs mut">Sayı o günkü hareket sayısı; – dinlenme günü. • ${niceDay(U.date) === 'Bugün' ? 'bugün' : 'seçili tarih'}.</p></section>`;
+  h += `<section class="card"><div class="row"><h3 class="sp">${GUNU[d]}</h3>${p.ex.length ? `<span class="tag">${p.ex.length} hareket</span>` : '<span class="tag m">dinlenme</span>'}</div>
+<label class="f" for="p-n">Günün adı (isteğe bağlı)<input type="text" id="p-n" data-i="pName" value="${esc(p.n)}" maxlength="30" placeholder="Ör. Göğüs + triceps"></label>`;
+  if (p.ex.length) h += `<div>${p.ex.map((e, j) => { const l = lastEx(e.n); return `<div class="col" style="gap:6px;padding:10px 0;border-top:1px solid var(--line)"><div class="row"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${regName(e.r)}${l ? ' · geçen sefer ' + exTxt(l) : ''}</span></span>${j ? `<button class="ic" data-a="pMove" data-j="${j}" aria-label="${esc(e.n)} yukarı taşı">↑</button>` : ''}<button class="ic" data-a="pDel" data-j="${j}" aria-label="${esc(e.n)} programdan çıkar">×</button></div>
+<div class="grid3"><label class="f" for="p-s${j}">Set<input type="number" id="p-s${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="s" value="${e.s || ''}"></label><label class="f" for="p-r${j}">Tekrar<input type="number" id="p-r${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="rp" value="${e.rp || ''}"></label><label class="f" for="p-k${j}">Kilo (kg)<input type="number" id="p-k${j}" inputmode="decimal" min="0" step="0.5" data-i="pF" data-j="${j}" data-k="kg" value="${e.kg || ''}" placeholder="0"></label></div>
+<div class="row" style="gap:6px"><button class="btn g s" data-a="pKg" data-j="${j}" data-v="-2.5" aria-label="${esc(e.n)} kilosunu 2,5 azalt">−2,5 kg</button><button class="btn g s" data-a="pKg" data-j="${j}" data-v="2.5" aria-label="${esc(e.n)} kilosunu 2,5 artır">+2,5 kg</button>${l ? `<button class="btn g s" data-a="pGoal" data-j="${j}">İlerleme hedefi</button>` : ''}</div></div>`; }).join('')}</div>`;
+  else h += `<p class="mut sm">Bu gün için hareket yok. Hareket ekle ya da bir rutini buraya kopyala.</p>`;
+  h += `<button class="btn w" data-a="pAdd">+ Hareket ekle</button>`;
+  if (rs.length || wkOf(U.date).ex.length) h += `<div class="col" style="gap:6px;margin-top:10px"><span class="xs mut" style="font-weight:650">Hazırdan doldur</span><div class="chips">${rs.map((r, i) => `<button class="chip sm" data-a="pFrom" data-v="r${i}">${esc(r.n)}</button>`).join('')}${wkOf(U.date).ex.length ? `<button class="chip sm" data-a="pFrom" data-v="w">${niceDay(U.date) === 'Bugün' ? 'Bugünkü' : nice(U.date) + ' tarihli'} antrenman</button>` : ''}</div></div>`;
+  if (p.ex.length) h += `<div class="col" style="gap:6px;margin-top:10px"><span class="xs mut" style="font-weight:650">Bu günü başka güne kopyala</span><div class="chips">${PDAYS.filter(i => i !== d).map(i => `<button class="chip sm" data-a="pCopy" data-v="${i}">${GUN[i]}</button>`).join('')}</div></div>
+<div class="grid2" style="margin-top:10px"><button class="btn o s" data-a="rtOpen" data-i="p${d}">Bugüne ekle</button><button class="btn o s" data-a="pClear">Günü temizle</button></div>`;
+  h += `</section>`;
+  const td = [...S.trainDays].sort().join(), pd = pdays.slice().sort().join();
+  if (pdays.length && td !== pd) h += `<section class="card"><h3>Antrenman günlerim</h3><p class="sm">Programında ${pdays.map(i => GUN[i]).join(', ')} günleri var; antrenman günlerin ${S.trainDays.length ? PDAYS.filter(i => S.trainDays.includes(i)).map(i => GUN[i]).join(', ') : 'seçilmemiş'}.</p><button class="btn o s w" data-a="pSync">Antrenman günlerimi programa göre ayarla</button><p class="xs mut">Haftalık paket ve hatırlatmalar antrenman günlerine göre çalışır.</p></section>`;
+  return h;
+}
+A.wtab = d => { U.wtab = d.v; if (d.v === 'prog') U.pday = pdate(U.date).getDay(); render(); window.scrollTo(0, 0); };
+A.pDay = d => { U.pday = +d.v; render(); };
+I.pName = el => { progOf(U.pday).n = el.value.slice(0, 30); clearTimeout(U.pSv); U.pSv = setTimeout(save, 500); };
+I.pF = el => { const e = progOf(U.pday).ex[+el.dataset.j]; if (!e) return; const v = num(el.value), k = el.dataset.k; e[k] = k === 'kg' ? (v > 0 ? Math.round(v * 100) / 100 : 0) : (v > 0 ? r0(v) : 0); clearTimeout(U.pSv); U.pSv = setTimeout(save, 500); };
+A.pKg = d => { const e = progOf(U.pday).ex[+d.j]; if (!e) return; e.kg = Math.max(0, Math.round(((+e.kg || 0) + +d.v) * 100) / 100); save(); render(); };
+A.pGoal = d => { const e = progOf(U.pday).ex[+d.j]; if (!e) return; const g = exTarget(lastEx(e.n)); if (!g) return; e.s = g.s; e.rp = g.rp; e.kg = g.kg || 0; save(); render(); toast(e.n + ': ' + exTxt(e)); };
+A.pDel = d => { const p = progOf(U.pday), e = p.ex[+d.j]; if (!e) return; p.ex.splice(+d.j, 1); save(); render(); toast(e.n + ' programdan çıkarıldı', 'Geri al', () => { p.ex.splice(+d.j, 0, e); save(); render(); }); };
+A.pMove = d => { const ex = progOf(U.pday).ex, j = +d.j; if (j < 1 || !ex[j]) return; [ex[j - 1], ex[j]] = [ex[j], ex[j - 1]]; save(); render(); };
+A.pAdd = () => { const p = progOf(U.pday), lr = p.ex.length ? p.ex[p.ex.length - 1].r : 'gogus_alt'; U.ex = { prog: U.pday, r: lr, n: '', s: 3, rp: 10, kg: '', eq: '' }; sheet(exSheet(), exSheet); };
+A.pFrom = d => {
+  const src = d.v === 'w' ? wkOf(U.date).ex : ((S.routines || [])[+d.v.slice(1)] || {}).ex; if (!src || !src.length) return;
+  const p = progOf(U.pday), add = src.filter(e => !p.ex.some(x => x.n === e.n)).map(e => ({ r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || 0 }));
+  p.ex.push(...add); save(); render(); toast(add.length ? add.length + ' hareket eklendi' : 'Bu hareketler zaten programda');
+};
+A.pCopy = d => {
+  const to = +d.v, from = U.pday, go = () => { const s = progOf(from), t = progOf(to); t.ex = s.ex.map(e => ({ ...e })); if (!t.n) t.n = s.n; save(); U.pday = to; render(); toast(GUNU[from] + ' → ' + GUNU[to] + ' kopyalandı'); };
+  if (progGet(to)) ask('Günü kopyala', `${GUNU[to]} programı silinip ${GUNU[from]} programıyla değiştirilsin mi?`, 'Kopyala', go); else go();
+};
+A.pClear = () => { const d = U.pday; ask('Günü temizle', `${GUNU[d]} programındaki tüm hareketler silinsin mi? Geçmiş antrenman kayıtların silinmez.`, 'Temizle', () => { delete S.wprog[d]; save(); render(); toast(GUNU[d] + ' dinlenme günü oldu'); }); };
+A.pSync = () => { S.trainDays = PDAYS.filter(progGet); save(); render(); toast('Antrenman günlerin programa göre ayarlandı'); };
 
 /* ---------- Ağırlık gelişimi grafiği ---------- */
 function liftHist(name) {
@@ -3802,6 +3871,7 @@ I.rmc = el => { U.rmc[el.dataset.k] = el.value; $('#rmOut').innerHTML = rmResult
 A.exSave = () => {
   const x = U.ex, n = String(x.n).trim(), s = r0(num(x.s)), rp = r0(num(x.rp)), kg = num(x.kg);
   if (!n || !(s > 0) || !(rp > 0)) { toast('Hareket adı, set ve tekrar gerekli'); return; }
+  if (x.prog != null) { progOf(x.prog).ex.push({ r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }); save(); closeSheet(); render(); toast(GUNU[x.prog] + ' programına eklendi'); return; }
   const w = wkOf(U.date, true), e = { r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }, ed = x.i != null && w.ex[x.i];
   if (ed) w.ex[x.i] = e; else w.ex.push(e);
   if (REGIONS[x.r] && !w.reg.includes(x.r)) w.reg.push(x.r);
