@@ -2028,6 +2028,8 @@ const ACT = { 1: 1.2, 2: 1.375, 3: 1.55, 4: 1.725 };
 const ACT_N = { 1: 'Hareketsiz', 2: 'Az aktif', 3: 'Orta', 4: 'Çok aktif' };
 const GOAL_N = { ver: 'Kilo vermek', rek: 'Yağ yak, kas koru', koru: 'Korumak', kas: 'Kas kazanmak' };
 const kcalFloor = sex => sex === 'k' ? 1200 : 1500;
+/* Hazır hedef seçeneği: profile.mm doluyken makrolar da buradan gelir (kalori profile.manual'dadır) */
+const TGT = { n: 'Yağ yakma', kcal: 2400, p: 170, f: 70, c: 270 };
 function calc(p) {
   p = p || S.profile;
   if (!p) return null;
@@ -2043,16 +2045,17 @@ function calc(p) {
   const minAllowed = minor ? r0(tdee / 10) * 10 : Math.max(floor, r0((tdee - 750) / 10) * 10); // haftada en fazla ~0,75 kg
   let kcal = auto, manual = false;
   if (p.manual && p.manual >= minAllowed) { kcal = r0(p.manual); manual = true; }
-  const pk = p.goal === 'rek' ? 2 : 1.6; // kalori açığında kası korumak için daha yüksek protein
-  const prot = r0(pk * p.w);
-  const fat = r0(Math.max(0.8 * p.w, kcal * 0.27 / 9));
-  const carb = Math.max(0, r0((kcal - prot * 4 - fat * 9) / 4));
+  const mm = manual && isObj(p.mm) && p.mm.p > 0 && p.mm.f > 0 && p.mm.c > 0 ? p.mm : null;
+  const pk = mm ? mm.p / p.w : p.goal === 'rek' ? 2 : 1.6; // kalori açığında kası korumak için daha yüksek protein
+  const prot = mm ? mm.p : r0(pk * p.w);
+  const fat = mm ? mm.f : r0(Math.max(0.8 * p.w, kcal * 0.27 / 9));
+  const carb = mm ? mm.c : Math.max(0, r0((kcal - prot * 4 - fat * 9) / 4));
   let rate = (tdee - kcal) * 7 / 7700; // kg/hafta (+ kayıp)
   rate = clamp(rate, -0.5, 0.75);
   let eta = null;
   if (p.goal === 'ver' && p.goalW < p.w && rate > 0.05) eta = addDays(today(), r0((p.w - p.goalW) / rate * 7));
   if (p.goal === 'kas' && p.goalW > p.w && rate < -0.05) eta = addDays(today(), r0((p.goalW - p.w) / -rate * 7));
-  return { bmr: r0(bmr), tdee: r0(tdee), floor, auto, minAllowed, kcal, manual, prot, pk, fat, carb, rate, eta, minor };
+  return { bmr: r0(bmr), tdee: r0(tdee), floor, auto, minAllowed, kcal, manual, prot, pk, fat, carb, rate, eta, minor, mm };
 }
 
 /* ---------- SVG grafikler (harici kütüphane yok) ---------- */
@@ -4431,9 +4434,9 @@ A.suDone = () => {
   const v = suValidate(U.su);
   if (!v.profile) { U.suMsg = v.msg; if (S.profile) resheet(); else render(); return; }
   const first = !S.profile;
-  if (!first) v.profile.manual = S.profile.manual || 0;
+  if (!first) { v.profile.manual = S.profile.manual || 0; if (S.profile.mm) v.profile.mm = S.profile.mm; }
   S.profile = v.profile;
-  const c = calc(); if (S.profile.manual && S.profile.manual < c.minAllowed) S.profile.manual = 0;
+  const c = calc(); if (S.profile.manual && S.profile.manual < c.minAllowed) { S.profile.manual = 0; delete S.profile.mm; }
   if (first || !Object.keys(S.weights).length) S.weights[today()] = v.profile.w;
   U.su = null; U.suMsg = ''; save(); closeSheet(); U.tab = first ? 'bugun' : 'profil'; render();
   toast(first ? 'Hoş geldin. Günlük hedefin ' + fmt(calc().kcal) + ' kcal' : 'Bilgilerin güncellendi');
@@ -4449,8 +4452,14 @@ VIEWS.profil = () => {
 <p class="sm">${rateTxt}${c.eta ? ` ${f1(p.goalW)} kg hedefine tahmini varış: <b>${nice(c.eta)} ${c.eta.slice(0, 4)}</b>.` : ''}</p>
 <p class="xs mut">Mifflin-St Jeor formülü × aktivite katsayısı. Protein kilo başına ${f1(c.pk)} g. Hedef hiçbir zaman ${fmt(c.floor)} kcal altına inmez ve haftalık kayıp 0,75 kg'ı geçmeyecek şekilde sınırlanır.</p>
 ${c.minor ? `<div class="note">18 yaş altında kalori kısıtlaması önerilmez; hedefin günlük ihtiyacına göre ayarlandı. Kilo hedefini bir doktor ya da diyetisyenle birlikte planlamak en doğrusu.</div>` : ''}</section>`;
-  h += `<section class="card"><h3>Hedefi elle ayarla</h3><div class="row"><label class="f sp" for="mk">Günlük kalori (kcal)<input type="number" id="mk" inputmode="numeric" step="10" value="${c.manual ? c.kcal : ''}" placeholder="otomatik: ${c.auto}"></label><button class="btn" data-a="mkSave" style="align-self:flex-end">Kaydet</button></div>
-${c.manual ? `<button class="btn o s" data-a="mkAuto">Otomatik hesaba dön (${fmt(c.auto)} kcal)</button>` : ''}<p class="xs mut">Girebileceğin en düşük değer ${fmt(c.minAllowed)} kcal.</p></section>`;
+  if (c.mm || TGT.kcal >= c.minAllowed && TGT.kcal <= c.tdee) { // yalnızca bu kişi için güvenli ve açık oluşturan bir değerse
+    const d = c.tdee - TGT.kcal;
+    h += `<section class="card"><div class="row"><h3 class="sp">Hazır hedef: ${TGT.n}</h3>${c.mm ? '<span class="tag ok">Kullanılıyor</span>' : ''}</div><div class="row"><span class="mid sp">${fmt(TGT.kcal)} kcal</span><span class="sm mut">${d > 0 ? 'günde ~' + fmt(d) + ' kcal açık' : ''}</span></div>
+<div class="grid3"><div class="stat"><b>${TGT.p} g</b><span>protein</span></div><div class="stat"><b>${TGT.f} g</b><span>yağ</span></div><div class="stat"><b>${TGT.c} g</b><span>karbonhidrat</span></div></div>
+<button class="btn ${c.mm ? 'o' : ''} w" data-a="${c.mm ? 'mkAuto' : 'tgtSet'}">${c.mm ? `Otomatik hesaba dön (${fmt(c.auto)} kcal)` : 'Bu hedefi kullan'}</button></section>`;
+  }
+  h += `<section class="card"><h3>Hedefi elle ayarla</h3><div class="row"><label class="f sp" for="mk">Günlük kalori (kcal)<input type="number" id="mk" inputmode="numeric" step="10" value="${c.manual && !c.mm ? c.kcal : ''}" placeholder="otomatik: ${c.auto}"></label><button class="btn" data-a="mkSave" style="align-self:flex-end">Kaydet</button></div>
+${c.manual && !c.mm ? `<button class="btn o s" data-a="mkAuto">Otomatik hesaba dön (${fmt(c.auto)} kcal)</button>` : ''}<p class="xs mut">Girebileceğin en düşük değer ${fmt(c.minAllowed)} kcal.</p></section>`;
   h += `<section class="card"><div class="row"><h3 class="sp">Bilgilerim</h3><button class="btn g s" data-a="profEdit">Düzenle</button></div>
 <div class="grid3"><div class="stat"><b>${f1(p.w)} kg</b><span>kilo</span></div><div class="stat"><b>${f1(p.goalW)} kg</b><span>hedef</span></div><div class="stat"><b>${fmt(p.h)} cm</b><span>boy</span></div></div>
 <p class="sm mut">${p.name ? esc(p.name) + ' · ' : ''}${p.sex === 'k' ? 'Kadın' : 'Erkek'} · ${p.age} yaş · ${ACT_N[p.act]} · ${GOAL_N[p.goal]} · bütçe ${LV[p.budget]}</p></section>`;
@@ -4473,10 +4482,11 @@ A.mkSave = () => {
     return;
   }
   if (v > c.tdee + 800) { toast('Bu değer günlük ihtiyacının çok üstünde. En fazla ' + fmt(c.tdee + 800) + ' kcal girebilirsin.'); return; }
-  S.profile.manual = r0(v); save(); render(); toast('Hedef ' + fmt(v) + ' kcal olarak ayarlandı');
+  S.profile.manual = r0(v); delete S.profile.mm; save(); render(); toast('Hedef ' + fmt(v) + ' kcal olarak ayarlandı');
 };
-A.mkMin = () => { S.profile.manual = calc().minAllowed; save(); closeSheet(); render(); };
-A.mkAuto = () => { S.profile.manual = 0; save(); render(); toast('Otomatik hedefe dönüldü'); };
+A.tgtSet = () => { const o = S.profile.manual || 0; S.profile.manual = TGT.kcal; S.profile.mm = { p: TGT.p, f: TGT.f, c: TGT.c }; save(); render(); toast('Hedefin ' + fmt(TGT.kcal) + ' kcal oldu', 'Geri al', () => { S.profile.manual = o; delete S.profile.mm; save(); render(); }); };
+A.mkMin = () => { S.profile.manual = calc().minAllowed; delete S.profile.mm; save(); closeSheet(); render(); };
+A.mkAuto = () => { S.profile.manual = 0; delete S.profile.mm; save(); render(); toast('Otomatik hedefe dönüldü'); };
 A.theme = d => { S.theme = d.v; applyTheme(); save(); render(); };
 A.pal = d => { if (PALS[d.v]) { S.pal = d.v; applyTheme(); save(); render(); } };
 A.expAll = () => saveFile('sofra-spor-yedek-' + today() + '.json', JSON.stringify(S));
