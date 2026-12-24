@@ -4452,10 +4452,11 @@ VIEWS.profil = () => {
 <p class="sm">${rateTxt}${c.eta ? ` ${f1(p.goalW)} kg hedefine tahmini varış: <b>${nice(c.eta)} ${c.eta.slice(0, 4)}</b>.` : ''}</p>
 <p class="xs mut">Mifflin-St Jeor formülü × aktivite katsayısı. Protein kilo başına ${f1(c.pk)} g. Hedef hiçbir zaman ${fmt(c.floor)} kcal altına inmez ve haftalık kayıp 0,75 kg'ı geçmeyecek şekilde sınırlanır.</p>
 ${c.minor ? `<div class="note">18 yaş altında kalori kısıtlaması önerilmez; hedefin günlük ihtiyacına göre ayarlandı. Kilo hedefini bir doktor ya da diyetisyenle birlikte planlamak en doğrusu.</div>` : ''}</section>`;
-  if (c.mm || TGT.kcal >= c.minAllowed && TGT.kcal <= c.tdee) { // yalnızca bu kişi için güvenli ve açık oluşturan bir değerse
+  if (c.mm || TGT.kcal >= c.minAllowed && TGT.kcal <= c.bmr * ACT[3]) { // güvenli ve orta aktivitede açık oluşturan bir değerse
     const d = c.tdee - TGT.kcal;
     h += `<section class="card"><div class="row"><h3 class="sp">Hazır hedef: ${TGT.n}</h3>${c.mm ? '<span class="tag ok">Kullanılıyor</span>' : ''}</div><div class="row"><span class="mid sp">${fmt(TGT.kcal)} kcal</span><span class="sm mut">${d > 0 ? 'günde ~' + fmt(d) + ' kcal açık' : ''}</span></div>
-<div class="grid3"><div class="stat"><b>${TGT.p} g</b><span>protein</span></div><div class="stat"><b>${TGT.f} g</b><span>yağ</span></div><div class="stat"><b>${TGT.c} g</b><span>karbonhidrat</span></div></div>
+<div class="grid3"><div class="stat"><b>${TGT.p} g</b><span>protein</span></div><div class="stat"><b>${TGT.f} g</b><span>yağ</span></div><div class="stat"><b>${TGT.c} g</b><span>karb.</span></div></div>
+${d <= 0 ? `<div class="note">Profilinde aktivite "${ACT_N[p.act]}" seçili; buna göre bu hedef kalori açığı oluşturmuyor. Haftada 4 gün ağırlık çalışıyorsan "Orta" daha uygun. <button data-a="profEdit" style="font-weight:700;text-decoration:underline;min-height:32px">Bilgilerimi düzenle</button></div>` : ''}
 <button class="btn ${c.mm ? 'o' : ''} w" data-a="${c.mm ? 'mkAuto' : 'tgtSet'}">${c.mm ? `Otomatik hesaba dön (${fmt(c.auto)} kcal)` : 'Bu hedefi kullan'}</button></section>`;
   }
   h += `<section class="card"><h3>Hedefi elle ayarla</h3><div class="row"><label class="f sp" for="mk">Günlük kalori (kcal)<input type="number" id="mk" inputmode="numeric" step="10" value="${c.manual && !c.mm ? c.kcal : ''}" placeholder="otomatik: ${c.auto}"></label><button class="btn" data-a="mkSave" style="align-self:flex-end">Kaydet</button></div>
