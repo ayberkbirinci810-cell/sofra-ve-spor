@@ -174,6 +174,12 @@ details.d[open]>summary::after{transform:rotate(90deg)}
 .body .rg.h3{fill:var(--pro);fill-opacity:1}
 .chk{width:28px;height:28px;border-radius:10px;box-shadow:inset 0 0 0 2px var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent}
 .chk.on{background:var(--good);box-shadow:none;color:#fff}
+.lx{border-top:1px solid var(--line)}
+.lxh{text-align:left;min-height:58px;padding:8px 0;gap:6px}
+.sr{display:grid;grid-template-columns:28px 1fr 1fr 62px;gap:8px;align-items:center;text-align:center}
+.sr input{min-height:48px;padding:0 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.sn{width:28px;height:28px;border-radius:10px;background:var(--field);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.sn.on{background:var(--good-soft);color:var(--good)}
 .done .t{text-decoration:line-through;color:var(--muted)}
 .tg{width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .tg i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -1879,7 +1885,7 @@ const blankState = () => ({
   v: 2, t: 0, profile: null, theme: 'auto', pal: 'orman', as: asDef(),
   days: {}, custom: [], freq: {}, recent: [], cre: { on: true, dose: 5 }, scanAuto: true, kyk: true,
   workouts: {}, trainDays: [1, 3, 5],
-  weights: {}, meas: {}, routines: [], wprog: {},
+  weights: {}, meas: {}, routines: [], wprog: {}, wpv: 0, wdr: null,
   dplan: null, wplan: null, wchk: {}, pantry: [],
   pk: {
     cfg: { budget: 3000, markets: ['bim', 'a101', 'sok', 'pazar'], time: 30, prepDay: 0, dislike: [], allergy: [], out: 1, outCost: 400, staples: DEFAULT_STAPLES.slice() },
@@ -1916,6 +1922,14 @@ function adopt(raw) {
   if (typeof b.cre.on !== 'boolean') b.cre.on = true; // kreatin takibi: eski yedeklerde yoktur
   if (b.profile && typeof b.profile.name !== 'string') b.profile.name = '';
   for (const k of Object.keys(b.wprog)) { const p = b.wprog[k]; if (!/^[0-6]$/.test(k) || !isObj(p) || !Array.isArray(p.ex)) delete b.wprog[k]; else if (typeof p.n !== 'string') p.n = ''; } // haftalık program
+  if (!isObj(b.wdr) || !isObj(b.wdr.m)) b.wdr = null;
+  for (const k of Object.keys(b.workouts)) { // aynı gün aynı hareket iki kez yazılmışsa setlerini tek kayıtta topla
+    const w = b.workouts[k]; if (!isObj(w)) { delete b.workouts[k]; continue; }
+    if (!Array.isArray(w.ex)) continue;
+    const out = [];
+    for (const e of w.ex) { if (!isObj(e)) continue; const o = out.find(x => x.n === e.n); if (o) Object.assign(o, exSum({ r: o.r, n: o.n, st: exSets(o).concat(exSets(e)) })); else out.push(e); }
+    w.ex = out;
+  }
   for (const k of Object.keys(b.days)) {
     const d = b.days[k];
     if (!isObj(d) || !isObj(d.m)) { delete b.days[k]; continue; }
@@ -3705,20 +3719,27 @@ const EXERCISES = {
   biceps: ['Barbell curl', 'EZ bar curl', 'Dumbbell curl', 'Hammer curl', 'Incline dumbbell curl', 'Preacher curl', 'Concentration curl', 'Cable curl', 'Spider curl'],
   triceps: ['Triceps pushdown', 'Rope pushdown', 'Dips', 'Bench dips', 'Skull crusher', 'Overhead triceps extension', 'Close-grip bench press', 'Kickback', 'Diamond şınav'],
   on_kol: ['Wrist curl', 'Reverse wrist curl', 'Reverse curl', 'Dead hang', 'Plate pinch'],
-  karin: ['Plank', 'Crunch', 'Leg raise', 'Hanging leg raise', 'Mountain climber', 'Ab wheel', 'Cable crunch', 'Dead bug'],
+  karin: ['Plank', 'Crunch', 'Leg raise', 'Hanging leg raise', 'Mountain climber', 'Ab wheel', 'Cable crunch', 'Dead bug', 'Plakalı crunch'],
   oblik: ['Yan plank', 'Russian twist', 'Bisiklet crunch', 'Woodchopper', 'Yan crunch'],
   bacak_on: ['Squat', 'Front squat', 'Goblet squat', 'Hack squat', 'Leg press', 'Lunge', 'Yürüyen lunge', 'Bulgarian split squat', 'Leg extension', 'Step-up', 'Sissy squat'],
   bacak_arka: ['Romanian deadlift', 'Stiff-leg deadlift', 'Leg curl', 'Yatarak leg curl', 'Oturarak leg curl', 'Nordic curl', 'Glute-ham raise'],
-  kalca: ['Hip thrust', 'Glute bridge', 'Tek bacak glute bridge', 'Cable kickback', 'Sumo squat', 'Sumo deadlift', 'Hip abduction makinesi', 'Frog pump', 'Curtsy lunge'],
+  kalca: ['Hip thrust', 'Glute bridge', 'Tek bacak glute bridge', 'Cable kickback', 'Sumo squat', 'Sumo deadlift', 'Hip abduction makinesi', 'Frog pump', 'Curtsy lunge', 'Hip adduction (iç bacak)'],
   baldir: ['Ayakta calf raise', 'Oturarak calf raise', 'Tek ayak calf raise', 'Leg press calf raise', 'Donkey calf raise'],
   tam: ['Burpee', 'Kettlebell swing', 'Clean and press', 'Thruster', 'Farmer walk', 'Snatch', 'Turkish get-up', 'Battle rope', 'Kürek makinesi', 'Jumping jack', 'Bear crawl']
 };
 /* Tahmini 1RM (tek tekrar maksimum), Epley formülü: ağırlık × (1 + tekrar / 30). 12 tekrarın üstünde güvenilirliği düşer. */
 const rm1 = (kg, rp) => !(kg > 0) || !(rp > 0) ? 0 : rp <= 1 ? kg : kg * (1 + rp / 30);
 const rmTxt = e => e.kg > 0 && e.rp <= 15 ? '1RM ≈ ' + f1(rm1(e.kg, e.rp)) + ' kg' : '';
+/* Aynı hareketin farklı adları tek geçmişte toplanır */
+const EX_AL = { 'Barbell bench press': 'Bench press', 'Dumbbell lateral raise': 'Lateral raise', 'Dumbbell hammer curl': 'Hammer curl', 'Cable triceps pushdown': 'Triceps pushdown', 'Reverse fly': 'Reverse fly (arka omuz)', 'Machine chest fly': 'Pec deck (kelebek)', 'Z bar curl': 'EZ bar curl' };
+const exK = n => EX_AL[n] || n;
+/* Kaydın setleri; tek satırlık eski kayıtlar (s × rp @ kg) eşit setlere açılır */
+function exSets(e) { return Array.isArray(e.st) ? e.st.filter(x => x && x.rp > 0) : Array.from({ length: Math.min(30, +e.s || 0) }, () => ({ kg: +e.kg || 0, rp: +e.rp || 0 })).filter(x => x.rp > 0); }
+function exSum(e) { const kg = Math.max(0, ...e.st.map(x => +x.kg || 0)); return { ...e, s: e.st.length, kg, rp: Math.max(0, ...e.st.filter(x => (+x.kg || 0) === kg).map(x => x.rp)) }; }
+const exReps = e => exSets(e).reduce((a, x) => a + x.rp, 0);
 function bestRm(name) {
   let best = null;
-  for (const k of Object.keys(S.workouts)) for (const e of S.workouts[k].ex || []) if (e.n === name && e.kg > 0 && e.rp <= 15) { const v = rm1(e.kg, e.rp); if (!best || v > best.v) best = { v, k }; }
+  for (const k of Object.keys(S.workouts)) for (const e of S.workouts[k].ex || []) if (exK(e.n) === exK(name)) for (const x of exSets(e)) if (x.kg > 0 && x.rp <= 15) { const v = rm1(x.kg, x.rp); if (!best || v > best.v) best = { v, k }; }
   return best;
 }
 const RM_PCT = [[95, '2'], [90, '4'], [85, '6'], [80, '8'], [75, '10'], [70, '12'], [60, '15+']];
@@ -3772,10 +3793,10 @@ function bodySvg(cls) {
 <rect ${a('bacak_arka')} x="42" y="120" width="17" height="48" rx="8"/><rect ${a('bacak_arka')} x="61" y="120" width="17" height="48" rx="8"/></svg>`;
   return `<div class="grid2 body"><div class="col" style="align-items:center">${front}<span class="xs mut">Önden</span></div><div class="col" style="align-items:center">${back}<span class="xs mut">Arkadan</span></div></div>`;
 }
-const exTxt = e => `${e.s}×${e.rp}${e.kg ? ' @ ' + f1(e.kg) + ' kg' : ''}`;
+const exTxt = e => e.st && e.st.some(x => x.kg !== e.kg || x.rp !== e.rp) ? setsTxt(exSets(e), e.n) : `${e.s}×${e.rp}${e.kg ? ' @ ' + f1(e.kg) + ' kg' : ''}`;
 function lastEx(name) {
   const keys = Object.keys(S.workouts).filter(k => k < U.date).sort().reverse();
-  for (const k of keys) { const e = (S.workouts[k].ex || []).filter(x => x.n === name).pop(); if (e) return e; }
+  for (const k of keys) { const e = (S.workouts[k].ex || []).filter(x => exK(x.n) === exK(name)).pop(); if (e) return e; }
   return null;
 }
 const fmtSec = s => Math.floor(s / 60) + ':' + pad(s % 60);
@@ -3786,7 +3807,12 @@ VIEWS.antrenman = () => {
   const cls = U.wmode === 'gun' ? (r => tr.has(r) ? 'on' : y.has(r) ? 'rest' : '') : (r => wc[r] ? 'h' + Math.min(3, wc[r]) : '');
   const dot = (c, t, o) => `<span class="row xs mut" style="gap:5px"><span style="width:11px;height:11px;border-radius:4px;background:${c};opacity:${o || 1}"></span>${t}</span>`;
   let h = dateBar() + seg('wtab', U.wtab, [['kayit', 'Antrenman'], ['prog', 'Haftalık program']]);
-  if (U.wtab === 'prog') return h + progView();
+  if (U.wtab === 'prog') return h + progOffer() + progView();
+  h += progOffer();
+  h += `<section class="card"><div class="row"><h3 class="sp">Hareketler</h3><button class="btn g s" data-a="exOpen">+ Hareket</button></div>
+${lxList()}${rtBar()}
+${w.car.length ? `<h3>Kardiyo</h3><div>${w.car.map((c, i) => `<div class="li"><div class="sp"><div class="t">${CARDIO[c.t] ? CARDIO[c.t][0] : c.t}</div><div class="xs mut">${c.min} dk</div></div><span class="kc">≈ ${fmt(c.kcal)} kcal</span><button class="ic" data-a="carDel" data-i="${i}" aria-label="Kardiyoyu sil">×</button></div>`).join('')}</div>` : ''}</section>`;
+  h += gainCard();
   h += `<section class="card">${seg('wmode', U.wmode, [['gun', 'Bugün çalışılan'], ['hafta', 'Haftalık ısı haritası']])}${bodySvg(cls)}
 <div class="row wrap" style="justify-content:center;gap:12px">${U.wmode === 'gun' ? dot('var(--accent)', 'çalışıldı') + dot('var(--carb)', 'dinleniyor (son 48 saat)') : dot('var(--pro)', '1 kez', 0.35) + dot('var(--pro)', '2 kez', 0.65) + dot('var(--pro)', '3+ kez')}</div>
 ${U.wmode === 'gun' ? `<p class="xs mut" style="text-align:center">Çalıştırdığın bölgeye haritadan ya da aşağıdaki listeden dokun.</p><div class="chips" style="justify-content:center">${RKEYS.map(r => `<button class="chip sm${tr.has(r) ? ' on' : ''}" data-a="reg" data-r="${r}" aria-pressed="${tr.has(r)}">${REGIONS[r]}</button>`).join('')}</div><div class="chips" style="justify-content:center">${chip('wFull', w.full, 'Tam vücut')}<button class="chip" data-a="carOpen">+ Kardiyo</button></div>${U.reg && REGIONS[U.reg] && w.reg.includes(U.reg) ? regQuick(U.reg) : ''}` : `<p class="xs mut" style="text-align:center">${nice(ws)} – ${nice(addDays(ws, 6))} haftası</p>`}</section>`;
@@ -3798,9 +3824,6 @@ ${U.wmode === 'gun' ? `<p class="xs mut" style="text-align:center">Çalıştırd
     if (neg.length || rest.length) h += `<section class="card"><h3>Akıllı uyarılar</h3>${neg.map(x => `<div class="row sm"><span class="tag n">sıra sende</span><span>${REGIONS[x.r]} ${x.d === null ? 'henüz hiç çalışılmadı' : x.d + ' gündür çalışılmadı'}.</span></div>`).join('')}
 ${rest.length ? `<div class="row sm top"><span class="tag m">dinlenme</span><span>${rest.map(r => REGIONS[r]).join(', ')} son 48 saatte çalıştı; toparlanması için bugün başka bölge seçebilirsin.</span></div>` : ''}</section>`;
   }
-  h += `<section class="card"><div class="row"><h3 class="sp">Hareketler</h3><button class="btn g s" data-a="exOpen">+ Hareket</button></div>
-${progToday()}${rtBar()}${w.ex.length ? `<div>${w.ex.map((e, i) => `<div class="li"><button class="sp row" data-a="exEdit" data-i="${i}" style="text-align:left;min-height:44px" aria-label="${esc(e.n)} kaydını düzenle"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${[regName(e.r), rmTxt(e)].filter(Boolean).join(' · ')}</span></span><span class="kc">${exTxt(e)}</span></button><button class="ic" data-a="exDel" data-i="${i}" aria-label="Hareketi sil">×</button></div>`).join('')}</div><p class="xs mut">Ağırlığı ya da tekrarı değiştirmek için harekete dokun.</p><button class="btn o s w" data-a="rtSaveOpen">Bu antrenmanı rutin olarak kaydet</button>` : '<p class="mut sm">Bu gün için hareket kaydı yok.</p>'}
-${w.car.length ? `<h3>Kardiyo</h3><div>${w.car.map((c, i) => `<div class="li"><div class="sp"><div class="t">${CARDIO[c.t] ? CARDIO[c.t][0] : c.t}</div><div class="xs mut">${c.min} dk</div></div><span class="kc">≈ ${fmt(c.kcal)} kcal</span><button class="ic" data-a="carDel" data-i="${i}" aria-label="Kardiyoyu sil">×</button></div>`).join('')}</div>` : ''}</section>`;
   h += liftCard() + volumeCard(ws) + strengthCard();
   U.rmc = U.rmc || { kg: '', rp: '' };
   h += `<section class="card"><h3>1RM hesaplayıcı</h3><p class="xs mut">Bir sette kaldırdığın ağırlık ve tekrar sayısından, tek tekrarda kaldırabileceğin en yüksek ağırlığı tahmin eder (Epley formülü).</p>
@@ -3825,7 +3848,7 @@ A.wFull = () => { const w = wkOf(U.date, true); w.full = !w.full; save(); render
 A.trDay = d => { tog(S.trainDays, +d.v); save(); render(); };
 function exSheet() {
   const x = U.ex, list = (EXERCISES[x.r] || []).filter(n => !x.eq || exEq(n) === x.eq), last = x.n ? lastEx(x.n) : null, goal = exTarget(last);
-  return `<div class="row"><h2 class="sp">${x.prog != null ? GUNU[x.prog] + ' programına ekle' : x.i != null ? 'Hareketi düzenle' : 'Hareket ekle'}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
+  return `<div class="row"><h2 class="sp">${x.prog != null ? GUNU[x.prog] + ' programına ekle' : 'Hareket ekle'}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
 <div class="chips scroll">${RKEYS.concat(['tam']).map(r => `<button class="chip sm${x.r === r ? ' on' : ''}" data-a="exReg" data-r="${r}">${regName(r)}</button>`).join('')}</div>
 <div class="chips scroll">${Object.keys(EQ).map(k => `<button class="chip sm${x.eq === k ? ' on' : ''}" data-a="exEq" data-v="${k}" aria-pressed="${x.eq === k}">${EQ[k]}</button>`).join('')}</div>
 <div class="chips">${list.map(n => `<button class="chip sm${x.n === n ? ' on' : ''}" data-a="exName" data-n="${esc(n)}">${esc(n)}</button>`).join('') || '<p class="mut sm">Bu ekipmanla bu bölgede hazır hareket yok. Adını aşağıya yazabilirsin.</p>'}</div>
@@ -3845,20 +3868,15 @@ function rtBar() {
 function rtSheet() {
   const t = U.rt, on = t.rows.filter(r => r.on).length;
   return `<div class="row"><h2 class="sp">${esc(t.n)}</h2><button class="ic" data-a="closeSheet" aria-label="Kapat">×</button></div>
-<p class="xs mut">${t.prog != null ? 'Set, tekrar ve kilo haftalık programından geldi.' : 'Set, tekrar ve kilo son yaptığın değerlerden geldi.'} Değiştirmek istediğini düzelt; bugün yapmayacağın hareketin işaretini kaldır.</p>
+<p class="xs mut">Set, tekrar ve kilo son yaptığın değerlerden geldi. Değiştirmek istediğini düzelt; bugün yapmayacağın hareketin işaretini kaldır.</p>
 ${t.rows.some(r => r.last) ? '<button class="btn g s" data-a="rtGoal">Hepsine ilerleme hedefini uygula</button>' : ''}
 <div>${t.rows.map((r, j) => `<div class="col" style="gap:6px;padding:10px 0;border-top:1px solid var(--line);${r.on ? '' : 'opacity:.5'}"><div class="row"><button class="chk${r.on ? ' on' : ''}" data-a="rtTog" data-j="${j}" aria-pressed="${r.on}" aria-label="${esc(r.n)} bugün yapılacak">✓</button><span class="sp t">${esc(r.n)}</span><span class="xs mut">${regName(r.r)}</span></div>
 ${r.on ? `<div class="grid3"><label class="f" for="rt-s${j}">Set<input type="number" id="rt-s${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="s" value="${esc(r.s)}"></label><label class="f" for="rt-r${j}">Tekrar<input type="number" id="rt-r${j}" inputmode="numeric" min="1" data-i="rtF" data-j="${j}" data-k="rp" value="${esc(r.rp)}"></label><label class="f" for="rt-k${j}">Kilo (kg)<input type="number" id="rt-k${j}" inputmode="decimal" min="0" step="0.5" data-i="rtF" data-j="${j}" data-k="kg" value="${esc(r.kg)}"></label></div>${r.last ? `<span class="xs mut">Geçen sefer: ${exTxt(r.last)}</span>` : ''}` : ''}</div>`).join('')}</div>
 <button class="btn w" data-a="rtApply"${on ? '' : ' disabled'}>${on ? `Bugüne ekle (${on} hareket)` : 'Hareket seçilmedi'}</button>
-${t.prog != null ? '<button class="btn o s w" data-a="rtUpdate">Programı bu değerlerle güncelle</button>' : t.i !== 'last' ? `<div class="grid2"><button class="btn o s" data-a="rtUpdate">Rutini bu değerlerle güncelle</button><button class="btn o s" data-a="rtDel">Rutini sil</button></div>` : ''}`;
+${t.i !== 'last' ? `<div class="grid2"><button class="btn o s" data-a="rtUpdate">Rutini bu değerlerle güncelle</button><button class="btn o s" data-a="rtDel">Rutini sil</button></div>` : ''}`;
 }
 A.rtOpen = d => {
   let n, ex;
-  if (/^p[0-6]$/.test(d.i)) {
-    const pd = +d.i.slice(1), p = (S.wprog || {})[pd]; if (!p || !p.ex.length) return;
-    U.rt = { i: d.i, prog: pd, n: GUNU[pd] + ' programı' + (p.n ? ' · ' + p.n : ''), rows: p.ex.map(e => ({ r: e.r, n: e.n, s: e.s || '', rp: e.rp || '', kg: e.kg || '', on: true, last: lastEx(e.n) })) };
-    sheet(rtSheet(), rtSheet); return;
-  }
   if (d.i === 'last') { const k = prevWorkout(); if (!k) return; n = 'Son antrenman · ' + nice(k); ex = S.workouts[k].ex; }
   else { const r = S.routines[+d.i]; if (!r) return; n = r.n; ex = r.ex; }
   U.rt = { i: d.i, n, rows: ex.map(e => { const l = lastEx(e.n), src = l || e; return { r: e.r, n: e.n, s: src.s, rp: src.rp, kg: src.kg || '', on: true, last: l }; }) };
@@ -3876,15 +3894,11 @@ A.rtApply = () => {
   const rows = rtRows(); if (!rows) { toast('Her harekette set ve tekrar gerekli'); return; }
   if (!rows.length) return;
   const w = wkOf(U.date, true);
-  for (const e of rows) { w.ex.push(e); if (REGIONS[e.r] && !w.reg.includes(e.r)) w.reg.push(e.r); }
-  save(); closeSheet(); render(); toast(rows.length + ' hareket eklendi');
+  const add = rows.filter(e => !w.ex.some(x => x.n === e.n)); // bugün kaydı olan hareketin üzerine yazma
+  for (const e of add) { w.ex.push(e); if (S.wdr && S.wdr.d === U.date) delete S.wdr.m[e.n]; if (REGIONS[e.r] && !w.reg.includes(e.r)) w.reg.push(e.r); }
+  save(); closeSheet(); render(); toast(add.length ? add.length + ' hareket eklendi' : 'Bu hareketler bugün zaten kayıtlı');
 };
 A.rtUpdate = () => {
-  if (U.rt.prog != null) {
-    const p = progOf(U.rt.prog), out = [];
-    for (const r of U.rt.rows) { const s = r0(num(r.s)), rp = r0(num(r.rp)), kg = num(r.kg); if (!(s > 0) || !(rp > 0)) { toast('Her harekette set ve tekrar gerekli'); return; } out.push({ r: r.r, n: r.n, s, rp, kg: kg > 0 ? kg : 0 }); }
-    p.ex = out; save(); closeSheet(); render(); toast(GUNU[U.rt.prog] + ' programı güncellendi'); return;
-  }
   const r = S.routines[+U.rt.i], rows = rtRows(); if (!r) return;
   if (!rows || !rows.length) { toast('En az bir hareket, set ve tekrarıyla gerekli'); return; }
   r.ex = rows; save(); closeSheet(); render(); toast('Rutin güncellendi');
@@ -3910,42 +3924,36 @@ A.rtSave = () => {
   if (i >= 0) S.routines[i].ex = ex; else S.routines.push({ id: uid(), n, ex });
   save(); closeSheet(); render(); toast('"' + n + '" rutini kaydedildi');
 };
-A.exEdit = d => { const e = wkOf(U.date).ex[+d.i]; if (!e) return; U.ex = { i: +d.i, r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || '', eq: '' }; sheet(exSheet(), exSheet); };
+
 
 /* ---------- Haftalık program: her gün için hareket, set, tekrar, kilo. S.wprog = { '1': { n, ex:[{r,n,s,rp,kg}] } } (0 = Pazar) ---------- */
 const PDAYS = [1, 2, 3, 4, 5, 6, 0];
 const progGet = d => { const p = (S.wprog || {})[d]; return p && p.ex.length ? p : null; };
 function progOf(d) { S.wprog = S.wprog || {}; return S.wprog[d] = S.wprog[d] || { n: '', ex: [] }; }
-function progToday() {
-  const wd = pdate(U.date).getDay(), p = progGet(wd), any = PDAYS.some(progGet);
-  if (!p) return any ? `<p class="xs mut">${GUNU[wd]} programında hareket yok (dinlenme günü). <button class="xs" data-a="wtab" data-v="prog" style="color:var(--accent);font-weight:650;text-decoration:underline">Programı aç</button></p>` : '';
-  const w = wkOf(U.date), done = p.ex.filter(e => w.ex.some(x => x.n === e.n)).length;
-  return `<div class="info" style="margin-bottom:8px"><div class="row"><span class="sp"><b>${GUNU[wd]} programı${p.n ? ' · ' + esc(p.n) : ''}</b><br><span class="xs">${p.ex.slice(0, 4).map(e => esc(e.n)).join(', ')}${p.ex.length > 4 ? ' +' + (p.ex.length - 4) : ''}</span></span><button class="btn s" data-a="rtOpen" data-i="p${wd}">${done ? 'Yeniden ekle' : 'Bugüne ekle'}</button></div>
-${done ? `<span class="xs">${done}/${p.ex.length} hareket bugün kayıtlı.</span>` : ''}</div>`;
-}
 function progView() {
   if (U.pday == null) U.pday = pdate(U.date).getDay();
   const d = U.pday, p = progOf(d), wd = pdate(U.date).getDay(), rs = S.routines || [];
   const pdays = PDAYS.filter(progGet);
-  let h = `<section class="card"><h3>Haftalık program</h3><p class="xs mut">Her gün için hareketleri, set, tekrar ve kiloyu bir kez yaz. Antrenman sekmesindeki Hareketler kartında o günün programı çıkar; tek dokunuşla bugüne eklenir, eklemeden önce kiloları değiştirebilirsin.</p>
+  let h = `<section class="card"><h3>Haftalık program</h3><p class="xs mut">O günün hareketleri Antrenman sekmesinde kendiliğinden açılır; yaptığın kilo ve tekrarı orada set set yazarsın. Buradaki tekrar ve kilo yalnızca kendin için hedeftir, boş kalabilir.</p>
 <div class="chips">${PDAYS.map(i => { const n = (progGet(i) || { ex: [] }).ex.length; return `<button class="chip sm${i === d ? ' on' : ''}" data-a="pDay" data-v="${i}" aria-pressed="${i === d}">${GUN[i]}${i === wd ? ' •' : ''} <span class="xs" style="opacity:.7">${n ? n : '–'}</span></button>`; }).join('')}</div>
 <p class="xs mut">Sayı o günkü hareket sayısı; – dinlenme günü. • ${niceDay(U.date) === 'Bugün' ? 'bugün' : 'seçili tarih'}.</p></section>`;
   h += `<section class="card"><div class="row"><h3 class="sp">${GUNU[d]}</h3>${p.ex.length ? `<span class="tag">${p.ex.length} hareket</span>` : '<span class="tag m">dinlenme</span>'}</div>
 <label class="f" for="p-n">Günün adı (isteğe bağlı)<input type="text" id="p-n" data-i="pName" value="${esc(p.n)}" maxlength="30" placeholder="Ör. Göğüs + triceps"></label>`;
   if (p.ex.length) h += `<div>${p.ex.map((e, j) => { const l = lastEx(e.n); return `<div class="col" style="gap:6px;padding:10px 0;border-top:1px solid var(--line)"><div class="row"><span class="sp"><span class="t" style="display:block">${esc(e.n)}</span><span class="xs mut">${regName(e.r)}${l ? ' · geçen sefer ' + exTxt(l) : ''}</span></span>${j ? `<button class="ic" data-a="pMove" data-j="${j}" aria-label="${esc(e.n)} yukarı taşı">↑</button>` : ''}<button class="ic" data-a="pDel" data-j="${j}" aria-label="${esc(e.n)} programdan çıkar">×</button></div>
-<div class="grid3"><label class="f" for="p-s${j}">Set<input type="number" id="p-s${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="s" value="${e.s || ''}"></label><label class="f" for="p-r${j}">Tekrar<input type="number" id="p-r${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="rp" value="${e.rp || ''}"></label><label class="f" for="p-k${j}">Kilo (kg)<input type="number" id="p-k${j}" inputmode="decimal" min="0" step="0.5" data-i="pF" data-j="${j}" data-k="kg" value="${e.kg || ''}" placeholder="0"></label></div>
+<div class="grid3"><label class="f" for="p-s${j}">Set<input type="number" id="p-s${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="s" value="${e.s || ''}"></label><label class="f" for="p-r${j}">Hedef tekrar<input type="number" id="p-r${j}" inputmode="numeric" min="1" data-i="pF" data-j="${j}" data-k="rp" value="${e.rp || ''}" placeholder="–"></label><label class="f" for="p-k${j}">Hedef kilo<input type="number" id="p-k${j}" inputmode="decimal" min="0" step="0.5" data-i="pF" data-j="${j}" data-k="kg" value="${e.kg || ''}" placeholder="–"></label></div>
 <div class="row" style="gap:6px"><button class="btn g s" data-a="pKg" data-j="${j}" data-v="-2.5" aria-label="${esc(e.n)} kilosunu 2,5 azalt">−2,5 kg</button><button class="btn g s" data-a="pKg" data-j="${j}" data-v="2.5" aria-label="${esc(e.n)} kilosunu 2,5 artır">+2,5 kg</button>${l ? `<button class="btn g s" data-a="pGoal" data-j="${j}">İlerleme hedefi</button>` : ''}</div></div>`; }).join('')}</div>`;
   else h += `<p class="mut sm">Bu gün için hareket yok. Hareket ekle ya da bir rutini buraya kopyala.</p>`;
   h += `<button class="btn w" data-a="pAdd">+ Hareket ekle</button>`;
   if (rs.length || wkOf(U.date).ex.length) h += `<div class="col" style="gap:6px;margin-top:10px"><span class="xs mut" style="font-weight:650">Hazırdan doldur</span><div class="chips">${rs.map((r, i) => `<button class="chip sm" data-a="pFrom" data-v="r${i}">${esc(r.n)}</button>`).join('')}${wkOf(U.date).ex.length ? `<button class="chip sm" data-a="pFrom" data-v="w">${niceDay(U.date) === 'Bugün' ? 'Bugünkü' : nice(U.date) + ' tarihli'} antrenman</button>` : ''}</div></div>`;
   if (p.ex.length) h += `<div class="col" style="gap:6px;margin-top:10px"><span class="xs mut" style="font-weight:650">Bu günü başka güne kopyala</span><div class="chips">${PDAYS.filter(i => i !== d).map(i => `<button class="chip sm" data-a="pCopy" data-v="${i}">${GUN[i]}</button>`).join('')}</div></div>
-<div class="grid2" style="margin-top:10px"><button class="btn o s" data-a="rtOpen" data-i="p${d}">Bugüne ekle</button><button class="btn o s" data-a="pClear">Günü temizle</button></div>`;
+<div class="grid2" style="margin-top:10px"><button class="btn o s" data-a="pStart">Bu günü şimdi yap</button><button class="btn o s" data-a="pClear">Günü temizle</button></div>`;
   h += `</section>`;
   const td = [...S.trainDays].sort().join(), pd = pdays.slice().sort().join();
   if (pdays.length && td !== pd) h += `<section class="card"><h3>Antrenman günlerim</h3><p class="sm">Programında ${pdays.map(i => GUN[i]).join(', ')} günleri var; antrenman günlerin ${S.trainDays.length ? PDAYS.filter(i => S.trainDays.includes(i)).map(i => GUN[i]).join(', ') : 'seçilmemiş'}.</p><button class="btn o s w" data-a="pSync">Antrenman günlerimi programa göre ayarla</button><p class="xs mut">Haftalık paket ve hatırlatmalar antrenman günlerine göre çalışır.</p></section>`;
   return h;
 }
 A.wtab = d => { U.wtab = d.v; if (d.v === 'prog') U.pday = pdate(U.date).getDay(); render(); window.scrollTo(0, 0); };
+A.pStart = () => { U.wtab = 'kayit'; A.pgDay({ v: U.pday }); $('#main').scrollTop = 0; };
 A.pDay = d => { U.pday = +d.v; render(); };
 I.pName = el => { progOf(U.pday).n = el.value.slice(0, 30); clearTimeout(U.pSv); U.pSv = setTimeout(save, 500); };
 I.pF = el => { const e = progOf(U.pday).ex[+el.dataset.j]; if (!e) return; const v = num(el.value), k = el.dataset.k; e[k] = k === 'kg' ? (v > 0 ? Math.round(v * 100) / 100 : 0) : (v > 0 ? r0(v) : 0); clearTimeout(U.pSv); U.pSv = setTimeout(save, 500); };
@@ -3953,7 +3961,7 @@ A.pKg = d => { const e = progOf(U.pday).ex[+d.j]; if (!e) return; e.kg = Math.ma
 A.pGoal = d => { const e = progOf(U.pday).ex[+d.j]; if (!e) return; const g = exTarget(lastEx(e.n)); if (!g) return; e.s = g.s; e.rp = g.rp; e.kg = g.kg || 0; save(); render(); toast(e.n + ': ' + exTxt(e)); };
 A.pDel = d => { const p = progOf(U.pday), e = p.ex[+d.j]; if (!e) return; p.ex.splice(+d.j, 1); save(); render(); toast(e.n + ' programdan çıkarıldı', 'Geri al', () => { p.ex.splice(+d.j, 0, e); save(); render(); }); };
 A.pMove = d => { const ex = progOf(U.pday).ex, j = +d.j; if (j < 1 || !ex[j]) return; [ex[j - 1], ex[j]] = [ex[j], ex[j - 1]]; save(); render(); };
-A.pAdd = () => { const p = progOf(U.pday), lr = p.ex.length ? p.ex[p.ex.length - 1].r : 'gogus_alt'; U.ex = { prog: U.pday, r: lr, n: '', s: 3, rp: 10, kg: '', eq: '' }; sheet(exSheet(), exSheet); };
+A.pAdd = () => { const p = progOf(U.pday), lr = p.ex.length ? p.ex[p.ex.length - 1].r : 'gogus_alt'; U.ex = { prog: U.pday, r: lr, n: '', s: 3, rp: '', kg: '', eq: '' }; sheet(exSheet(), exSheet); };
 A.pFrom = d => {
   const src = d.v === 'w' ? wkOf(U.date).ex : ((S.routines || [])[+d.v.slice(1)] || {}).ex; if (!src || !src.length) return;
   const p = progOf(U.pday), add = src.filter(e => !p.ex.some(x => x.n === e.n)).map(e => ({ r: e.r, n: e.n, s: e.s, rp: e.rp, kg: e.kg || 0 }));
@@ -3966,26 +3974,161 @@ A.pCopy = d => {
 A.pClear = () => { const d = U.pday; ask('Günü temizle', `${GUNU[d]} programındaki tüm hareketler silinsin mi? Geçmiş antrenman kayıtların silinmez.`, 'Temizle', () => { delete S.wprog[d]; save(); render(); toast(GUNU[d] + ' dinlenme günü oldu'); }); };
 A.pSync = () => { S.trainDays = PDAYS.filter(progGet); save(); render(); toast('Antrenman günlerin programa göre ayarlandı'); };
 
+/* ---------- Set set antrenman kaydı ----------
+   Kayıt: w.ex[] = { r, n, s, rp, kg, st:[{kg,rp}] }. st = yapılan setler; s / rp / kg özet olarak st'den hesaplanır (kg = en ağır set, rp = o setteki tekrar).
+   S.wdr = { d: tarih, m: { hareket: [{kg,rp}] } } = o günün ekrandaki satırları (kilosu yazılıp tekrarı henüz yazılmamış setler kaybolmasın). */
+const exSec = n => /plank|dead hang/i.test(n); // süreyle yapılan hareketler: "tekrar" alanı saniyedir
+const rpU = n => exSec(n) ? 'sn' : 'tekrar';
+const kgT = v => String(Math.round(v * 100) / 100).replace('.', ',');
+const setTxt = (x, n) => x.kg > 0 ? kgT(x.kg) + '×' + x.rp : x.rp + (exSec(n) ? ' sn' : '');
+const setsTxt = (a, n) => a.map(x => setTxt(x, n)).join(' · ');
+/* Günün hangi program gününe sayıldığı: elle seçilen > kayıttaki > haftanın günü */
+const pdOf = k => { const w = S.workouts[k]; return w && w.pd != null ? w.pd : pdate(k).getDay(); };
+const pgDay = () => U.pgd && U.pgd.k === U.date ? U.pgd.d : pdOf(U.date);
+/* Karşılaştırılacak antrenman: son 4 haftada aynı program günü, yoksa en son kayıt */
+function prevOf(name) {
+  const id = exK(name), pd = pgDay(); let any = null;
+  for (const k of Object.keys(S.workouts).filter(k => k < U.date).sort().reverse()) {
+    const e = (S.workouts[k].ex || []).find(x => exK(x.n) === id); if (!e || !exSets(e).length) continue;
+    if (pdOf(k) === pd && dayDiff(U.date, k) <= 28) return { k, st: exSets(e) };
+    any = any || { k, st: exSets(e) };
+  }
+  return any;
+}
+function setRows(it) {
+  if (S.wdr && S.wdr.d === U.date && S.wdr.m[it.n]) return S.wdr.m[it.n];
+  const e = wkOf(U.date).ex.find(x => x.n === it.n), rows = e ? exSets(e).map(x => ({ kg: x.kg || '', rp: x.rp })) : [];
+  while (rows.length < (it.s || 1)) rows.push({ kg: '', rp: '' });
+  return rows;
+}
+function setWrite(it, fn) {
+  const rows = setRows(it).map(x => ({ ...x })); fn(rows);
+  if (!S.wdr || S.wdr.d !== U.date) S.wdr = { d: U.date, m: {} };
+  S.wdr.m[it.n] = rows;
+  const st = rows.filter(x => x.rp > 0).map(x => ({ kg: x.kg > 0 ? x.kg : 0, rp: x.rp }));
+  const w0 = S.workouts[U.date];
+  if (st.length) {
+    const w = wkOf(U.date, true), e = exSum({ r: it.r, n: it.n, st }), i = w.ex.findIndex(x => x.n === it.n);
+    if (i >= 0) w.ex[i] = e; else w.ex.push(e);
+    if (it.prog) w.pd = pgDay();
+  } else if (w0 && w0.ex) { const i = w0.ex.findIndex(x => x.n === it.n); if (i >= 0) w0.ex.splice(i, 1); }
+  return rows;
+}
+/* Yapılan setleri geçen seferin aynı sıradaki setleriyle karşılaştırır */
+function setCmp(rows, pv, n) {
+  if (!pv) return null;
+  const pr = rows.map((x, j) => [x, pv.st[j]]).filter(p => p[0].rp > 0 && p[1]); if (!pr.length) return null;
+  if (pr.some(p => !(p[0].kg > 0) && p[1].kg > 0)) return null; // kilo yazılmamış: yanıltıcı karşılaştırma yapma
+  const top = i => Math.max(...pr.map(p => +p[i].kg || 0)), dk = top(0) - top(1), dr = pr.reduce((a, p) => a + p[0].rp - p[1].rp, 0);
+  const t = (v, u) => (v > 0 ? '+' : '−') + f1(Math.abs(v)) + ' ' + u;
+  return Math.abs(dk) > 0.01 ? { up: dk > 0, t: t(dk, 'kg') } : dr ? { up: dr > 0, t: t(dr, rpU(n)) } : { up: false, t: 'aynı' };
+}
+function lxHead(it) {
+  const rows = setRows(it), done = rows.filter(x => x.rp > 0), pv = prevOf(it.n), c = setCmp(rows, pv, it.n);
+  const nokg = done.some(x => !(x.kg > 0)) && (done.some(x => x.kg > 0) || (pv && pv.st.some(x => x.kg > 0)));
+  return `<span class="sp"><span class="t" style="display:block">${esc(it.n)}</span><span class="xs mut">${done.length ? setsTxt(done, it.n) : pv ? 'Geçen: ' + setsTxt(pv.st, it.n) : (it.s || rows.length) + ' set'}</span>${nokg ? '<span class="xs" style="display:block;color:var(--note)">Kilosu boş set var</span>' : ''}</span>
+${c ? `<span class="tag${c.up ? ' ok' : ' m'}">${c.t}</span>` : ''}<span class="tag${done.length && done.length >= rows.length ? '' : ' m'}">${done.length}/${rows.length}</span>`;
+}
+function lxCard(it, j) {
+  const open = U.lx === it.n, pv = open ? prevOf(it.n) : null, rows = open ? setRows(it) : [];
+  return `<div class="lx" id="lx-${j}"><div class="row"><button class="sp row lxh" id="lxh-${j}" data-a="lx" data-j="${j}" aria-expanded="${open}">${lxHead(it)}</button>${it.prog ? '' : `<button class="ic" data-a="lxDel" data-j="${j}" aria-label="${esc(it.n)} kaydını sil">×</button>`}</div>
+${open ? `<div class="col" style="padding:4px 0 14px"><div class="sr xs mut"><span></span><span>Kilo (kg)</span><span>${exSec(it.n) ? 'Süre (sn)' : 'Tekrar'}</span><span>Geçen</span></div>
+${rows.map((x, i) => `<div class="sr"><b class="sn${x.rp > 0 ? ' on' : ''}" id="sn-${i}">${i + 1}</b><input type="text" inputmode="decimal" id="sk-${i}" data-i="setF" data-c="setK" data-j="${j}" data-v="${i}" data-k="kg" value="${x.kg ? kgT(x.kg) : ''}" aria-label="${i + 1}. set kilo" autocomplete="off" maxlength="6"><input type="text" inputmode="numeric" id="sp-${i}" data-i="setF" data-j="${j}" data-v="${i}" data-k="rp" value="${x.rp || ''}" aria-label="${i + 1}. set ${rpU(it.n)}" autocomplete="off" maxlength="4"><span class="xs mut num">${pv && pv.st[i] ? setTxt(pv.st[i], it.n) : '–'}</span></div>`).join('')}
+<div class="chips"><button class="chip sm" data-a="setAdd" data-j="${j}">+ Set</button>${rows.length > 1 ? `<button class="chip sm" data-a="setCut" data-j="${j}">Son seti sil</button>` : ''}${pv && pv.st.some(x => x.kg > 0) ? `<button class="chip sm" data-a="setPrev" data-j="${j}">Geçen kiloları yaz</button>` : ''}</div>
+<p class="xs mut">${pv ? 'Geçen: ' + nice(pv.k) + ', ' + GUNU[pdate(pv.k).getDay()] + '. ' : 'Bu hareketin ilk kaydı. '}Vücut ağırlığıyla yapıyorsan kiloyu boş bırak.</p>
+${j < U.wl.length - 1 ? `<button class="btn g s w" data-a="lx" data-j="${j + 1}">Sonraki: ${esc(U.wl[j + 1].n)}</button>` : ''}</div>` : ''}</div>`;
+}
+function lxList() {
+  const p = progGet(pgDay()), w = wkOf(U.date), any = PDAYS.some(progGet), wd = pgDay();
+  const pr = p ? p.ex.map(e => ({ n: e.n, r: e.r, s: e.s, prog: true })) : [];
+  U.wl = pr.concat(w.ex.filter(e => !pr.some(x => x.n === e.n)).map(e => ({ n: e.n, r: e.r, s: e.s })));
+  let h = '';
+  if (any) h += `<div class="chips scroll">${PDAYS.filter(progGet).map(d => `<button class="chip sm${d === wd ? ' on' : ''}" data-a="pgDay" data-v="${d}" aria-pressed="${d === wd}">${GUN[d]}${progGet(d).n ? ' · ' + esc(progGet(d).n) : ''}</button>`).join('')}</div>`;
+  if (p) { const n = pr.filter(e => w.ex.some(x => x.n === e.n)).length; h += `<p class="sm mut">${n ? `${n}/${pr.length} hareket kaydedildi.` : 'Harekete dokun, her setin kilosunu ve tekrarını yaz. Kendiliğinden kaydedilir.'}</p>`; }
+  else if (any) h += `<p class="sm mut">${GUNU[wd]} dinlenme günün. Kaçırdığın bir günü yapacaksan yukarıdan seç.</p>`;
+  if (U.wl.length) h += `<div>${U.wl.map(lxCard).join('')}</div>`; else if (!any) h += '<p class="mut sm">Bu gün için hareket kaydı yok.</p>';
+  if (w.ex.length) h += '<button class="btn o s w" data-a="rtSaveOpen">Bu antrenmanı rutin olarak kaydet</button>';
+  return h;
+}
+A.pgDay = d => { U.pgd = { k: U.date, d: +d.v }; const w = S.workouts[U.date]; if (w && (w.ex || []).length) { w.pd = +d.v; save(); } U.lx = null; render(); };
+A.lx = d => { const it = U.wl[+d.j]; if (!it) return; U.lx = U.lx === it.n ? null : it.n; render(); const el = $('#lx-' + d.j); if (U.lx && el) el.scrollIntoView({ block: 'nearest' }); };
+A.lxDel = d => {
+  const it = U.wl[+d.j], w = S.workouts[U.date], i = w ? w.ex.findIndex(x => x.n === it.n) : -1; if (i < 0) return;
+  const e = w.ex.splice(i, 1)[0]; if (S.wdr && S.wdr.d === U.date) delete S.wdr.m[it.n];
+  save(); render(); toast(it.n + ' silindi', 'Geri al', () => { w.ex.splice(i, 0, e); save(); render(); });
+};
+const setSave = () => { clearTimeout(U.pSv); U.pSv = setTimeout(asQueue, 600); persist(); };
+I.setF = el => {
+  const j = +el.dataset.j, i = +el.dataset.v, k = el.dataset.k, it = U.wl[j]; if (!it) return;
+  const v = num(el.value), rows = setWrite(it, r => { if (r[i]) r[i][k] = v > 0 ? (k === 'kg' ? Math.round(v * 100) / 100 : r0(v)) : ''; });
+  setSave(); $('#sn-' + i).classList.toggle('on', rows[i].rp > 0); $('#lxh-' + j).innerHTML = lxHead(it);
+};
+/* Bir sete kilo yazılınca alttaki boş setlere de aynı kilo gelir */
+C.setK = el => {
+  const it = U.wl[+el.dataset.j], i = +el.dataset.v; if (!it) return;
+  const rows = setWrite(it, r => { if (r[i] && r[i].kg > 0) for (let x = i + 1; x < r.length; x++) if (!r[x].kg && !r[x].rp) r[x].kg = r[i].kg; });
+  setSave(); rows.forEach((x, n) => { const f = $('#sk-' + n); if (n > i && f && !f.value && x.kg) f.value = kgT(x.kg); });
+};
+A.setAdd = d => { const it = U.wl[+d.j]; setWrite(it, r => { r.push({ kg: r.length ? r[r.length - 1].kg : '', rp: '' }); }); save(); render(); };
+A.setCut = d => { const it = U.wl[+d.j]; let x; setWrite(it, r => { x = r.pop(); }); save(); render(); if (x && x.rp > 0) toast('Son set silindi', 'Geri al', () => { setWrite(it, r => { r.push(x); }); save(); render(); }); };
+A.setPrev = d => { const it = U.wl[+d.j], pv = prevOf(it.n); if (!pv) return; setWrite(it, r => { r.forEach((x, i) => { const p = pv.st[Math.min(i, pv.st.length - 1)]; if (!x.kg && p.kg > 0) x.kg = p.kg; }); }); save(); render(); };
+
+/* ---------- Kullanıcının haftalık programı (24 Aralık 2026). Bölge|hareket|set ---------- */
+const MY_PROG = {
+  1: ['Göğüs + triceps', 'gogus_alt|Barbell bench press|3;gogus_ust|Incline dumbbell press|4;gogus_alt|Machine chest fly|4;triceps|Z bar overhead skullcrusher|3;triceps|Cable triceps pushdown|2;karin|Plakalı crunch|3'],
+  2: ['Sırt + biceps', 'kanat|Barfiks|3;orta_sirt|Row|3;kanat|V bar lat pulldown|2;kanat|Rope pullover|2;trapez|Dumbbell shrug|4;biceps|Incline dumbbell curl|3;biceps|Preacher curl|3;biceps|Dumbbell hammer curl|2;karin|Hanging leg raise|3'],
+  3: ['Bacak + omuz', 'bacak_on|Leg extension|4;bacak_arka|Leg curl|4;kalca|Hip adduction (iç bacak)|4;omuz_on|Dumbbell shoulder press|3;omuz_yan|Dumbbell lateral raise|4;omuz_arka|Reverse fly|3;karin|Ab wheel|3'],
+  5: ['Upper', 'gogus_ust|Incline dumbbell press|2;kanat|Lat pulldown|2;omuz_on|Dumbbell shoulder press|2;orta_sirt|Row|2;gogus_alt|Machine chest fly|2;omuz_arka|Face pull|2;omuz_yan|Dumbbell lateral raise|2;biceps|Z bar curl|2;triceps|Z bar overhead skullcrusher|2;triceps|Cable triceps pushdown|2;biceps|Dumbbell hammer curl|1;karin|Plakalı crunch|2;oblik|Yan plank|2']
+};
+const MY_PROG_V = 1;
+function progLoad() {
+  S.wprog = {};
+  for (const d in MY_PROG) S.wprog[d] = { n: MY_PROG[d][0], ex: MY_PROG[d][1].split(';').map(x => { const [r, n, s] = x.split('|'); return { r, n, s: +s, rp: 0, kg: 0 }; }) };
+  S.trainDays = PDAYS.filter(progGet); S.wpv = MY_PROG_V;
+}
+/* Program boşsa kendiliğinden yüklenir; doluysa üzerine yazmadan önce sorulur */
+function progInit() { if (S.wpv < MY_PROG_V && !PDAYS.some(progGet)) { progLoad(); persist(); } }
+const progOffer = () => S.wpv >= MY_PROG_V ? '' : `<section class="card"><h3>Yeni haftalık programın hazır</h3><p class="sm">Pazartesi göğüs + triceps, salı sırt + biceps, çarşamba bacak + omuz, cuma upper. Yüklersen şu anki programının yerine geçer; antrenman kayıtların silinmez.</p><div class="grid2"><button class="btn o s" data-a="progNo">Eskisi kalsın</button><button class="btn s" data-a="progYes">Yükle</button></div></section>`;
+A.progYes = () => { const o = [S.wprog, S.trainDays]; progLoad(); save(); render(); toast('Program yüklendi', 'Geri al', () => { [S.wprog, S.trainDays] = o; S.wpv = 0; save(); render(); }); };
+A.progNo = () => { S.wpv = MY_PROG_V; save(); render(); };
+
+/* ---------- Hareketlerde artış: ilk kayıt → son kayıt ---------- */
+function gainCard() {
+  const seen = new Set(), rows = [];
+  const names = [...PDAYS.flatMap(d => (progGet(d) || { ex: [] }).ex.map(e => e.n)), ...Object.keys(S.workouts).sort().reverse().flatMap(k => (S.workouts[k].ex || []).map(e => e.n))];
+  for (const n of names) {
+    if (seen.has(exK(n))) continue; seen.add(exK(n));
+    const hs = liftHist(n); if (hs.length < 2) continue;
+    const a = hs[0], b = hs[hs.length - 1], dk = b.kg - a.kg, dr = b.tr - a.tr, kg = Math.abs(dk) > 0.01, v = kg ? dk : dr, u = kg ? 'kg' : rpU(n);
+    rows.push(`<button class="li" data-a="gainPick" data-n="${esc(n)}" style="width:100%;text-align:left"><span class="sp"><span class="t" style="display:block">${esc(n)}</span><span class="xs mut">${a.kg > 0 || b.kg > 0 ? `${f1(a.kg)} kg×${a.tr} → ${f1(b.kg)} kg×${b.tr}` : `${a.tr} → ${b.tr} ${u}`} · ${hs.length} antrenman</span></span><span class="tag${v > 0 ? ' ok' : ' m'}">${v ? (v > 0 ? '+' : '−') + f1(Math.abs(v)) + ' ' + u : 'aynı'}</span></button>`);
+  }
+  return `<section class="card"><h3>Hareketlerde artış</h3>${rows.length ? `<div>${rows.join('')}</div><p class="xs mut">İlk ve son antrenmanın en ağır seti karşılaştırılır. Grafik için harekete dokun.</p>` : '<p class="mut sm">Bir hareketi ikinci kez kaydettiğinde ilk günden bu yana kaç kilo ya da tekrar arttığın burada görünür.</p>'}</section>`;
+}
+A.gainPick = d => { U.lift = liftName(d.n); render(); const el = $('#liftCard'); if (el) el.scrollIntoView({ block: 'start' }); };
+
 /* ---------- Ağırlık gelişimi grafiği ---------- */
 function liftHist(name) {
   const out = [];
   for (const k of Object.keys(S.workouts).sort()) {
-    const es = (S.workouts[k].ex || []).filter(e => e.n === name); if (!es.length) continue;
-    out.push({ k, kg: Math.max(...es.map(e => +e.kg || 0)), rm: Math.max(...es.map(e => e.kg > 0 && e.rp <= 15 ? rm1(e.kg, e.rp) : 0)), vol: es.reduce((a, e) => a + (+e.s || 0) * (+e.rp || 0) * (+e.kg || 0), 0), rp: Math.max(...es.map(e => +e.rp || 0)) });
+    const es = (S.workouts[k].ex || []).filter(e => exK(e.n) === exK(name)), st = es.flatMap(exSets); if (!st.length) continue;
+    const kg = Math.max(...st.map(x => +x.kg || 0));
+    out.push({ k, st, kg, tr: Math.max(...st.filter(x => (+x.kg || 0) === kg).map(x => x.rp)), rm: Math.max(...st.map(x => x.kg > 0 && x.rp <= 15 ? rm1(x.kg, x.rp) : 0)), vol: st.reduce((a, x) => a + x.rp * (+x.kg || 0), 0), rp: Math.max(...st.map(x => x.rp)) });
   }
   return out;
 }
+/* Aynı hareketin adlarından en son kullanılanı */
+function liftName(n) { for (const k of Object.keys(S.workouts).sort().reverse()) { const e = (S.workouts[k].ex || []).find(x => exK(x.n) === exK(n)); if (e) return e.n; } return n; }
 function liftCard() {
   const cnt = {};
-  for (const k of Object.keys(S.workouts)) for (const n of new Set((S.workouts[k].ex || []).map(e => e.n))) cnt[n] = (cnt[n] || 0) + 1;
+  for (const k of Object.keys(S.workouts)) for (const n of new Set((S.workouts[k].ex || []).map(e => liftName(e.n)))) cnt[n] = (cnt[n] || 0) + 1;
   const names = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'tr'));
-  let h = `<section class="card"><h3>Ağırlık gelişimi</h3>`;
+  let h = `<section class="card" id="liftCard"><h3>Ağırlık gelişimi</h3>`;
   if (!names.length) return h + `<p class="mut sm">Hareket kaydettikçe her hareketin ağırlık gelişimi burada grafikle görünür.</p></section>`;
   if (!U.lift || !cnt[U.lift]) U.lift = names[0];
   const hs = liftHist(U.lift), bw = !hs.some(x => x.kg > 0);
-  const opts = bw ? [['rp', 'En çok tekrar']] : [['kg', 'En ağır set'], ['rm', 'Tahmini 1RM'], ['vol', 'Hacim']];
+  const opts = bw ? [['rp', exSec(U.lift) ? 'En uzun süre' : 'En çok tekrar']] : [['kg', 'En ağır set'], ['rm', 'Tahmini 1RM'], ['vol', 'Hacim']];
   if (!opts.some(o => o[0] === U.liftM)) U.liftM = opts[0][0];
-  const m = U.liftM, unit = m === 'rp' ? ' tekrar' : ' kg', fv = v => (m === 'vol' ? fmt(v) : f1(v)) + unit;
+  const m = U.liftM, unit = m === 'rp' ? ' ' + rpU(U.lift) : ' kg', fv = v => (m === 'vol' ? fmt(v) : f1(v)) + unit;
   const pts0 = hs.filter(x => x[m] > 0);
   h += `<div class="chips scroll">${names.slice(0, 40).map(n => `<button class="chip sm${n === U.lift ? ' on' : ''}" data-a="liftPick" data-n="${esc(n)}" aria-pressed="${n === U.lift}">${esc(n)}</button>`).join('')}</div>`;
   if (opts.length > 1) h += seg('liftM', m, opts);
@@ -3993,8 +4136,9 @@ function liftCard() {
     const x0 = pts0[0].k, z = pts0[pts0.length - 1], a = pts0[0][m], b = z[m], d = b - a, best = Math.max(...pts0.map(x => x[m]));
     h += lineChart([{ pts: pts0.map(x => ({ x: dayDiff(x.k, x0), y: x[m] })), color: 'var(--accent)', w: 2.4, dots: true, end: true }], { xl: [{ x: 0, l: nice(x0) }, { x: dayDiff(z.k, x0), l: nice(z.k) }], label: U.lift + ' gelişim grafiği' });
     h += `<div class="grid3"><div class="stat"><b>${fv(a)}</b><span>ilk · ${nice(x0)}</span></div><div class="stat"><b>${fv(b)}</b><span>son · ${nice(z.k)}</span></div><div class="stat"><b${Math.abs(d) > 0.01 ? ` style="color:${d > 0 ? 'var(--good)' : 'var(--pro)'}"` : ''}>${d > 0 ? '+' : ''}${fv(d)}</b><span>değişim${a > 0 ? ' · %' + fmt(d / a * 100) : ''}</span></div></div>
-<p class="xs mut">${pts0.length} antrenman · en iyi ${fv(best)}. ${m === 'vol' ? 'Hacim = set × tekrar × kilo (o günün toplamı).' : m === 'rm' ? 'Tahmini 1RM, o günün en iyi setinden Epley formülüyle hesaplanır.' : m === 'kg' ? 'O gün kaldırdığın en ağır set.' : 'O günkü en yüksek tekrar.'}</p>`;
+<p class="xs mut">${pts0.length} antrenman · en iyi ${fv(best)}. ${m === 'vol' ? 'Hacim = set × tekrar × kilo (o günün toplamı).' : m === 'rm' ? 'Tahmini 1RM, o günün en iyi setinden Epley formülüyle hesaplanır.' : m === 'kg' ? 'O gün kaldırdığın en ağır set.' : exSec(U.lift) ? 'O günkü en uzun süre.' : 'O günkü en yüksek tekrar.'}</p>`;
   } else h += `<p class="mut sm">${esc(U.lift)}: ${pts0.length ? 'bir kayıt var; ikinci antrenmandan sonra grafik oluşur.' : 'bu ölçüde kayıt yok.'}</p>`;
+  h += `<div><span class="xs mut" style="font-weight:650">Son antrenmanlar</span>${hs.slice(-6).reverse().map(x => `<div class="li" style="min-height:42px"><span class="xs mut" style="min-width:64px">${nice(x.k)}</span><span class="sp sm num">${setsTxt(x.st, U.lift)}</span></div>`).join('')}</div>`;
   return h + `</section>`;
 }
 A.liftPick = d => { U.lift = d.n; render(); };
@@ -4007,14 +4151,16 @@ I.exF = el => { U.ex[el.dataset.k] = el.value; const o = $('#exRm'); if (o) o.te
 I.rmc = el => { U.rmc[el.dataset.k] = el.value; $('#rmOut').innerHTML = rmResult(); };
 A.exSave = () => {
   const x = U.ex, n = String(x.n).trim(), s = r0(num(x.s)), rp = r0(num(x.rp)), kg = num(x.kg);
-  if (!n || !(s > 0) || !(rp > 0)) { toast('Hareket adı, set ve tekrar gerekli'); return; }
-  if (x.prog != null) { progOf(x.prog).ex.push({ r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }); save(); closeSheet(); render(); toast(GUNU[x.prog] + ' programına eklendi'); return; }
-  const w = wkOf(U.date, true), e = { r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }, ed = x.i != null && w.ex[x.i];
-  if (ed) w.ex[x.i] = e; else w.ex.push(e);
+  if (!n || !(s > 0) || (!(rp > 0) && x.prog == null)) { toast('Hareket adı, set ve tekrar gerekli'); return; }
+  if (x.prog != null) { progOf(x.prog).ex.push({ r: x.r, n, s, rp: rp > 0 ? rp : 0, kg: kg > 0 ? kg : 0 }); save(); closeSheet(); render(); toast(GUNU[x.prog] + ' programına eklendi'); return; }
+  const w = wkOf(U.date, true), e = { r: x.r, n, s, rp, kg: kg > 0 ? kg : 0 }, old = w.ex.findIndex(o => o.n === n);
+  if (old >= 0) w.ex[old] = exSum({ r: w.ex[old].r, n, st: exSets(w.ex[old]).concat(exSets(e)) }); else w.ex.push(e); // aynı hareket: setleri ekle
+  if (S.wdr && S.wdr.d === U.date) delete S.wdr.m[n];
+  U.lx = n;
   if (REGIONS[x.r] && !w.reg.includes(x.r)) w.reg.push(x.r);
-  save(); closeSheet(); render(); toast(ed ? 'Hareket güncellendi' : 'Hareket kaydedildi');
+  save(); closeSheet(); render(); toast(old >= 0 ? 'Setler eklendi' : 'Hareket kaydedildi');
 };
-A.exDel = d => { wkOf(U.date, true).ex.splice(+d.i, 1); save(); render(); };
+
 const carKcal = (t, min) => r0((CARDIO[t] ? CARDIO[t][1] : 5) * S.profile.w * (min / 60));
 function carSheet() {
   const c = U.car;
@@ -4038,7 +4184,7 @@ const EQ = { va: 'Vücut ağırlığı', db: 'Dumbbell', bb: 'Barbell', mk: 'Mak
 function exEq(n) {
   const s = norm(n);
   if (/sissy|bench dips|nordic|glute ham|inverted/.test(s)) return 'va';
-  if (/makine|cable|pulldown|pushdown|pec deck|leg press|leg extension|leg curl|hack squat|crossover|face pull|rope|destekli|woodchopper|abduction|oturarak calf|donkey/.test(s)) return 'mk';
+  if (/makine|cable|pulldown|pushdown|pec deck|leg press|leg extension|leg curl|hack squat|crossover|face pull|rope|destekli|woodchopper|abduction|adduction|oturarak calf|donkey/.test(s)) return 'mk';
   if (/dumbbell|hammer|concentration|arnold|goblet|kettlebell|lateral raise|front raise|kickback|pullover|farmer|reverse fly|y raise|overhead triceps|bulgarian|spider|get up/.test(s)) return 'db';
   if (/barbell|bench press|squat|deadlift|overhead press|ez bar|skull|good morning|rack pull|t bar|landmine|upright row|hip thrust|preacher|clean|snatch|thruster|shrug|wrist curl|reverse curl|plate/.test(s)) return 'bb';
   return 'va';
@@ -4210,7 +4356,7 @@ VIEWS.ilerleme = () => {
   h += `<section class="card"><details class="d"${p.goal === 'rek' ? ' open' : ''}><summary><span class="sp">Ölçüler <span class="xs mut">${p.goal === 'rek' ? 'yağ oranı için bel ve boyun' : 'isteğe bağlı'}</span></span>${mk.length ? `<span class="xs mut">son: ${nice(mk[mk.length - 1])}</span>` : ''}</summary>
 <div class="col" style="padding-bottom:6px"><div class="grid2">${MS.map(m => `<label class="f" for="ms-${m[0]}">${m[1]} (cm)${fm && lm[m[0]] && fm[m[0]] ? ` · ${(lm[m[0]] - fm[m[0]] > 0 ? '+' : '') + f1(lm[m[0]] - fm[m[0]])}` : ''}<input type="number" id="ms-${m[0]}" inputmode="decimal" step="0.5" value="${(S.meas[td] || {})[m[0]] || ''}" placeholder="${lm[m[0]] || ''}"></label>`).join('')}</div>
 <p class="xs mut">Bel göbek hizasından, boyun gırtlağın hemen altından, kalça en geniş yerinden ölçülür. Sabah, aç karnına ölçmek en tutarlısı.</p><button class="btn g" data-a="mSave">Ölçüleri kaydet</button></div></details></section>`;
-  h += compCard() + liftCard();
+  h += compCard() + gainCard() + liftCard();
   // Kalori grafiği
   const N = U.range, ds = Array.from({ length: N }, (_, i) => addDays(td, -(N - 1) + i)), ts = ds.map(tot), lg = ts.filter(t => t.n > 0);
   const wAvg = ds.map(k => (S.days[k] || {}).w || 0).filter((w, i) => w > 0 || ts[i].n > 0);
@@ -4533,14 +4679,14 @@ function asWeight(tk) {
 }
 function asPrevEx(name, tk) {
   const keys = Object.keys(S.workouts).filter(k => k < tk).sort().reverse();
-  for (const k of keys) { const e = (S.workouts[k].ex || []).filter(x => x.n === name).pop(); if (e) return e; }
+  for (const k of keys) { const e = (S.workouts[k].ex || []).filter(x => exK(x.n) === exK(name)).pop(); if (e) return e; }
   return null;
 }
 function asPRs(tk) {
   const w = S.workouts[tk], out = []; if (!w) return out;
   for (const e of w.ex || []) {
     const p = asPrevEx(e.n, tk); if (!p) continue;
-    if ((e.kg || 0) > (p.kg || 0) || ((e.kg || 0) === (p.kg || 0) && e.rp * e.s > p.rp * p.s)) out.push({ n: e.n, eski: exTxt(p), yeni: exTxt(e) });
+    if ((e.kg || 0) > (p.kg || 0) || ((e.kg || 0) === (p.kg || 0) && exReps(e) > exReps(p))) out.push({ n: e.n, eski: exTxt(p), yeni: exTxt(e) });
   }
   return out;
 }
@@ -4850,7 +4996,7 @@ document.addEventListener('submit', e => e.preventDefault());
 
 (function boot() {
   U.hostTheme = document.documentElement.getAttribute('data-theme');
-  load();
+  load(); progInit();
   applyTheme();
   try { const mq = window.matchMedia('(prefers-color-scheme: dark)'), fn = () => { if (S.theme === 'auto') applyTheme(); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); } catch (e) {}
   const h = (location.hash || '').slice(1);
